@@ -1,0 +1,909 @@
+Coverage Report by file with details
+
+=================================================================================
+=== File: ../../rtl/add_compare_select_unit.v
+=================================================================================
+Statement Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                           31        31         0    100.00
+
+================================Statement Details================================
+
+Statement Coverage for file ../../rtl/add_compare_select_unit.v --
+
+    1                                                module add_compare_select_unit (
+    2                                                    input wire clk,
+    3                                                
+    4                                                    input wire i_valid,
+    5                                                    input wire i_sof,
+    6                                                
+    7                                                    input wire [1:0] i_bm00,
+    8                                                    input wire [1:0] i_bm01,
+    9                                                    input wire [1:0] i_bm10,
+    10                                                   input wire [1:0] i_bm11,
+    11                                               
+    12                                                   output wire o_dec_00,
+    13                                                   output wire o_dec_01,
+    14                                                   output wire o_dec_10,
+    15                                                   output wire o_dec_11,
+    16                                               
+    17                                                   output wire o_valid,
+    18                                                   output wire o_sof,
+    19                                                   output wire [1:0] o_slt_node
+    20                                               );
+    21                                                   localparam PM_W = 5;
+    22                                               
+    23                                                   reg [PM_W-1:0] pm00, pm01, pm10, pm11; // thanh ghi cập nhật Path Metric
+    24                                               
+    25                                                   // Init_ctrl: điều khiển khởi tạo khung
+    26                                                   reg i_sof_d;
+    27                                               
+    28              1                     276062         wire force_zero = i_sof | i_sof_d;
+    29              1                     487668         wire [PM_W-1:0] a_eff = i_sof ? {PM_W{1'b0}} : pm00; // khởi tạo ở bước 1 (trạng thái xuất phát là 00)
+    30                                               
+    31                                               
+    32                                                   // Thực hiện các bước trong CSA_a (state 00 và 10) và CSA_b (state 01 và 11)
+    33                                                   // Tính hiệu Path Metric
+    34              1                     779875         wire signed [PM_W:0] delta1 = $signed({1'b0, a_eff}) - $signed({1'b0, pm01});
+    35              1                     483656         wire signed [PM_W:0] delta2 = $signed({1'b0, pm10}) - $signed({1'b0, pm11});
+    36                                               
+    37                                                   // Tính hiệu Branch Metric
+    38              1                     793711         wire signed [2:0] t1 = $signed({1'b0, i_bm11}) - $signed({1'b0, i_bm00});
+    39              1                     756945         wire signed [2:0] t2 = $signed({1'b0, i_bm01}) - $signed({1'b0, i_bm10});
+    40                                               
+    41                                                   // Mở rộng hiệu Branch Metric để so sánh với hiệu Path Metric
+    42              1                     449218         wire signed [PM_W:0] t1_extend = t1;
+    43              1                     412452         wire signed [PM_W:0] t2_extend = t2;
+    44                                                   
+    45              1                    1229080         wire cmp_00 = delta1 > t1_extend;
+    46              1                    1229080         wire cmp_10 = delta1 > -t1_extend;
+    47              1                     870503         wire cmp_01 = delta2 > t2_extend;
+    48              1                     870503         wire cmp_11 = delta2 > -t2_extend;
+    49                                               
+    50                                                   // Các quyết định nhánh sống sót
+    51              1                     516026         assign o_dec_00 = force_zero ? 1'b0 : cmp_00;
+    52              1                     534641         assign o_dec_10 = force_zero ? 1'b0 : cmp_10;
+    53              1                     482347         assign o_dec_01 = force_zero ? 1'b0 : cmp_01;
+    54              1                     496318         assign o_dec_11 = force_zero ? 1'b0 : cmp_11;
+    55                                               
+    56              1                    1867487         wire [PM_W-1:0] pm00_next = o_dec_00 ? (pm01 + i_bm11) : (a_eff + i_bm00);
+    57              1                    1863449         wire [PM_W-1:0] pm10_next = o_dec_10 ? (pm01 + i_bm00) : (a_eff + i_bm11);
+    58              1                    1527262         wire [PM_W-1:0] pm01_next = o_dec_01 ? (pm11 + i_bm01) : (pm10 + i_bm10);
+    59              1                    1541038         wire [PM_W-1:0] pm11_next = o_dec_11 ? (pm11 + i_bm10) : (pm10 + i_bm01);
+    60                                               
+    61                                                   // Cập nhật Path Metric mỗi chu kỳ clock khi i_valid = 1
+    62              1                     618056         always @(posedge clk) begin
+    63                                                       if (i_valid) begin
+    64              1                     548956                 pm00 <= pm00_next;
+    65              1                     548956                 pm01 <= pm01_next;
+    66              1                     548956                 pm10 <= pm10_next;
+    67              1                     548956                 pm11 <= pm11_next;
+    68                                               
+    69              1                     548956                 i_sof_d <= i_sof;
+    70                                                       end
+    71                                                   end
+    72                                               
+    73                                               
+    74                                                   // Min Finder: tìm trạng thái có Path Metric nhỏ nhất
+    75                                                   // Tầng so sánh 1
+    76              1                     458724         wire [1:0] winner_00_10 = (pm00 <= pm10) ? 2'b00 : 2'b10;
+    77              1                     453690         wire [1:0] winner_01_11 = (pm01 <= pm11) ? 2'b01 : 2'b11;
+    78                                                   
+    79                                                   // Tầng so sánh 2
+    80              1                     458724         wire [PM_W-1:0] min_pm_00_10 = (pm00 <= pm10) ? pm00 : pm10;
+    81              1                     453690         wire [PM_W-1:0] min_pm_01_11 = (pm01 <= pm11) ? pm01 : pm11;
+    82              1                     517370         assign o_slt_node = (min_pm_00_10 <= min_pm_01_11) ? winner_00_10 : winner_01_11;
+    83                                               
+    84                                                   assign o_valid = i_valid;
+    85                                                   assign o_sof = i_sof;
+    86                                               
+    87                                               endmodule
+
+Branch Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Branches                        30        30         0    100.00
+
+================================Branch Details================================
+
+Branch Coverage for file ../../rtl/add_compare_select_unit.v --
+
+------------------------------------IF Branch------------------------------------
+    29                                    487663     Count coming in to IF
+    29              1                     134218         wire [PM_W-1:0] a_eff = i_sof ? {PM_W{1'b0}} : pm00; // khởi tạo ở bước 1 (trạng thái xuất phát là 00)
+    29              2                     353445         wire [PM_W-1:0] a_eff = i_sof ? {PM_W{1'b0}} : pm00; // khởi tạo ở bước 1 (trạng thái xuất phát là 00)
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    51                                    516021     Count coming in to IF
+    51              1                      80742         assign o_dec_00 = force_zero ? 1'b0 : cmp_00;
+    51              2                     435279         assign o_dec_00 = force_zero ? 1'b0 : cmp_00;
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    52                                    534636     Count coming in to IF
+    52              1                     134237         assign o_dec_10 = force_zero ? 1'b0 : cmp_10;
+    52              2                     400399         assign o_dec_10 = force_zero ? 1'b0 : cmp_10;
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    53                                    482342     Count coming in to IF
+    53              1                     137322         assign o_dec_01 = force_zero ? 1'b0 : cmp_01;
+    53              2                     345020         assign o_dec_01 = force_zero ? 1'b0 : cmp_01;
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    54                                    496313     Count coming in to IF
+    54              1                     136315         assign o_dec_11 = force_zero ? 1'b0 : cmp_11;
+    54              2                     359998         assign o_dec_11 = force_zero ? 1'b0 : cmp_11;
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    56                                   1867463     Count coming in to IF
+    56              1                     660923         wire [PM_W-1:0] pm00_next = o_dec_00 ? (pm01 + i_bm11) : (a_eff + i_bm00);
+    56              2                    1206540         wire [PM_W-1:0] pm00_next = o_dec_00 ? (pm01 + i_bm11) : (a_eff + i_bm00);
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    57                                   1863425     Count coming in to IF
+    57              1                     656194         wire [PM_W-1:0] pm10_next = o_dec_10 ? (pm01 + i_bm00) : (a_eff + i_bm11);
+    57              2                    1207231         wire [PM_W-1:0] pm10_next = o_dec_10 ? (pm01 + i_bm00) : (a_eff + i_bm11);
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    58                                   1527238     Count coming in to IF
+    58              1                     535407         wire [PM_W-1:0] pm01_next = o_dec_01 ? (pm11 + i_bm01) : (pm10 + i_bm10);
+    58              2                     991831         wire [PM_W-1:0] pm01_next = o_dec_01 ? (pm11 + i_bm01) : (pm10 + i_bm10);
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    59                                   1541014     Count coming in to IF
+    59              1                     523570         wire [PM_W-1:0] pm11_next = o_dec_11 ? (pm11 + i_bm10) : (pm10 + i_bm01);
+    59              2                    1017444         wire [PM_W-1:0] pm11_next = o_dec_11 ? (pm11 + i_bm10) : (pm10 + i_bm01);
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    63                                    618056     Count coming in to IF
+    63              1                     548956             if (i_valid) begin
+                                           69100     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    76                                    458719     Count coming in to IF
+    76              1                     347442         wire [1:0] winner_00_10 = (pm00 <= pm10) ? 2'b00 : 2'b10;
+    76              2                     111277         wire [1:0] winner_00_10 = (pm00 <= pm10) ? 2'b00 : 2'b10;
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    77                                    453685     Count coming in to IF
+    77              1                     351613         wire [1:0] winner_01_11 = (pm01 <= pm11) ? 2'b01 : 2'b11;
+    77              2                     102072         wire [1:0] winner_01_11 = (pm01 <= pm11) ? 2'b01 : 2'b11;
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    80                                    458719     Count coming in to IF
+    80              1                     347442         wire [PM_W-1:0] min_pm_00_10 = (pm00 <= pm10) ? pm00 : pm10;
+    80              2                     111277         wire [PM_W-1:0] min_pm_00_10 = (pm00 <= pm10) ? pm00 : pm10;
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    81                                    453685     Count coming in to IF
+    81              1                     351613         wire [PM_W-1:0] min_pm_01_11 = (pm01 <= pm11) ? pm01 : pm11;
+    81              2                     102072         wire [PM_W-1:0] min_pm_01_11 = (pm01 <= pm11) ? pm01 : pm11;
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    82                                    517356     Count coming in to IF
+    82              1                     335679         assign o_slt_node = (min_pm_00_10 <= min_pm_01_11) ? winner_00_10 : winner_01_11;
+    82              2                     181677         assign o_slt_node = (min_pm_00_10 <= min_pm_01_11) ? winner_00_10 : winner_01_11;
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Condition Terms              5         5         0    100.00
+
+================================Condition Details================================
+
+Condition Coverage for file ../../rtl/add_compare_select_unit.v --
+
+----------------Focused Condition View-------------------
+Line       76 Item    1  (pm00 <= pm10)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       77 Item    1  (pm01 <= pm11)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       80 Item    1  (pm00 <= pm10)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       81 Item    1  (pm01 <= pm11)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       82 Item    1  (min_pm_00_10 <= min_pm_01_11)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Expression Terms            14        14         0    100.00
+
+================================Expression Details================================
+
+Expression Coverage for file ../../rtl/add_compare_select_unit.v --
+
+----------------Focused Expression View-----------------
+Line       28 Item    1  (i_sof | i_sof_d)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       45 Item    1  (delta1 > t1_extend)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       46 Item    1  (delta1 > -t1_extend)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       47 Item    1  (delta2 > t2_extend)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       48 Item    1  (delta2 > -t2_extend)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       51 Item    1  (force_zero? 1'b0: cmp_00)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       52 Item    1  (force_zero? 1'b0: cmp_10)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       53 Item    1  (force_zero? 1'b0: cmp_01)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       54 Item    1  (force_zero? 1'b0: cmp_11)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+
+
+=================================================================================
+=== File: ../../rtl/branch_metric_unit.v
+=================================================================================
+Statement Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                            5         5         0    100.00
+
+================================Statement Details================================
+
+Statement Coverage for file ../../rtl/branch_metric_unit.v --
+
+    1                                                module branch_metric_unit (
+    2                                                    input wire [1:0] i_pair,
+    3                                                
+    4                                                    output wire [1:0] o_bm00,
+    5                                                    output wire [1:0] o_bm01,
+    6                                                    output wire [1:0] o_bm10,
+    7                                                    output wire [1:0] o_bm11
+    8                                                );
+    9                                                
+    10                                                   wire r1 = i_pair[1];
+    11                                                   wire r0 = i_pair[0];
+    12              1                     517182         wire x = r1 ^ r0;
+    13                                               
+    14              1                     861681         assign o_bm00 = {r1 & r0, x};   // Branch Metric cho nhánh 00
+    15              1                     861681         assign o_bm01 = {r1 & ~r0, ~x}; // Branch Metric cho nhánh 01
+    16              1                     861681         assign o_bm10 = {~r1 & r0, ~x}; // Branch Metric cho nhánh 10
+    17              1                     861681         assign o_bm11 = {~r1 & ~r0, x};  // Branch Metric cho nhánh 11
+    18                                               
+    19                                               endmodule
+
+Expression Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Expression Terms             2         2         0    100.00
+
+================================Expression Details================================
+
+Expression Coverage for file ../../rtl/branch_metric_unit.v --
+
+-----------Focused Expression View (Bimodal)------------
+Line       12 Item    1  (r1 ^ r0)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+
+
+=================================================================================
+=== File: ../../rtl/extractor_unit.v
+=================================================================================
+Statement Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                           24        24         0    100.00
+
+================================Statement Details================================
+
+Statement Coverage for file ../../rtl/extractor_unit.v --
+
+    1                                                module extractor_unit (
+    2                                                    input wire clk,
+    3                                                    input wire rstn,
+    4                                                
+    5                                                    input wire viterbi_enable,
+    6                                                    input wire [15:0] input_data,
+    7                                                
+    8                                                    output wire [1:0] o_pair,
+    9                                                    output wire o_valid, 
+    10                                                   output wire o_sof
+    11                                               );
+    12                                               
+    13                                                   reg [15:0] frame; // thanh ghi chứa dữ liệu đầu vào
+    14                                                   reg [3:0] count;
+    15                                                   reg busy; // trạng thái bận của EU
+    16                                               
+    17              1                     274386         wire accept = viterbi_enable && ~busy && rstn;
+    18                                               
+    19                                                   // Nạp dữ liệu vào thanh ghi frame 
+    20              1                     162103         always @(posedge clk) begin
+    21                                                       if (accept) begin
+    22              1                      68996                 frame <= input_data;
+    23                                                       end
+    24                                                   end
+    25                                               
+    26                                                   // Điều khiển trạng thái hoạt động busy và bộ đếm count
+    27              1                    1034258         always @(posedge clk or negedge rstn) begin
+    28                                                       if (!rstn) begin
+    29              1                        282                 busy <= 1'b0;
+    30              1                        282                 count <= 4'd0;
+    31                                                       end
+    32                                                       else if (accept) begin
+    33              1                      68996                 busy <= 1'b1;
+    34              1                      68996                 count <= 4'd0;
+    35                                                       end
+    36                                                       else if (busy && (count < 4'd12)) begin
+    37              1                     827874                 count <= count + 1'b1;
+    38                                                       end
+    39                                                       else if (busy && (count == 4'd12)) begin
+    40              1                      68983                 busy <= 1'b0;
+    41              1                      68983                 count <= 4'd12;
+    42                                                       end
+    43                                                   end
+    44                                               
+    45                                                   reg [1:0] pair_sel;
+    46                                               
+    47              1                     897066         always @(count or frame) begin
+    48              1                     897066             pair_sel = 2'b00;
+    49                                               
+    50                                                       case (count[2:0])
+    51              1                     138094                 3'd0: pair_sel = frame[15:14];
+    52              1                     137999                 3'd1: pair_sel = frame[13:12];
+    53              1                     137988                 3'd2: pair_sel = frame[11:10];
+    54              1                     137987                 3'd3: pair_sel = frame[9:8];
+    55              1                     137988                 3'd4: pair_sel = frame[7:6];
+    56              1                      69003                 3'd5: pair_sel = frame[5:4];
+    57              1                      69003                 3'd6: pair_sel = frame[3:2];
+    58              1                      69003                 3'd7: pair_sel = frame[1:0];
+    59                                                       endcase
+    60                                                   end
+    61                                               
+    62              1                     966094         assign o_valid = busy && (count < 4'd8);
+    63              1                    1035014         assign o_sof = o_valid && (count == 4'd0);
+    64              1                     976595         assign o_pair = o_valid ? pair_sel : 2'b00;
+    65                                               
+    66                                               endmodule 
+
+Branch Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Branches                        18        18         0    100.00
+
+================================Branch Details================================
+
+Branch Coverage for file ../../rtl/extractor_unit.v --
+
+------------------------------------IF Branch------------------------------------
+    21                                    162103     Count coming in to IF
+    21              1                      68996             if (accept) begin
+                                           93107     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    28                                   1034258     Count coming in to IF
+    28              1                        282             if (!rstn) begin
+    32              1                      68996             else if (accept) begin
+    36              1                     827874             else if (busy && (count < 4'd12)) begin
+    39              1                      68983             else if (busy && (count == 4'd12)) begin
+                                           68123     All False Count
+Branch totals: 5 hits of 5 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    50                                    897066     Count coming in to CASE
+    51              1                     138094                 3'd0: pair_sel = frame[15:14];
+    52              1                     137999                 3'd1: pair_sel = frame[13:12];
+    53              1                     137988                 3'd2: pair_sel = frame[11:10];
+    54              1                     137987                 3'd3: pair_sel = frame[9:8];
+    55              1                     137988                 3'd4: pair_sel = frame[7:6];
+    56              1                      69003                 3'd5: pair_sel = frame[5:4];
+    57              1                      69003                 3'd6: pair_sel = frame[3:2];
+    58              1                      69003                 3'd7: pair_sel = frame[1:0];
+                                               1     All False Count
+Branch totals: 9 hits of 9 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    64                                    976590     Count coming in to IF
+    64              1                     585173         assign o_pair = o_valid ? pair_sel : 2'b00;
+    64              2                     391417         assign o_pair = o_valid ? pair_sel : 2'b00;
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Condition Terms              4         4         0    100.00
+
+================================Condition Details================================
+
+Condition Coverage for file ../../rtl/extractor_unit.v --
+
+----------------Focused Condition View-------------------
+Line       36 Item    1  (busy && (count < 12))
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       39 Item    1  (busy && (count == 12))
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Expression Terms             7         7         0    100.00
+
+================================Expression Details================================
+
+Expression Coverage for file ../../rtl/extractor_unit.v --
+
+----------------Focused Expression View-----------------
+Line       17 Item    1  ((viterbi_enable && ~busy) && rstn)
+Expression totals: 3 of 3 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       62 Item    1  (busy && (count < 8))
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       63 Item    1  (o_valid && (count == 0))
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+
+
+=================================================================================
+=== File: ../../rtl/survivor_memory_unit.v
+=================================================================================
+Statement Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                           29        29         0    100.00
+
+================================Statement Details================================
+
+Statement Coverage for file ../../rtl/survivor_memory_unit.v --
+
+    1                                                module survivor_memory_unit (
+    2                                                    input wire clk,
+    3                                                    input wire rstn,
+    4                                                
+    5                                                    input wire i_valid,
+    6                                                    input wire i_sof,
+    7                                                    
+    8                                                    input wire i_dec_00,
+    9                                                    input wire i_dec_01,
+    10                                                   input wire i_dec_10,
+    11                                                   input wire i_dec_11,
+    12                                               
+    13                                                   output wire o_bck_dec_00,
+    14                                                   output wire o_bck_dec_01,
+    15                                                   output wire o_bck_dec_10,
+    16                                                   output wire o_bck_dec_11,
+    17                                               
+    18                                                   output reg o_memory_done
+    19                                               );
+    20                                               
+    21                                                   reg [3:0] mem [0:5];
+    22                                                   reg [2:0] k;    // chỉ số bước (pha ghi) (0 -> 7) / chỉ số đọc (pha đọc) (0 -> 5)
+    23                                                   reg read_mode; // WRITE = 0, READ = 1
+    24                                               
+    25                                                   wire [3:0] D = {i_dec_00, i_dec_01, i_dec_10, i_dec_11};
+    26                                               
+    27                                                   // ctrl_fsm
+    28              1                    1034242         always @(posedge clk or negedge rstn) begin
+    29                                                       if (!rstn) begin
+    30              1                        282                 k <= 3'd0;
+    31              1                        282                 read_mode <= 1'b0;
+    32              1                        282                 o_memory_done <= 1'b0;
+    33                                                       end
+    34                                                       else begin
+    35              1                    1033960                 o_memory_done <= 1'b0;
+    36                                               
+    37                                                           if (!read_mode) begin   // pha GHI
+    38                                                               if (i_valid) begin
+    39                                                                   if (i_sof) begin
+    40              1                      68995                             k <= 3'd1;
+    41                                                                   end
+    42                                                                   else if (k == 3'd7) begin
+    43              1                      68988                             k <= 3'd0;
+    44              1                      68988                             read_mode <= 1'b1;
+    45              1                      68988                             o_memory_done <= 1'b1;
+    46                                                                   end
+    47                                                                   else begin
+    48              1                     413949                             k <= k + 3'd1;
+    49                                                                   end
+    50                                                               end
+    51                                                           end
+    52                                                           else begin
+    53                                                               if (k == 3'd5) begin    // pha Đọc
+    54              1                      68982                         k <= 3'd0;
+    55              1                      68982                         read_mode <= 1'b0;
+    56                                                               end
+    57                                                               else begin
+    58              1                     344925                         k <= k + 3'd1;
+    59                                                               end
+    60                                                           end
+    61                                                       end
+    62                                                   end
+    63                                                   
+    64              1                     414462         wire wr_enable = rstn && i_valid && ~read_mode && ~i_sof;
+    65                                               
+    66                                                   // write_ctrl: Ghi dữ liệu vào bộ nhớ
+    67              1                    1033939         always @(posedge clk) begin
+    68                                                       if (wr_enable) begin
+    69                                                           case (k)
+    70              1                      68993                     3'd2: mem[0] <= D;
+    71              1                      68992                     3'd3: mem[1] <= D;
+    72              1                      68991                     3'd4: mem[2] <= D;
+    73              1                      68990                     3'd5: mem[3] <= D;
+    74              1                      68989                     3'd6: mem[4] <= D;
+    75              1                      68988                     3'd7: mem[5] <= D;
+    76                                                               default: begin
+    77                                                                   // không ghi vào bộ nhớ
+    78                                                               end
+    79                                                           endcase
+    80                                                       end
+    81                                                   end
+    82                                               
+    83                                                   // rd_mux: Đọc dữ liệu từ bộ nhớ
+    84                                                   reg [3:0] rd_data;
+    85              1                     966051         wire rd_en = read_mode && (k <= 3'd5);
+    86                                               
+    87              1                     966052         always @(*) begin
+    88              1                     966052             rd_data = 4'b0;
+    89                                               
+    90                                                       if (rd_en) begin
+    91              1                     413946                 rd_data = mem[5-k];
+    92                                                       end
+    93                                                   end
+    94                                               
+    95              1                     594379         assign o_bck_dec_00 = read_mode ? rd_data[3] : 1'b0;
+    96              1                     594379         assign o_bck_dec_01 = read_mode ? rd_data[2] : 1'b0;
+    97              1                     594379         assign o_bck_dec_10 = read_mode ? rd_data[1] : 1'b0;
+    98              1                     594379         assign o_bck_dec_11 = read_mode ? rd_data[0] : 1'b0;
+    99                                               
+    100                                              
+    101                                              endmodule
+
+Branch Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Branches                        30        30         0    100.00
+
+================================Branch Details================================
+
+Branch Coverage for file ../../rtl/survivor_memory_unit.v --
+
+------------------------------------IF Branch------------------------------------
+    29                                   1034242     Count coming in to IF
+    29              1                        282             if (!rstn) begin
+    34              1                    1033960             else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    37                                   1033960     Count coming in to IF
+    37              1                     620053                 if (!read_mode) begin   // pha GHI
+    52              1                     413907                 else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    38                                    620053     Count coming in to IF
+    38              1                     551932                     if (i_valid) begin
+                                           68121     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    39                                    551932     Count coming in to IF
+    39              1                      68995                         if (i_sof) begin
+    42              1                      68988                         else if (k == 3'd7) begin
+    47              1                     413949                         else begin
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    53                                    413907     Count coming in to IF
+    53              1                      68982                     if (k == 3'd5) begin    // pha Đọc
+    57              1                     344925                     else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    68                                   1033939     Count coming in to IF
+    68              1                     482937             if (wr_enable) begin
+                                          551002     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    69                                    482937     Count coming in to CASE
+    70              1                      68993                     3'd2: mem[0] <= D;
+    71              1                      68992                     3'd3: mem[1] <= D;
+    72              1                      68991                     3'd4: mem[2] <= D;
+    73              1                      68990                     3'd5: mem[3] <= D;
+    74              1                      68989                     3'd6: mem[4] <= D;
+    75              1                      68988                     3'd7: mem[5] <= D;
+    76              1                      68994                     default: begin
+Branch totals: 7 hits of 7 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    90                                    966052     Count coming in to IF
+    90              1                     413946             if (rd_en) begin
+                                          552106     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    95                                    594374     Count coming in to IF
+    95              1                     466119         assign o_bck_dec_00 = read_mode ? rd_data[3] : 1'b0;
+    95              2                     128255         assign o_bck_dec_00 = read_mode ? rd_data[3] : 1'b0;
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    96                                    594374     Count coming in to IF
+    96              1                     466119         assign o_bck_dec_01 = read_mode ? rd_data[2] : 1'b0;
+    96              2                     128255         assign o_bck_dec_01 = read_mode ? rd_data[2] : 1'b0;
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    97                                    594374     Count coming in to IF
+    97              1                     466119         assign o_bck_dec_10 = read_mode ? rd_data[1] : 1'b0;
+    97              2                     128255         assign o_bck_dec_10 = read_mode ? rd_data[1] : 1'b0;
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    98                                    594374     Count coming in to IF
+    98              1                     466119         assign o_bck_dec_11 = read_mode ? rd_data[0] : 1'b0;
+    98              2                     128255         assign o_bck_dec_11 = read_mode ? rd_data[0] : 1'b0;
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Condition Terms              2         2         0    100.00
+
+================================Condition Details================================
+
+Condition Coverage for file ../../rtl/survivor_memory_unit.v --
+
+----------------Focused Condition View-------------------
+Line       42 Item    1  (k == 7)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       53 Item    1  (k == 5)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Expression Terms            14        14         0    100.00
+
+================================Expression Details================================
+
+Expression Coverage for file ../../rtl/survivor_memory_unit.v --
+
+----------------Focused Expression View-----------------
+Line       64 Item    1  (((rstn && i_valid) && ~read_mode) && ~i_sof)
+Expression totals: 4 of 4 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       85 Item    1  (read_mode && (k <= 5))
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       95 Item    1  (read_mode? rd_data[3]: 1'b0)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       96 Item    1  (read_mode? rd_data[2]: 1'b0)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       97 Item    1  (read_mode? rd_data[1]: 1'b0)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       98 Item    1  (read_mode? rd_data[0]: 1'b0)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+
+
+=================================================================================
+=== File: ../../rtl/traceback_unit.v
+=================================================================================
+Statement Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                           25        25         0    100.00
+
+================================Statement Details================================
+
+Statement Coverage for file ../../rtl/traceback_unit.v --
+
+    1                                                module traceback_unit (
+    2                                                    input wire clk,
+    3                                                    input wire rstn,
+    4                                                
+    5                                                    input wire i_memory_done,
+    6                                                    input wire [1:0] i_slt_node,
+    7                                                
+    8                                                    input wire i_bck_dec_00,
+    9                                                    input wire i_bck_dec_01,
+    10                                                   input wire i_bck_dec_10,
+    11                                                   input wire i_bck_dec_11,
+    12                                               
+    13                                                   output wire [7:0] output_data,
+    14                                                   output reg output_done
+    15                                               );
+    16                                               
+    17                                                   reg [8:0] sh; // lưu các bit thông tin đã khôi phục + bit Sentinel
+    18                                                   reg [1:0] cur; // trạng thái hiện tại để truy vết
+    19                                                   reg run; // cờ báo tbu đang truy vết
+    20                                                   reg done_pending;
+    21                                               
+    22                                               
+    23                                                   // Chọn trạng thái hiện tại để truy vết
+    24              1                     816162         wire [1:0] target = i_memory_done ? i_slt_node : cur;
+    25                                               
+    26                                               
+    27                                                   // Chọn bit quyết định sống sot của trạng thái hiện tại target
+    28                                                   reg d;
+    29              1                     805090         always @(*) begin
+    30                                                       case (target)
+    31              1                     212012                 2'b00: d = i_bck_dec_00;
+    32              1                     219039                 2'b01: d = i_bck_dec_01;
+    33              1                     225691                 2'b10: d = i_bck_dec_10;
+    34              1                     148343                 2'b11: d = i_bck_dec_11;
+    35                                                       endcase
+    36                                                   end
+    37                                               
+    38                                               
+    39                                                   wire bit_in = target[1]; // bit thông tin khôi phục
+    40              1                     622626         wire [1:0] next_node = {target[0], d}; // trạng thái liền trước
+    41                                               
+    42              1                     559174         always @(posedge clk) begin
+    43                                                       if (i_memory_done | run) begin
+    44              1                     490096                 cur <= next_node;
+    45                                                       end
+    46                                                   end
+    47                                               
+    48                                                   // Control logic 
+    49              1                     759103         always @(posedge clk or negedge rstn) begin
+    50                                                       if (!rstn) begin
+    51              1                        282                 sh <= 9'b0;
+    52              1                        282                 run <= 1'b0;
+    53              1                        282                 output_done <= 1'b0;
+    54              1                        282                 done_pending <= 1'b0;
+    55                                                       end
+    56                                                       else begin
+    57              1                     758821                 output_done <= done_pending;
+    58              1                     758821                 done_pending <= 1'b0;
+    59                                               
+    60                                                           if (i_memory_done) begin
+    61              1                      68987                     sh <= {bit_in, 1'b1, 7'b0};
+    62              1                      68987                     run <= 1'b1;
+    63              1                      68987                     output_done <= 1'b0;
+    64              1                      68987                     done_pending <= 1'b0;
+    65                                                           end
+    66                                                           else if (run) begin
+    67              1                     482881                     sh <= {bit_in, sh[8:1]};
+    68                                               
+    69                                                               if (sh[1] == 1'b1) begin
+    70              1                      68980                         run <= 1'b0;
+    71              1                      68980                         done_pending <= 1'b1;
+    72                                                               end
+    73                                                               else begin
+    74              1                     413901                         run <= 1'b1;
+    75                                                               end
+    76                                                           end
+    77                                                       end
+    78                                                   end
+    79                                               
+    80                                               
+    81              1                     552106         assign output_data = sh[8:1];
+    82                                               
+    83                                               endmodule
+
+Branch Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Branches                        16        16         0    100.00
+
+================================Branch Details================================
+
+Branch Coverage for file ../../rtl/traceback_unit.v --
+
+------------------------------------IF Branch------------------------------------
+    24                                    816157     Count coming in to IF
+    24              1                      68989         wire [1:0] target = i_memory_done ? i_slt_node : cur;
+    24              2                     747168         wire [1:0] target = i_memory_done ? i_slt_node : cur;
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    30                                    805090     Count coming in to CASE
+    31              1                     212012                 2'b00: d = i_bck_dec_00;
+    32              1                     219039                 2'b01: d = i_bck_dec_01;
+    33              1                     225691                 2'b10: d = i_bck_dec_10;
+    34              1                     148343                 2'b11: d = i_bck_dec_11;
+                                               5     All False Count
+Branch totals: 5 hits of 5 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    43                                    559174     Count coming in to IF
+    43              1                     490096             if (i_memory_done | run) begin
+                                           69078     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    50                                    759103     Count coming in to IF
+    50              1                        282             if (!rstn) begin
+    56              1                     758821             else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    60                                    758821     Count coming in to IF
+    60              1                      68987                 if (i_memory_done) begin
+    66              1                     482881                 else if (run) begin
+                                          206953     All False Count
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    69                                    482881     Count coming in to IF
+    69              1                      68980                     if (sh[1] == 1'b1) begin
+    73              1                     413901                     else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Condition Terms              2         2         0    100.00
+
+================================Condition Details================================
+
+Condition Coverage for file ../../rtl/traceback_unit.v --
+
+----------------Focused Condition View-------------------
+Line       43 Item    1  (i_memory_done | run)
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+
+
+
+Total Coverage By File (code coverage only, filtered view): 100.00%
+

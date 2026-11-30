@@ -18,6 +18,8 @@ module tb_viterbi_top_files;
   integer wait_cycles;
   reg [15:0] input_frame;
   reg [7:0] expected_data;
+  string input_path;
+  string output_path;
 
   viterbi_top dut (
     .clk(clk),
@@ -64,11 +66,16 @@ module tb_viterbi_top_files;
   endtask
 
   initial begin
-    input_fd = $fopen("C:/Source_Code/Viterbi_Decoder/tb/input.txt", "r");
-    output_fd = $fopen("C:/Source_Code/Viterbi_Decoder/tb/output.txt", "r");
+    input_path = "input.txt";
+    output_path = "output.txt";
+    if (!$value$plusargs("INPUT=%s", input_path)) input_path = "input.txt";
+    if (!$value$plusargs("OUTPUT=%s", output_path)) output_path = "output.txt";
+
+    input_fd = $fopen(input_path, "r");
+    output_fd = $fopen(output_path, "r");
     if (input_fd == 0 || output_fd == 0) begin
       errors = errors + 1;
-      $display("LOI: khong mo duoc ../tb/input.txt hoac ../tb/output.txt (hay chay tu thu muc sim)");
+      $display("LOI: khong mo duoc input=%s output=%s", input_path, output_path);
       if (input_fd != 0) $fclose(input_fd);
       if (output_fd != 0) $fclose(output_fd);
       $display("KET QUA: FAILED");
