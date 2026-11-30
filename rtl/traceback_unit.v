@@ -17,7 +17,6 @@ module traceback_unit (
     reg [8:0] sh; // lưu các bit thông tin đã khôi phục + bit Sentinel
     reg [1:0] cur; // trạng thái hiện tại để truy vết
     reg run; // cờ báo tbu đang truy vết
-    reg done_pending;
 
 
     // Chọn trạng thái hiện tại để truy vết
@@ -51,24 +50,21 @@ module traceback_unit (
             sh <= 9'b0;
             run <= 1'b0;
             output_done <= 1'b0;
-            done_pending <= 1'b0;
         end
         else begin
-            output_done <= done_pending;
-            done_pending <= 1'b0;
+            output_done <= 1'b0;
 
             if (i_memory_done) begin
                 sh <= {bit_in, 1'b1, 7'b0};
                 run <= 1'b1;
                 output_done <= 1'b0;
-                done_pending <= 1'b0;
             end
             else if (run) begin
                 sh <= {bit_in, sh[8:1]};
 
                 if (sh[1] == 1'b1) begin
                     run <= 1'b0;
-                    done_pending <= 1'b1;
+                    output_done <= 1'b1;
                 end
                 else begin
                     run <= 1'b1;

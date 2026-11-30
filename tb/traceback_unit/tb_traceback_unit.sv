@@ -64,23 +64,15 @@ module tb_traceback_unit;
       @(posedge clk);
       #1;
       if (i == 0) begin
-        if (output_done !== 1'b0 || output_data !== 8'hCA) begin
+        if (output_done !== 1'b1 || output_data !== 8'hCA) begin
           errors = errors + 1;
-          $display("LOI TBU F3E2: done=%b data=%02h, mong doi done=0 data=CA",
+          $display("LOI TBU F3E2: done=%b data=%02h, mong doi done=1 data=CA",
                    output_done, output_data);
         end
       end else if (output_done !== 1'b0) begin
         errors = errors + 1;
         $display("LOI TBU: output_done len som");
       end
-    end
-
-    @(posedge clk);
-    #1;
-    if (output_done !== 1'b1 || output_data !== 8'hCA) begin
-      errors = errors + 1;
-      $display("LOI TBU F3E2: done=%b data=%02h, mong doi done=1 data=CA",
-               output_done, output_data);
     end
 
     @(posedge clk);
