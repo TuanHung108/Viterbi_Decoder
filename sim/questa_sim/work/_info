@@ -1,0 +1,494 @@
+m255
+K4
+z2
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dC:/Source_Code/VLSI/Viterbi_Decoder/sim
+vadd_compare_select_unit
+Z1 DXx6 sv_std 3 std 0 22 d=_JfHTnXCN[H5FjiaJJc0
+Z2 !s110 1796731613
+!i10b 1
+!s100 AzAi^b8<^<5Jl7[7f<nC=0
+I]=kWT8idbn04=:j8XHCeo2
+Z3 VDg1SIo80bB@j0V0VzS_@n1
+!s105 add_compare_select_unit_v_unit
+S1
+Z4 dC:/Source_Code/VLSI/Viterbi_Decoder/sim/questa_sim
+w1795519297
+8../../rtl/add_compare_select_unit.v
+F../../rtl/add_compare_select_unit.v
+L0 1
+Z5 OL;L;10.7c;67
+r1
+!s85 0
+31
+Z6 !s108 1796731613.000000
+Z7 !s107 ../../tb/test_case/traceback_unit/8.5.2_UT_12_decode_done.sv|../../tb/test_case/traceback_unit/8.5.1_UT_11_reset.sv|../../tb/test_case/survivor_memory_unit/8.4.2_UT_10_reverse_read.sv|../../tb/test_case/survivor_memory_unit/8.4.1_UT_09_write_done.sv|../../tb/test_case/add_compare_select_unit/8.3.2_UT_08_final_node.sv|../../tb/test_case/add_compare_select_unit/8.3.1_UT_07_survivor_decisions.sv|../../tb/test_case/extractor_unit/8.2.4_UT_06_idle_after_frame.sv|../../tb/test_case/extractor_unit/8.2.3_UT_05_busy_enable.sv|../../tb/test_case/extractor_unit/8.2.2_UT_04_frame_pairs.sv|../../tb/test_case/extractor_unit/8.2.1_UT_03_reset_enable.sv|../../tb/test_case/branch_metric_unit/8.1.2_UT_02_f3e2_pairs.sv|../../tb/test_case/branch_metric_unit/8.1.1_UT_01_all_pairs.sv|../../tb/test_case/traceback_unit/5.5.1_TC_35_traceback.sv|../../tb/test_case/survivor_memory_unit/5.4.1_TC_34_memory.sv|../../tb/test_case/add_compare_select_unit/5.3.1_TC_33_first_steps.sv|../../tb/test_case/add_compare_select_unit/5.3.1_TC_32_path_metrics.sv|../../tb/test_case/branch_metric_unit/5.2.1_TC_31_hamming_metrics.sv|../../tb/test_case/extractor_unit/5.1.1_TC_30_drain.sv|../../tb/test_case/extractor_unit/5.1.1_TC_29_pair_order.sv|../../tb/test_case/viterbi_top/4.2.2_TC_28_bit_order.sv|../../tb/test_case/viterbi_top/4.2.1_TC_27_output_data_on_done.sv|../../tb/test_case/viterbi_top/4.1.3_TC_26_idle_no_done.sv|../../tb/test_case/viterbi_top/4.1.2_TC_25_done_pulse_width.sv|../../tb/test_case/viterbi_top/4.1.1_TC_24_latency_16.sv|../../tb/test_case/viterbi_top/3.4.2_TC_22_tie_break.sv|../../tb/test_case/viterbi_top/3.3.1_3.4.1_TC_21_exhaustive_reference.sv|../../tb/test_case/viterbi_top/3.3.2_TC_20_multi_bit_error.sv|../../tb/test_case/viterbi_top/3.2.3_TC_18_special_patterns.sv|../../tb/test_case/viterbi_top/3.2.2_TC_17_all_messages.sv|../../tb/test_case/viterbi_top/3.2.1_TC_16_spec_example.sv|../../tb/test_case/viterbi_top/3.1.1_TC_15_file_vectors.sv|../../tb/test_case/viterbi_top/2.3.2_TC_14_random_gap.sv|../../tb/test_case/viterbi_top/2.3.1_TC_13_back_to_back_14.sv|../../tb/test_case/viterbi_top/2.2.1_TC_12_enable_at_T14.sv|../../tb/test_case/viterbi_top/2.2.1_TC_11_enable_while_busy.sv|../../tb/test_case/viterbi_top/2.1.2_TC_10_enable_held_high.sv|../../tb/test_case/viterbi_top/2.1.2_TC_09_one_done_per_frame.sv|../../tb/test_case/viterbi_top/2.1.1_TC_08_data_change_after_accept.sv|../../tb/test_case/viterbi_top/2.1.1_TC_07_sample_at_T0.sv|../../tb/test_case/viterbi_top/1.2.4_TC_06_random_init.sv|../../tb/test_case/viterbi_top/1.2.3_TC_05_enable_during_reset.sv|../../tb/test_case/viterbi_top/1.2.2_TC_04_reset_mid_cycle.sv|../../tb/test_case/viterbi_top/1.2.2_TC_03_reset_each_cycle.sv|../../tb/test_case/viterbi_top/1.2.1_TC_02_reset_idle.sv|../../tb/tb_top.sv|../../tb/viterbi_tb_if.sv|../../rtl/viterbi_top.v|../../rtl/traceback_unit.v|../../rtl/survivor_memory_unit.v|../../rtl/add_compare_select_unit.v|../../rtl/branch_metric_unit.v|../../rtl/extractor_unit.v|
+Z8 !s90 -sv|+incdir+../../tb|-f|filelist.f|
+!i113 0
+Z9 o-sv -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+Z10 !s92 -sv +incdir+../../tb -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+Z11 tCvgOpt 0
+vbranch_metric_unit
+R1
+R2
+!i10b 1
+!s100 S`[YlRN<o1CY7Q5OJ`zUQ1
+I[MFAWmU_PdU2h>ZAU]N6z3
+R3
+!s105 branch_metric_unit_v_unit
+S1
+R4
+w1795518363
+8../../rtl/branch_metric_unit.v
+F../../rtl/branch_metric_unit.v
+L0 1
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 0
+R9
+R10
+R11
+vextractor_unit
+R1
+R2
+!i10b 1
+!s100 LZ>1cEjIX9W7Ffm>9eD;I0
+I<V@mVO1bde0kX6F:g[9^03
+R3
+!s105 extractor_unit_v_unit
+S1
+R4
+w1795518133
+8../../rtl/extractor_unit.v
+F../../rtl/extractor_unit.v
+L0 1
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 0
+R9
+R10
+R11
+vsurvivor_memory_unit
+R1
+R2
+!i10b 1
+!s100 B0jhNfJf:_HSU5Fbmj6]J0
+IkmYB`dSCG^U_UJfGe4`?j2
+R3
+!s105 survivor_memory_unit_v_unit
+S1
+R4
+w1795692952
+8../../rtl/survivor_memory_unit.v
+F../../rtl/survivor_memory_unit.v
+L0 1
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 0
+R9
+R10
+R11
+vtb_add_compare_select_unit
+R1
+Z12 !s110 1796730208
+!i10b 1
+!s100 2_S8gVI5U2:ad@79^oR__2
+I=hLAXO]XcSYeVfiH^^TVF1
+R3
+!s105 testcase_add_compare_select_unit_sv_unit
+S1
+R0
+Z13 w1796729920
+8../tb/test_case/add_compare_select_unit/testcase_add_compare_select_unit.sv
+F../tb/test_case/add_compare_select_unit/testcase_add_compare_select_unit.sv
+L0 3
+R5
+r1
+!s85 0
+31
+Z14 !s108 1796730208.000000
+Z15 !s107 ../tb/tb_top.sv|../tb/test_case/viterbi_top/testcase_viterbi_top_exhaustive.sv|../tb/test_case/viterbi_top/testcase_viterbi_top_directed.sv|../tb/test_case/viterbi_top/testcase_viterbi_top_files.sv|../tb/test_case/viterbi_top/testcase_viterbi_top_f3e2.sv|../tb/test_case/traceback_unit/testcase_traceback_unit.sv|../tb/test_case/survivor_memory_unit/testcase_survivor_memory_unit.sv|../tb/test_case/add_compare_select_unit/testcase_add_compare_select_unit.sv|../tb/test_case/extractor_unit/testcase_extractor_unit.sv|../tb/test_case/branch_metric_unit/testcase_branch_metric_unit.sv|../tb/tb_control_if.sv|../rtl/viterbi_top.v|../rtl/traceback_unit.v|../rtl/survivor_memory_unit.v|../rtl/add_compare_select_unit.v|../rtl/branch_metric_unit.v|../rtl/extractor_unit.v|
+Z16 !s90 -sv|-f|filelist.f|
+!i113 0
+R9
+R11
+vtb_branch_metric_unit
+R1
+R12
+!i10b 1
+!s100 m3JhBQILgfQ<T`<`4AgX22
+IT0=Ym9KY8zRJ3;[]dQE2[3
+R3
+!s105 testcase_branch_metric_unit_sv_unit
+S1
+R0
+R13
+8../tb/test_case/branch_metric_unit/testcase_branch_metric_unit.sv
+F../tb/test_case/branch_metric_unit/testcase_branch_metric_unit.sv
+L0 3
+R5
+r1
+!s85 0
+31
+R14
+R15
+R16
+!i113 0
+R9
+R11
+Ytb_control_if
+R1
+R12
+!i10b 1
+!s100 0a<l`1[H6<a<C<@cANlV33
+IUmPJF>?H@`8HbOo>cXN1Z3
+R3
+!s105 tb_control_if_sv_unit
+S1
+R0
+R13
+8../tb/tb_control_if.sv
+F../tb/tb_control_if.sv
+L0 1
+R5
+r1
+!s85 0
+31
+R14
+R15
+R16
+!i113 0
+R9
+R11
+vtb_extractor_unit
+R1
+R12
+!i10b 1
+!s100 6b6Mb^9G3UU_NWz2P6YF@2
+IhL0D8ZmU22=Pg8jfj=hKi0
+R3
+!s105 testcase_extractor_unit_sv_unit
+S1
+R0
+R13
+8../tb/test_case/extractor_unit/testcase_extractor_unit.sv
+F../tb/test_case/extractor_unit/testcase_extractor_unit.sv
+L0 3
+R5
+r1
+!s85 0
+31
+R14
+R15
+R16
+!i113 0
+R9
+R11
+vtb_survivor_memory_unit
+R1
+R12
+!i10b 1
+!s100 ?=QB`?kN>lfo8`T4kCR020
+I]jYE`I_TGW;SRMX^NE0]O3
+R3
+!s105 testcase_survivor_memory_unit_sv_unit
+S1
+R0
+R13
+8../tb/test_case/survivor_memory_unit/testcase_survivor_memory_unit.sv
+F../tb/test_case/survivor_memory_unit/testcase_survivor_memory_unit.sv
+L0 3
+R5
+r1
+!s85 0
+31
+R14
+R15
+R16
+!i113 0
+R9
+R11
+vtb_top
+R1
+R2
+!i10b 1
+!s100 @D03A;oL_FU@_:l:mXkid2
+IYDQ_5e7ADWAH9kkNa;nC60
+R3
+!s105 tb_top_sv_unit
+S1
+R4
+w1796731582
+8../../tb/tb_top.sv
+F../../tb/tb_top.sv
+F../../tb/test_case/viterbi_top/1.2.1_TC_02_reset_idle.sv
+F../../tb/test_case/viterbi_top/1.2.2_TC_03_reset_each_cycle.sv
+F../../tb/test_case/viterbi_top/1.2.2_TC_04_reset_mid_cycle.sv
+F../../tb/test_case/viterbi_top/1.2.3_TC_05_enable_during_reset.sv
+F../../tb/test_case/viterbi_top/1.2.4_TC_06_random_init.sv
+F../../tb/test_case/viterbi_top/2.1.1_TC_07_sample_at_T0.sv
+F../../tb/test_case/viterbi_top/2.1.1_TC_08_data_change_after_accept.sv
+F../../tb/test_case/viterbi_top/2.1.2_TC_09_one_done_per_frame.sv
+F../../tb/test_case/viterbi_top/2.1.2_TC_10_enable_held_high.sv
+F../../tb/test_case/viterbi_top/2.2.1_TC_11_enable_while_busy.sv
+F../../tb/test_case/viterbi_top/2.2.1_TC_12_enable_at_T14.sv
+F../../tb/test_case/viterbi_top/2.3.1_TC_13_back_to_back_14.sv
+F../../tb/test_case/viterbi_top/2.3.2_TC_14_random_gap.sv
+F../../tb/test_case/viterbi_top/3.1.1_TC_15_file_vectors.sv
+F../../tb/test_case/viterbi_top/3.2.1_TC_16_spec_example.sv
+F../../tb/test_case/viterbi_top/3.2.2_TC_17_all_messages.sv
+F../../tb/test_case/viterbi_top/3.2.3_TC_18_special_patterns.sv
+F../../tb/test_case/viterbi_top/3.3.2_TC_20_multi_bit_error.sv
+F../../tb/test_case/viterbi_top/3.3.1_3.4.1_TC_21_exhaustive_reference.sv
+F../../tb/test_case/viterbi_top/3.4.2_TC_22_tie_break.sv
+F../../tb/test_case/viterbi_top/4.1.1_TC_24_latency_16.sv
+F../../tb/test_case/viterbi_top/4.1.2_TC_25_done_pulse_width.sv
+F../../tb/test_case/viterbi_top/4.1.3_TC_26_idle_no_done.sv
+F../../tb/test_case/viterbi_top/4.2.1_TC_27_output_data_on_done.sv
+F../../tb/test_case/viterbi_top/4.2.2_TC_28_bit_order.sv
+F../../tb/test_case/extractor_unit/5.1.1_TC_29_pair_order.sv
+F../../tb/test_case/extractor_unit/5.1.1_TC_30_drain.sv
+F../../tb/test_case/branch_metric_unit/5.2.1_TC_31_hamming_metrics.sv
+F../../tb/test_case/add_compare_select_unit/5.3.1_TC_32_path_metrics.sv
+F../../tb/test_case/add_compare_select_unit/5.3.1_TC_33_first_steps.sv
+F../../tb/test_case/survivor_memory_unit/5.4.1_TC_34_memory.sv
+F../../tb/test_case/traceback_unit/5.5.1_TC_35_traceback.sv
+F../../tb/test_case/branch_metric_unit/8.1.1_UT_01_all_pairs.sv
+F../../tb/test_case/branch_metric_unit/8.1.2_UT_02_f3e2_pairs.sv
+F../../tb/test_case/extractor_unit/8.2.1_UT_03_reset_enable.sv
+F../../tb/test_case/extractor_unit/8.2.2_UT_04_frame_pairs.sv
+F../../tb/test_case/extractor_unit/8.2.3_UT_05_busy_enable.sv
+F../../tb/test_case/extractor_unit/8.2.4_UT_06_idle_after_frame.sv
+F../../tb/test_case/add_compare_select_unit/8.3.1_UT_07_survivor_decisions.sv
+F../../tb/test_case/add_compare_select_unit/8.3.2_UT_08_final_node.sv
+F../../tb/test_case/survivor_memory_unit/8.4.1_UT_09_write_done.sv
+F../../tb/test_case/survivor_memory_unit/8.4.2_UT_10_reverse_read.sv
+F../../tb/test_case/traceback_unit/8.5.1_UT_11_reset.sv
+F../../tb/test_case/traceback_unit/8.5.2_UT_12_decode_done.sv
+L0 1
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 0
+R9
+R10
+R11
+vtb_traceback_unit
+R1
+R12
+!i10b 1
+!s100 >_Rc`EbgfKUmBR4zgM=7;3
+IQGUmD<Sc:Gak;k;NKWA[V1
+R3
+!s105 testcase_traceback_unit_sv_unit
+S1
+R0
+R13
+8../tb/test_case/traceback_unit/testcase_traceback_unit.sv
+F../tb/test_case/traceback_unit/testcase_traceback_unit.sv
+L0 3
+R5
+r1
+!s85 0
+31
+R14
+R15
+R16
+!i113 0
+R9
+R11
+vtb_viterbi_top_directed
+R1
+R12
+!i10b 1
+!s100 ]KJ7:B1kbG;zO7`bZMQll0
+Ijoz@]YS]PAL@gjQ=k:>>22
+R3
+!s105 testcase_viterbi_top_directed_sv_unit
+S1
+R0
+R13
+8../tb/test_case/viterbi_top/testcase_viterbi_top_directed.sv
+F../tb/test_case/viterbi_top/testcase_viterbi_top_directed.sv
+L0 3
+R5
+r1
+!s85 0
+31
+R14
+R15
+R16
+!i113 0
+R9
+R11
+vtb_viterbi_top_exhaustive
+R1
+R12
+!i10b 1
+!s100 kjE5LJ:82CmJAi?[8[ZGH3
+IeaccZkHmL14fRiknejjK_2
+R3
+!s105 testcase_viterbi_top_exhaustive_sv_unit
+S1
+R0
+R13
+8../tb/test_case/viterbi_top/testcase_viterbi_top_exhaustive.sv
+F../tb/test_case/viterbi_top/testcase_viterbi_top_exhaustive.sv
+L0 3
+R5
+r1
+!s85 0
+31
+R14
+R15
+R16
+!i113 0
+R9
+R11
+vtb_viterbi_top_f3e2
+R1
+R12
+!i10b 1
+!s100 O<5cz3nTDnaUC1UdXYjM13
+IG;H]We3KZzn7zjQ5OYaGW0
+R3
+!s105 testcase_viterbi_top_f3e2_sv_unit
+S1
+R0
+R13
+8../tb/test_case/viterbi_top/testcase_viterbi_top_f3e2.sv
+F../tb/test_case/viterbi_top/testcase_viterbi_top_f3e2.sv
+L0 3
+R5
+r1
+!s85 0
+31
+R14
+R15
+R16
+!i113 0
+R9
+R11
+vtb_viterbi_top_files
+R1
+R12
+!i10b 1
+!s100 c`15aPF6ei>B?<5QekCjl1
+IJ]G2Wc[NcQk38]MgMe5K52
+R3
+!s105 testcase_viterbi_top_files_sv_unit
+S1
+R0
+w1796730137
+8../tb/test_case/viterbi_top/testcase_viterbi_top_files.sv
+F../tb/test_case/viterbi_top/testcase_viterbi_top_files.sv
+L0 3
+R5
+r1
+!s85 0
+31
+R14
+R15
+R16
+!i113 0
+R9
+R11
+vtraceback_unit
+R1
+R2
+!i10b 1
+!s100 P;0z@A5Z^=4?3^R3YTAWc0
+I@GT]z8QN1^Wa_I5=b69z?3
+R3
+!s105 traceback_unit_v_unit
+S1
+R4
+w1796025417
+8../../rtl/traceback_unit.v
+F../../rtl/traceback_unit.v
+L0 1
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 0
+R9
+R10
+R11
+Yviterbi_tb_if
+R1
+R2
+!i10b 1
+!s100 W6OF;7a`b`F50=Oz^h5YE3
+IP3AljCic0=;2B_kRhSkVC1
+R3
+!s105 viterbi_tb_if_sv_unit
+S1
+R4
+w1796731368
+8../../tb/viterbi_tb_if.sv
+F../../tb/viterbi_tb_if.sv
+L0 1
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 0
+R9
+R10
+R11
+vviterbi_top
+R1
+R2
+!i10b 1
+!s100 lfW@eNml9L=U?m5c;8bb`3
+IJJQ]1;CJ^KbX^i7bZmnm?0
+R3
+!s105 viterbi_top_v_unit
+S1
+R4
+w1795522308
+8../../rtl/viterbi_top.v
+F../../rtl/viterbi_top.v
+L0 1
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 0
+R9
+R10
+R11
