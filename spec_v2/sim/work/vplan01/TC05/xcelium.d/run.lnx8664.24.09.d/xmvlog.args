@@ -1,0 +1,31 @@
+//
+// File created by:  xrun
+// Do not modify this file
+//
+-XLMODE
+./xcelium.d/run.lnx8664.24.09.d
+-RUNMODE
+-sv
+-INCDIR
+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb
+-INCDIR
+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb/test_case
+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/viterbi_top.v
+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/frame_survivor_bank.v
+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/viterbi_controller.v
+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/path_metric_bank.v
+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/add_compare_select_unit.v
+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/traceback_unit.v
+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb/viterbi_tb_if.sv
+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb/test_case/TC05_frame_bank.sv
+-CDSLIB
+./xcelium.d/run.lnx8664.24.09.d/cdsrun.lib
+-HDLVAR
+./xcelium.d/run.lnx8664.24.09.d/hdlrun.var
+-no_analogsolver
+-MESSAGES
+-UPDATE
+-XLLIBSTORE
+./xcelium.d/run.lnx8664.24.09.d/xllibs
+-ALLOWUNBOUND
+-hastop

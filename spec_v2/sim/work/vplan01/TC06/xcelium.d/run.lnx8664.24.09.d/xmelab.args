@@ -1,0 +1,35 @@
+//
+// File created by:  xrun
+// Do not modify this file
+//
++TEST=TC06
++DATA_DIR=/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/data
++WAVE_DIR=/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/data/spec_waveform
++CHI_TIET
++incdir+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb
++incdir+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb/test_case
+-timescale
+1ns/1ps
+-ACCESS
++rwc
+-COVERAGE
+b:e:f
+-COVDUT
+path_metric_bank
+-COVFILE
+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/scripts/coverage.ccf
+-no_analogsolver
+-MESSAGES
+tb_metric_bank
+-dms_perf
+-XLMODE
+./xcelium.d/run.lnx8664.24.09.d
+-RUNMODE
+-CDSLIB
+./xcelium.d/run.lnx8664.24.09.d/cds.lib
+-HDLVAR
+./xcelium.d/run.lnx8664.24.09.d/hdl.var
+-WORK
+worklib
+-IRUNHASTOP
+-HASXLMODE

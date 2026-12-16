@@ -1,0 +1,12 @@
+//
+// File created by:  xrun
+// Do not modify this file
+//
+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/viterbi_top.v
+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/frame_survivor_bank.v
+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/viterbi_controller.v
+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/path_metric_bank.v
+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/add_compare_select_unit.v
+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/traceback_unit.v
+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb/viterbi_tb_if.sv
+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb/test_case/TC05_frame_bank.sv

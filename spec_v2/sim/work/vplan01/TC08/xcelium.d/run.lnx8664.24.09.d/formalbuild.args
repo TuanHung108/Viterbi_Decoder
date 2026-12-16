@@ -1,0 +1,15 @@
+//
+// File created by:  xrun
+// Do not modify this file
+//
++NoArgsToLog
+-64bit
+-COVERAGE
+b:e:f
+-COVWORKDIR
+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/unit/TC08
+-COVSCOPE
+scope
+-COVTEST
+TC08
+-UPDATE

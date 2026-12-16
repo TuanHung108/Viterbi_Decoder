@@ -1,0 +1,9 @@
+//
+// File created by:  xrun
+// Do not modify this file
+//
+-sv
+-INCDIR
+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb
+-INCDIR
+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb/test_case

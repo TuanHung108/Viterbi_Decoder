@@ -1,0 +1,35 @@
+//
+// File created by:  xrun
+// Do not modify this file
+//
++TEST=TC08
++DATA_DIR=/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/data
++WAVE_DIR=/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/data/spec_waveform
++CHI_TIET
++incdir+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb
++incdir+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb/test_case
+-COVWORKDIR
+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/unit/TC08
+-COVSCOPE
+scope
+-COVTEST
+TC08
+-INPUT
+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/scripts/wave.tcl
+-MESSAGES
++EMGRLOG
+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/work/vplan01/TC08/xrun.log
+-XLSTIME
+1797414297
+-XLKEEP
+-XLMODE
+./xcelium.d/run.lnx8664.24.09.d
+-RUNMODE
+-CDSLIB
+./xcelium.d/run.lnx8664.24.09.d/cds.lib
+-HDLVAR
+./xcelium.d/run.lnx8664.24.09.d/hdl.var
+-XLNAME
+xrun
+-XLVERSION
+"TOOL:	xrun(64)	24.09-s013"

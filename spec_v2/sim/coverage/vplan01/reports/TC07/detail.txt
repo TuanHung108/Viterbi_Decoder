@@ -1,0 +1,303 @@
+<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+<> User: tdung_k68
+
+Host: edabk
+
+Report date: Wed 16 Dec 2026 16:44:56 +07
+
+Report options: -detail -metrics all -out /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/reports/TC07/.tmp.jbBmLTC7/detail.txt -inst *... -all
+
+Coverage database path: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/unit/TC07/scope/TC07
+
+Coverage model files: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/unit/TC07/scope/icc_7fdfdfc2_00000000.ucm
+
+Coverage data files: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/unit/TC07/scope/TC07/icc_7fdfdfc2_00000000.ucd
+
+CCF files:  /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/scripts/coverage.ccf
+    // Giữ các nhánh mặc định và nhánh ngầm trong phép đo.
+    set_branch_scoring
+    set_statement_scoring
+    set_assign_scoring
+    set_expr_coverable_operators -all -event_or
+    set_expr_coverable_statements -all
+    set_fsm_scoring -hold_transition on
+    set_fsm_reset_scoring
+    set_fsm_arc_scoring
+
+
+Coverage database date: Wed 16 Dec 2026 16:44:50 +07
+
+*** There were no refinement files applied ***
+
+ <>
+<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+
+Coverage Table Legend
+---------------------
+  EXCL       excluded using refinement rule
+  P-EXCL     excluded from parent
+  U-EXCL     excluded and unreachable by IEV
+  T-EXCL     excluded from type
+  S-EXCL     smart excluded using refinement rule
+  EXCL(S)    smart indirect excluded
+  EMPTY      all children are excluded
+  CONST      marked constant during simulation
+  IGN        marked ignored during simulation
+  UNG        marked ungradeable during simulation
+  DES        marked deselected during simulation
+  UNR        marked unreachable by IEV
+  UNG-Expr   expression marked ungradeable during simulation
+  UNG-Toggle toggle marked ungradeable during simulation
+
+
+Covered+Uncovered+Excluded+UNR Block Detail Report, Instance Based
+==================================================================
+
+Instance name: add_compare_select_unit
+Type name: add_compare_select_unit
+File name: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/add_compare_select_unit.v
+Number of covered blocks: 25 of 25
+Number of uncovered blocks: 0 of 25
+Number of excluded blocks: 0
+Number of unreachable blocks: 0
+Number of covered branches: 8 of 8
+Number of uncovered branches: 0 of 8
+Number of excluded branches: 0
+Number of unreachable branches: 0
+Number of covered statements: 17 of 17
+Number of uncovered statements: 0 of 17
+Number of excluded statements: 0
+Number of unreachable statements: 0
+
+Count  Block #Stmt Line  Kind                 Origin Source Code                    
+------------------------------------------------------------------------------------
+1      1     1     14    code block           14     wire u = i_phase[0];           
+1      2     1     15    code block           15     wire p = i_phase[1];           
+1      3     1     16    code block           16     wire err_g111 = i_pair[1] ^ u ^ p; 
+1      4     1     17    code block           17     wire err_g101 = i_pair[0] ^ u; 
+1      5     1     20    code block           20     wire bm_one = err_g111 ^ err_g101; 
+1      6     1     21    code block           21     wire [1:0] bm_a = {err_g111 & err_g101, bm_one}; 
+1      7     1     22    code block           22     wire [1:0] bm_b = {~err_g111 & ~err_g101, bm_one}; 
+1      8     1     24    code block           24     wire first_pair = (i_count == 3'd0); 
+1      9     1     25    code block           25     wire force_dec0 = (i_count < 3'd2); 
+1      10    1     26    code block           26     wire [1:0] pm_a_init = first_pair ? 2'b00 : i_pm_a; 
+1      11    0     26    ternary 1 true  *    26     wire [1:0] pm_a_init = first_pair ? 2'b00 : i_pm_a; 
+1      12    0     26    ternary 1 false *    26     wire [1:0] pm_a_init = first_pair ? 2'b00 : i_pm_a; 
+1      13    1     29    code block           29     wire [2:0] sum_a = {1'b0, pm_a_init} + {1'b0, bm_a}; 
+1      14    1     30    code block           30     wire [2:0] sum_b = {1'b0, i_pm_b} + {1'b0, bm_b}; 
+1      15    1     31    code block           31     wire [1:0] pm_sum_a = sum_a[2] ? 2'b11 : sum_a[1:0]; 
+1      16    0     31    ternary 1 true  *    31     wire [1:0] pm_sum_a = sum_a[2] ? 2'b11 : sum_a[1:0]; 
+1      17    0     31    ternary 1 false *    31     wire [1:0] pm_sum_a = sum_a[2] ? 2'b11 : sum_a[1:0]; 
+1      18    1     32    code block           32     wire [1:0] pm_sum_b = sum_b[2] ? 2'b11 : sum_b[1:0]; 
+1      19    0     32    ternary 1 true  *    32     wire [1:0] pm_sum_b = sum_b[2] ? 2'b11 : sum_b[1:0]; 
+1      20    0     32    ternary 1 false *    32     wire [1:0] pm_sum_b = sum_b[2] ? 2'b11 : sum_b[1:0]; 
+1      21    1     34    code block           34     wire cmp_pm = pm_sum_a > pm_sum_b; 
+1      22    1     35    code block           35     assign o_dec = !force_dec0 & cmp_pm; 
+1      23    1     36    code block           36     assign o_pm_min = o_dec ? pm_sum_b : pm_sum_a; 
+1      24    0     36    ternary 1 true  *    36     assign o_pm_min = o_dec ? pm_sum_b : pm_sum_a; 
+1      25    0     36    ternary 1 false *    36     assign o_pm_min = o_dec ? pm_sum_b : pm_sum_a; 
+
+(*) indicates a branch
+
+Covered+Uncovered+Excluded+UNR Expression Detail Report, Instance Based
+=======================================================================
+
+Expression coverage Table Legend
+---------------------
+  -      don't care
+  e      event for event-or expressions
+  O (odd), E (even), B (both), X (not scored),
+         I (marked ignore) for parity trees
+  Y (covered), N (not covered), C (constant), 
+  P (one or more inputs for this bit have been padded) for vector scoring, 
+  d=== , b=== shows which bit differs in vector scoring 
+  rval   Resulting value of the expression for coverage purposes given
+         the input values
+  <-n->  Shows the n-th term composition
+
+
+Instance name: add_compare_select_unit
+Type name: add_compare_select_unit
+File name: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/add_compare_select_unit.v
+Number of covered expressions: 44 of 44
+Number of uncovered expressions: 0 of 44
+Number of excluded expressions: 0
+Number of unreachable expressions: 0
+
+index  | grade         | line   | expression                                         
+-------------------------------------------------------------------------------------
+1.1    | 100.00% (8/8) | 16     | (i_pair[1] ^ u) ^ p                                
+2.1    | 100.00% (4/4) | 17     | i_pair[0] ^ u                                      
+3.1    | 100.00% (4/4) | 20     | err_g111 ^ err_g101                                
+4.1    | 100.00% (3/3) | 21     | (err_g111 & err_g101)                              
+5.1    | 100.00% (3/3) | 22     | ((~ err_g111) & (~ err_g101))                      
+6.1    | 100.00% (2/2) | 24     | i_count == 3'd0                                    
+7.1    | 100.00% (2/2) | 25     | i_count < 3'd2                                     
+8.1    | 100.00% (3/3) | 26     | first_pair ? 2'b00 : i_pm_a                        
+9.1    | 100.00% (3/3) | 31     | sum_a[2] ? 2'b11 : sum_a[1:0]                      
+10.1   | 100.00% (3/3) | 32     | sum_b[2] ? 2'b11 : sum_b[1:0]                      
+11.1   | 100.00% (2/2) | 34     | pm_sum_a > pm_sum_b                                
+12.1   | 100.00% (3/3) | 35     | (! force_dec0) & cmp_pm                            
+13.1   | 100.00% (4/4) | 36     | o_dec ? pm_sum_b : pm_sum_a                        
+
+index: 1.1 grade: 100.00% (8/8) line: 16 source: wire err_g111 = i_pair[1] ^ u ^ p;
+
+(i_pair[1] ^ u) ^ p
+ <---1--->   <2>  <3>
+
+index     | hit   | <1> <2> <3> 
+-------------------------------- '^'
+1.1.1     | 1     | 0   0   0   
+1.1.2     | 1     | 0   0   1   
+1.1.3     | 1     | 0   1   0   
+1.1.4     | 1     | 0   1   1   
+1.1.5     | 1     | 1   0   0   
+1.1.6     | 1     | 1   0   1   
+1.1.7     | 1     | 1   1   0   
+1.1.8     | 1     | 1   1   1   
+
+index: 2.1 grade: 100.00% (4/4) line: 17 source: wire err_g101 = i_pair[0] ^ u;
+
+i_pair[0] ^ u
+<---1--->   <2>
+
+index     | hit   | <1> <2> 
+---------------------------- '^'
+2.1.1     | 1     | 0   0   
+2.1.2     | 1     | 0   1   
+2.1.3     | 1     | 1   0   
+2.1.4     | 1     | 1   1   
+
+index: 3.1 grade: 100.00% (4/4) line: 20 source: wire bm_one = err_g111 ^ err_g101;
+
+err_g111 ^ err_g101
+<--1--->   <--2--->
+
+index     | hit   | <1> <2> 
+---------------------------- '^'
+3.1.1     | 1     | 0   0   
+3.1.2     | 1     | 0   1   
+3.1.3     | 1     | 1   0   
+3.1.4     | 1     | 1   1   
+
+index: 4.1 grade: 100.00% (3/3) line: 21 source: wire [1:0] bm_a = {err_g111 & err_g101, bm_one};
+
+(err_g111 & err_g101)
+ <--1--->   <--2--->
+
+index     | hit   | <1> <2> 
+---------------------------- '&'
+4.1.1     | 1     | 0   -   
+4.1.2     | 1     | -   0   
+4.1.3     | 1     | 1   1   
+
+index: 5.1 grade: 100.00% (3/3) line: 22 source: wire [1:0] bm_b = {~err_g111 & ~err_g101, bm_one};
+
+((~ err_g111) & (~ err_g101))
+    <--1--->       <--2--->
+
+index     | hit   | rval | <1> <2> 
+-----------------------------------
+5.1.1     | 1     | 1    | 0   0   
+5.1.2     | 1     | 0    | -   1   
+5.1.3     | 1     | 0    | 1   -   
+
+index: 6.1 grade: 100.00% (2/2) line: 24 source: wire first_pair = (i_count == 3'd0);
+
+i_count == 3'd0
+<--1-->    <2->
+
+index     | hit   | <1>   <2>   
+-------------------------------- '=='
+6.1.1     | 1     | lhs == rhs  
+6.1.2     | 1     | lhs != rhs  
+
+index: 7.1 grade: 100.00% (2/2) line: 25 source: wire force_dec0 = (i_count < 3'd2);
+
+i_count < 3'd2
+<--1-->   <2->
+
+index     | hit   | <1>   <2>   
+-------------------------------- '<'
+7.1.1     | 1     | lhs < rhs   
+7.1.2     | 1     | lhs >= rhs  
+
+index: 8.1 grade: 100.00% (3/3) line: 26 source: wire [1:0] pm_a_init = first_pair ? 2'b00 : i_pm_a;
+
+first_pair ? 2'b00 : i_pm_a
+<---1---->           <-3-->
+
+index     | hit   | rval | <1> <3> 
+-----------------------------------
+8.1.1     | 1     | 1    | 0   1   
+8.1.2     | 1     | 0    | -   0   
+8.1.3     | 1     | 0    | 1   -   
+
+index: 9.1 grade: 100.00% (3/3) line: 31 source: wire [1:0] pm_sum_a = sum_a[2] ? 2'b11 : sum_a[1:0];
+
+sum_a[2] ? 2'b11 : sum_a[1:0]
+<--1--->           <---3---->
+
+index     | hit   | rval | <1> <3> 
+-----------------------------------
+9.1.1     | 1     | 1    | -   1   
+9.1.2     | 1     | 1    | 1   -   
+9.1.3     | 1     | 0    | 0   0   
+
+index: 10.1 grade: 100.00% (3/3) line: 32 source: wire [1:0] pm_sum_b = sum_b[2] ? 2'b11 : sum_b[1:0];
+
+sum_b[2] ? 2'b11 : sum_b[1:0]
+<--1--->           <---3---->
+
+index     | hit   | rval | <1> <3> 
+-----------------------------------
+10.1.1    | 1     | 1    | -   1   
+10.1.2    | 1     | 1    | 1   -   
+10.1.3    | 1     | 0    | 0   0   
+
+index: 11.1 grade: 100.00% (2/2) line: 34 source: wire cmp_pm = pm_sum_a > pm_sum_b;
+
+pm_sum_a > pm_sum_b
+<--1--->   <--2--->
+
+index     | hit   | <1>   <2>   
+-------------------------------- '>'
+11.1.1    | 1     | lhs > rhs   
+11.1.2    | 1     | lhs <= rhs  
+
+index: 12.1 grade: 100.00% (3/3) line: 35 source: assign o_dec = !force_dec0 & cmp_pm;
+
+(! force_dec0) & cmp_pm
+   <---1---->    <-2-->
+
+index     | hit   | rval | <1> <2> 
+-----------------------------------
+12.1.1    | 1     | 1    | 0   1   
+12.1.2    | 1     | 0    | -   0   
+12.1.3    | 1     | 0    | 1   -   
+
+index: 13.1 grade: 100.00% (4/4) line: 36 source: assign o_pm_min = o_dec ? pm_sum_b : pm_sum_a;
+
+o_dec ? pm_sum_b : pm_sum_a
+<-1->   <--2--->   <--3--->
+
+index     | hit   | rval | <1> <2> <3> 
+---------------------------------------
+13.1.1    | 1     | 1    | 0   -   1   
+13.1.2    | 1     | 1    | 1   1   -   
+13.1.3    | 1     | 0    | 0   -   0   
+13.1.4    | 1     | 0    | 1   0   -   
+
+
+Covered+Uncovered+Excluded+UNR Toggle Detail Report, Instance Based
+===================================================================
+
+Covered+Uncovered+Excluded+UNR Fsm Detail Report, Instance Based
+================================================================
+
+Covered+Uncovered+Excluded+UNR Assertion Detail Report, Instance Based
+======================================================================
+
+Covered+Uncovered+Excluded+UNR CoverGroup Detail Report, Instance Based
+=======================================================================
+

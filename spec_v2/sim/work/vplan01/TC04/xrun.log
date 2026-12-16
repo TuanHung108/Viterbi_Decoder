@@ -1,0 +1,163 @@
+xrun(64): 24.09-s013: (c) Copyright 1995-2025 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	24.09-s013: Started on Dec 16, 2026 at 16:44:26 +07
+xrun
+	-64bit
+	-sv
+	-timescale 1ns/1ps
+	-top tb_controller
+	-access +rwc
+	-coverage b:e:f
+	-covdut viterbi_controller
+	-covfile /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/scripts/coverage.ccf
+	-covworkdir /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/unit/TC04
+	-covscope scope
+	-covtest TC04
+	+incdir+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb
+	+incdir+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb/test_case
+	/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/viterbi_top.v
+	/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/frame_survivor_bank.v
+	/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/viterbi_controller.v
+	/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/path_metric_bank.v
+	/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/add_compare_select_unit.v
+	/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/traceback_unit.v
+	/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb/viterbi_tb_if.sv
+	/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb/test_case/TC04_controller.sv
+	+TEST=TC04
+	+DATA_DIR=/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/data
+	+WAVE_DIR=/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/data/spec_waveform
+	+CHI_TIET
+	-input /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/scripts/wave.tcl
+	-l /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/work/vplan01/TC04/xrun.log
+
+   User defined plus("+") options:
+	+TEST=TC04
+	+DATA_DIR=/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/data
+	+WAVE_DIR=/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/data/spec_waveform
+	+CHI_TIET
+
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/viterbi_top.v
+	module worklib.viterbi_top:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/frame_survivor_bank.v
+	module worklib.frame_survivor_bank:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/viterbi_controller.v
+	module worklib.viterbi_controller:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/path_metric_bank.v
+	module worklib.path_metric_bank:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/add_compare_select_unit.v
+	module worklib.add_compare_select_unit:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/traceback_unit.v
+	module worklib.traceback_unit:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb/viterbi_tb_if.sv
+	interface worklib.viterbi_tb_if:sv
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb/test_case/TC04_controller.sv
+	module worklib.tb_controller:sv
+		errors: 0, warnings: 0
+xmvlog: *W,SPDUSD: Include directory /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb/test_case given but not used.
+	Total errors/warnings found outside modules and primitives:
+		errors: 0, warnings: 1
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		tb_controller
+
+	Extracting FSMs for coverage:
+		worklib.viterbi_controller
+			FSM extracted for state register state
+	Total FSMs extracted = 1
+	Building instance overlay tables: ..........
+xmelab: *W,COVFDP: FSM description matching across instance of a module for "COVFDM" warning has been moved from elaboration to simulation dumping. To restore old matching behavior, use "set_backward_compat -COVFDM_during_elab". Also, it is recommended to use set_parameterized_module_coverage CCF command to avoid coverage loss due to FSM description difference across instances of a module.
+.......... Done
+	Enabling instrumentation for coverage types: block expression FSM
+	Generating native compiled code:
+		worklib.tb_controller:sv <0x48c7a7bc>
+			streams:  12, words: 21587
+		worklib.viterbi_controller:v <0x065cd2c4>
+			streams:  15, words: 16065
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 2       2
+		Registers:              40      40
+		Scalar wires:           11       -
+		Vectored wires:          2       -
+		Always blocks:           2       2
+		Initial blocks:          3       3
+		Cont. assignments:       6       7
+		Pseudo assignments:      3       -
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_controller:sv
+Loading snapshot worklib.tb_controller:sv .................... Done
+xcelium> source /Cadence/XCELIUM2409/tools/xcelium/files/xmsimrc
+xcelium> # Ghi tín hiệu testbench và các cấp bên dưới vào cơ sở dữ liệu SHM.
+xcelium> database -open waves -into $::env(VITERBI_WAVE_DB) -default
+Created default SHM database waves
+xcelium> probe -create $::env(VITERBI_TB_TOP) -depth all -all -database waves
+Created probe 1
+xcelium> run
+[Định thời] viterbi_controller, đối chiếu 41 mốc từ T-2 đến T38.
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b         -200000000000
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b         -100100000000
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b          000001000010
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b          101001000010
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b          202001000010
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b          303011000010
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b          410001000010
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b          511001000010
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b          612001000010
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b          713011000010
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b          820001100010
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b          921001100010
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b         1022001100010
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b         1123011100010
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b         1230001100010
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b         1331001100010
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b         1432001100010
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b         1533011100010
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b         1640001100010
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b         1741001100010
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b         1842001100010
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b         1943011100010
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b         2050001100010
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b         2151001100010
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b         2252001100010
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b         2353011100010
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b         2460001100010
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b         2561001100010
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b         2662001100010
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b         2763011100010
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b         2870001110011
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b         2970000001021
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b         3060000001020
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b         3150000001020
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b         3240000001020
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b         3330000001020
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b         3420000001020
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b         3510000001020
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b         3600000001020
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b         3700000000100
+[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b         3800000000000
+[Định thời] Khớp 41/41 mốc từ T-2 đến T38.
+[TC04] FSM, bộ đếm, pha và các tín hiệu điều khiển đều khớp với waveform.
+[DUT] TC04 | 494 phép kiểm tra đúng
+Simulation complete via $finish(1) at time 202700 PS + 0
+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb/test_case/TC04_controller.sv:130         $finish;
+xcelium> exit
+
+coverage setup:
+  workdir  :  /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/unit/TC04
+  dutinst  :  tb_controller.dut(viterbi_controller)
+  scope    :  scope
+  testname :  TC04
+
+coverage files:
+  model(design data) :  /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/unit/TC04/scope/icc_3d971bd0_00000000.ucm
+  data               :  /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/unit/TC04/scope/TC04/icc_3d971bd0_00000000.ucd
+TOOL:	xrun(64)	24.09-s013: Exiting on Dec 16, 2026 at 16:44:27 +07  (total: 00:00:01)

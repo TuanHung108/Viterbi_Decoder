@@ -1,0 +1,4 @@
+IMC(64): 23.09-s002: (c) Copyright 1995-2024 Cadence Design Systems Inc - Simulator version: command - Coverage engine version: 24.09-s013
+imc: *I,RUNLD: Successfully loaded run /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/top/scope/merged_with_defaults.
+Starting gui mode
+imc: *I,imc.tool.cov.version.diff: "There is a difference between the IMC tool version 23.09 and the coverage version 24.09-s013"

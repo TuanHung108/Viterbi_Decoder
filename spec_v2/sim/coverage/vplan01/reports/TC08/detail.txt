@@ -1,0 +1,192 @@
+<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+<> User: tdung_k68
+
+Host: edabk
+
+Report date: Wed 16 Dec 2026 16:45:04 +07
+
+Report options: -detail -metrics all -out /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/reports/TC08/.tmp.xgDgENut/detail.txt -inst *... -all
+
+Coverage database path: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/unit/TC08/scope/TC08
+
+Coverage model files: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/unit/TC08/scope/icc_68ff19df_00000000.ucm
+
+Coverage data files: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/unit/TC08/scope/TC08/icc_68ff19df_00000000.ucd
+
+CCF files:  /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/scripts/coverage.ccf
+    // Giữ các nhánh mặc định và nhánh ngầm trong phép đo.
+    set_branch_scoring
+    set_statement_scoring
+    set_assign_scoring
+    set_expr_coverable_operators -all -event_or
+    set_expr_coverable_statements -all
+    set_fsm_scoring -hold_transition on
+    set_fsm_reset_scoring
+    set_fsm_arc_scoring
+
+
+Coverage database date: Wed 16 Dec 2026 16:44:58 +07
+
+*** There were no refinement files applied ***
+
+ <>
+<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+
+Coverage Table Legend
+---------------------
+  EXCL       excluded using refinement rule
+  P-EXCL     excluded from parent
+  U-EXCL     excluded and unreachable by IEV
+  T-EXCL     excluded from type
+  S-EXCL     smart excluded using refinement rule
+  EXCL(S)    smart indirect excluded
+  EMPTY      all children are excluded
+  CONST      marked constant during simulation
+  IGN        marked ignored during simulation
+  UNG        marked ungradeable during simulation
+  DES        marked deselected during simulation
+  UNR        marked unreachable by IEV
+  UNG-Expr   expression marked ungradeable during simulation
+  UNG-Toggle toggle marked ungradeable during simulation
+
+
+Covered+Uncovered+Excluded+UNR Block Detail Report, Instance Based
+==================================================================
+
+Instance name: traceback_unit
+Type name: traceback_unit
+File name: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/traceback_unit.v
+Number of covered blocks: 19 of 19
+Number of uncovered blocks: 0 of 19
+Number of excluded blocks: 0
+Number of unreachable blocks: 0
+Number of covered branches: 13 of 13
+Number of uncovered branches: 0 of 13
+Number of excluded branches: 0
+Number of unreachable branches: 0
+Number of covered statements: 17 of 17
+Number of uncovered statements: 0 of 17
+Number of excluded statements: 0
+Number of unreachable statements: 0
+
+Count  Block #Stmt Line  Kind                 Origin Source Code                    
+------------------------------------------------------------------------------------
+1      1     1     16    code block           16     always @(*) begin              
+1      2     1     18    a case item of  *    17     2'b00: d = i_rd_data[3];       
+1      3     1     19    a case item of  *    17     2'b01: d = i_rd_data[2];       
+1      4     1     20    a case item of  *    17     2'b10: d = i_rd_data[1];       
+1      5     1     21    a case item of  *    17     2'b11: d = i_rd_data[0];       
+1      6     1     22    a case item of  *    17     default: d = 1'b0;             
+1      7     1     26    code block           26     wire bit_in = cur[1];          
+1      8     1     27    code block           27     wire [1:0] next_node = {cur[0], d}; 
+1      9     1     29    code block           29     always @(posedge clk) begin    
+1      10    1     31    true part of    *    30     cur <= 2'b00;                  
+1      11    1     32    false part of   *    30     else if (i_trace_en)           
+1      12    1     33    true part of    *    32     cur <= next_node;              
+1      13    0     32    implicit else   *    32     else if (i_trace_en)           
+1      14    1     36    code block           36     always @(posedge clk or negedge rstn) begin 
+1      15    1     38    true part of    *    37     sh <= 6'b0;                    
+1      16    1     39    false part of   *    37     else if (i_trace_en && (i_count < 3'd6)) 
+1      17    1     40    true part of    *    39     sh <= {bit_in, sh[5:1]};       
+1      18    0     39    implicit else   *    39     else if (i_trace_en && (i_count < 3'd6)) 
+1      19    1     43    code block           43     assign o_data_out = {sh, 2'b00}; 
+
+(*) indicates a branch
+
+Covered+Uncovered+Excluded+UNR Expression Detail Report, Instance Based
+=======================================================================
+
+Expression coverage Table Legend
+---------------------
+  -      don't care
+  e      event for event-or expressions
+  O (odd), E (even), B (both), X (not scored),
+         I (marked ignore) for parity trees
+  Y (covered), N (not covered), C (constant), 
+  P (one or more inputs for this bit have been padded) for vector scoring, 
+  d=== , b=== shows which bit differs in vector scoring 
+  rval   Resulting value of the expression for coverage purposes given
+         the input values
+  <-n->  Shows the n-th term composition
+
+
+Instance name: traceback_unit
+Type name: traceback_unit
+File name: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/traceback_unit.v
+Number of covered expressions: 11 of 11
+Number of uncovered expressions: 0 of 11
+Number of excluded expressions: 0
+Number of unreachable expressions: 0
+
+index  | grade         | line   | expression                                         
+-------------------------------------------------------------------------------------
+1.1    | 100.00% (2/2) | 16     | cur or i_rd_data                                   
+2.1    | 100.00% (2/2) | 36     | posedge clk or negedge rstn                        
+3.1    | 100.00% (2/2) | 37     | ! rstn                                             
+4.1    | 100.00% (3/3) | 39     | i_trace_en && (i_count < 3'd6)                     
+4.2    | 100.00% (2/2) | 39     | (i_count < 3'd6)                                   
+
+index: 1.1 grade: 100.00% (2/2) line: 16 source: always @(*) begin
+
+cur or i_rd_data
+<1>    <---2--->
+
+index     | hit   | <1> <2> 
+---------------------------- 'or'
+1.1.1     | 1     | e   -   
+1.1.2     | 1     | -   e   
+
+index: 2.1 grade: 100.00% (2/2) line: 36 source: always @(posedge clk or negedge rstn) begin
+
+posedge clk or negedge rstn
+<----1---->    <----2----->
+
+index     | hit   | <1> <2> 
+---------------------------- 'or'
+2.1.1     | 1     | e   -   
+2.1.2     | 1     | -   e   
+
+index: 3.1 grade: 100.00% (2/2) line: 37 source: if (!rstn)
+
+! rstn
+  <1->
+
+index     | hit   | <1> 
+------------------------ '!'
+3.1.1     | 1     | 1   
+3.1.2     | 1     | 0   
+
+index: 4.1 grade: 100.00% (3/3) line: 39 source: else if (i_trace_en && (i_count < 3'd6))
+
+i_trace_en && (i_count < 3'd6)
+<---1---->    <------2------->
+
+index     | hit   | <1> <2> 
+---------------------------- '&&'
+4.1.1     | 1     | 0   -   
+4.1.2     | 1     | -   0   
+4.1.3     | 1     | 1   1   
+
+index: 4.2 grade: 100.00% (2/2) line: 39 source: else if (i_trace_en && (i_count < 3'd6))
+
+(i_count < 3'd6)
+ <--3-->   <4->
+
+index     | hit   | <3>   <4>   
+-------------------------------- '<'
+4.2.1     | 1     | lhs < rhs   
+4.2.2     | 1     | lhs >= rhs  
+
+
+Covered+Uncovered+Excluded+UNR Toggle Detail Report, Instance Based
+===================================================================
+
+Covered+Uncovered+Excluded+UNR Fsm Detail Report, Instance Based
+================================================================
+
+Covered+Uncovered+Excluded+UNR Assertion Detail Report, Instance Based
+======================================================================
+
+Covered+Uncovered+Excluded+UNR CoverGroup Detail Report, Instance Based
+=======================================================================
+

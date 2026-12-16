@@ -1,0 +1,9 @@
+// Giữ các nhánh mặc định và nhánh ngầm trong phép đo.
+set_branch_scoring
+set_statement_scoring
+set_assign_scoring
+set_expr_coverable_operators -all -event_or
+set_expr_coverable_statements -all
+set_fsm_scoring -hold_transition on
+set_fsm_reset_scoring
+set_fsm_arc_scoring

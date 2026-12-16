@@ -1,0 +1,173 @@
+xrun(64): 24.09-s013: (c) Copyright 1995-2025 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	24.09-s013: Started on Dec 16, 2026 at 16:44:10 +07
+xrun
+	-64bit
+	-sv
+	-timescale 1ns/1ps
+	-top tb_top
+	-access +rwc
+	-coverage b:e:f
+	-covdut viterbi_top
+	-covfile /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/scripts/coverage.ccf
+	-covworkdir /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/top
+	-covscope scope
+	-covtest TC02
+	+incdir+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb
+	+incdir+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb/test_case
+	/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/viterbi_top.v
+	/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/frame_survivor_bank.v
+	/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/viterbi_controller.v
+	/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/path_metric_bank.v
+	/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/add_compare_select_unit.v
+	/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/traceback_unit.v
+	/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb/viterbi_tb_if.sv
+	/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb/tb_top.sv
+	+TEST=TC02
+	+DATA_DIR=/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/data
+	+WAVE_DIR=/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/data/spec_waveform
+	+CHI_TIET
+	-input /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/scripts/wave.tcl
+	-l /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/work/vplan01/TC02/xrun.log
+
+   User defined plus("+") options:
+	+TEST=TC02
+	+DATA_DIR=/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/data
+	+WAVE_DIR=/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/data/spec_waveform
+	+CHI_TIET
+
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/viterbi_top.v
+	module worklib.viterbi_top:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/frame_survivor_bank.v
+	module worklib.frame_survivor_bank:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/viterbi_controller.v
+	module worklib.viterbi_controller:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/path_metric_bank.v
+	module worklib.path_metric_bank:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/add_compare_select_unit.v
+	module worklib.add_compare_select_unit:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/traceback_unit.v
+	module worklib.traceback_unit:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb/viterbi_tb_if.sv
+	interface worklib.viterbi_tb_if:sv
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb/tb_top.sv
+	module worklib.tb_top:sv
+		errors: 0, warnings: 0
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		tb_top
+
+	Extracting FSMs for coverage:
+		worklib.frame_survivor_bank
+		worklib.viterbi_controller
+			FSM extracted for state register state
+		worklib.path_metric_bank
+		worklib.add_compare_select_unit
+		worklib.traceback_unit
+		worklib.viterbi_top
+	Total FSMs extracted = 1
+	Building instance overlay tables: .....
+xmelab: *W,COVFDP: FSM description matching across instance of a module for "COVFDM" warning has been moved from elaboration to simulation dumping. To restore old matching behavior, use "set_backward_compat -COVFDM_during_elab". Also, it is recommended to use set_parameterized_module_coverage CCF command to avoid coverage loss due to FSM description difference across instances of a module.
+............... Done
+	Enabling instrumentation for coverage types: block expression FSM
+	Generating native compiled code:
+		worklib.tb_top:sv <0x48c89575>
+			streams:  37, words: 105713
+		worklib.frame_survivor_bank:v <0x301bd442>
+			streams:   8, words:  7930
+		worklib.path_metric_bank:v <0x5683b9c3>
+			streams:   5, words:  1929
+		worklib.traceback_unit:v <0x651bc104>
+			streams:   9, words:  5497
+		worklib.viterbi_controller:v <0x4b0ea905>
+			streams:  15, words: 16210
+		worklib.add_compare_select_unit:v <0x002f2f9d>
+			streams:  14, words:  7977
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 7       7
+		Interfaces:              1       1
+		Registers:             193     193
+		Scalar wires:           21       -
+		Vectored wires:         17       -
+		Always blocks:           9       9
+		Initial blocks:          5       5
+		Cont. assignments:      23      27
+		Pseudo assignments:      4       -
+		Process Clocks:          3       1
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_top:sv
+Loading snapshot worklib.tb_top:sv .................... Done
+xcelium> source /Cadence/XCELIUM2409/tools/xcelium/files/xmsimrc
+xcelium> # Ghi tín hiệu testbench và các cấp bên dưới vào cơ sở dữ liệu SHM.
+xcelium> database -open waves -into $::env(VITERBI_WAVE_DB) -default
+Created default SHM database waves
+xcelium> probe -create $::env(VITERBI_TB_TOP) -depth all -all -database waves
+xmsim: *W,PRLDYN: The design contains dynamic objects. The "-all" option excludes dynamic objects to improve performance. To enable probing of dynamic objects the "-all -dynamic" options should be added to the probe command.
+Created probe 1
+xcelium> run
+[TC02] DUT ở trạng thái rỗi và bỏ qua yêu cầu trong lúc reset.
+[TC02] DUT nhận khung 1 tại T0 và khung 2 tại T38.
+[TC02] DUT bỏ qua xung enable chỉ xuất hiện tại T37.
+[TC02] Reset sau T0 | Đã hủy khung 1 và giải mã đúng khung 2.
+[TC02] Reset sau T1 | Đã hủy khung 1 và giải mã đúng khung 2.
+[TC02] Reset sau T2 | Đã hủy khung 1 và giải mã đúng khung 2.
+[TC02] Reset sau T3 | Đã hủy khung 1 và giải mã đúng khung 2.
+[TC02] Reset sau T4 | Đã hủy khung 1 và giải mã đúng khung 2.
+[TC02] Reset sau T5 | Đã hủy khung 1 và giải mã đúng khung 2.
+[TC02] Reset sau T6 | Đã hủy khung 1 và giải mã đúng khung 2.
+[TC02] Reset sau T7 | Đã hủy khung 1 và giải mã đúng khung 2.
+[TC02] Reset sau T8 | Đã hủy khung 1 và giải mã đúng khung 2.
+[TC02] Reset sau T9 | Đã hủy khung 1 và giải mã đúng khung 2.
+[TC02] Reset sau T10 | Đã hủy khung 1 và giải mã đúng khung 2.
+[TC02] Reset sau T11 | Đã hủy khung 1 và giải mã đúng khung 2.
+[TC02] Reset sau T12 | Đã hủy khung 1 và giải mã đúng khung 2.
+[TC02] Reset sau T13 | Đã hủy khung 1 và giải mã đúng khung 2.
+[TC02] Reset sau T14 | Đã hủy khung 1 và giải mã đúng khung 2.
+[TC02] Reset sau T15 | Đã hủy khung 1 và giải mã đúng khung 2.
+[TC02] Reset sau T16 | Đã hủy khung 1 và giải mã đúng khung 2.
+[TC02] Reset sau T17 | Đã hủy khung 1 và giải mã đúng khung 2.
+[TC02] Reset sau T18 | Đã hủy khung 1 và giải mã đúng khung 2.
+[TC02] Reset sau T19 | Đã hủy khung 1 và giải mã đúng khung 2.
+[TC02] Reset sau T20 | Đã hủy khung 1 và giải mã đúng khung 2.
+[TC02] Reset sau T21 | Đã hủy khung 1 và giải mã đúng khung 2.
+[TC02] Reset sau T22 | Đã hủy khung 1 và giải mã đúng khung 2.
+[TC02] Reset sau T23 | Đã hủy khung 1 và giải mã đúng khung 2.
+[TC02] Reset sau T24 | Đã hủy khung 1 và giải mã đúng khung 2.
+[TC02] Reset sau T25 | Đã hủy khung 1 và giải mã đúng khung 2.
+[TC02] Reset sau T26 | Đã hủy khung 1 và giải mã đúng khung 2.
+[TC02] Reset sau T27 | Đã hủy khung 1 và giải mã đúng khung 2.
+[TC02] Reset sau T28 | Đã hủy khung 1 và giải mã đúng khung 2.
+[TC02] Reset sau T29 | Đã hủy khung 1 và giải mã đúng khung 2.
+[TC02] Reset sau T30 | Đã hủy khung 1 và giải mã đúng khung 2.
+[TC02] Reset sau T31 | Đã hủy khung 1 và giải mã đúng khung 2.
+[TC02] Reset sau T32 | Đã hủy khung 1 và giải mã đúng khung 2.
+[TC02] Reset sau T33 | Đã hủy khung 1 và giải mã đúng khung 2.
+[TC02] Reset sau T34 | Đã hủy khung 1 và giải mã đúng khung 2.
+[TC02] Reset sau T35 | Đã hủy khung 1 và giải mã đúng khung 2.
+[TC02] Reset sau T36 | Đã hủy khung 1 và giải mã đúng khung 2.
+[TC02] Đã thử reset sau T0 đến T36 và trong xung output_done.
+[DUT] TC02 | 38012 phép kiểm tra đúng | 41 khung hoàn thành
+Simulation complete via $finish(1) at time 12118500 PS + 0
+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb/tb_top.sv:83         $finish;
+xcelium> exit
+
+coverage setup:
+  workdir  :  /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/top
+  dutinst  :  tb_top.dut(viterbi_top)
+  scope    :  scope
+  testname :  TC02
+
+coverage files:
+  model(design data) :  /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/top/scope/icc_19138606_00000000.ucm (reused)
+  data               :  /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/top/scope/TC02/icc_19138606_00000000.ucd
+TOOL:	xrun(64)	24.09-s013: Exiting on Dec 16, 2026 at 16:44:11 +07  (total: 00:00:01)

@@ -1,0 +1,11 @@
+./reference.sv
+./check_cycle.sv
+./waveform_io.sv
+./TC01_input_file.sv
+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb/TC01_input_file.sv
+./TC02_protocol.sv
+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb/TC02_protocol.sv
+./TC03_top_waveform.sv
+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb/TC03_top_waveform.sv
+./TC09_default_paths.sv
+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb/TC09_default_paths.sv

@@ -1,0 +1,44 @@
+imc: *I,imc.tool.cov.version.diff: "There is a difference between the IMC tool version 23.09 and the coverage version 24.09-s013"
+IMC(64): 23.09-s002: (c) Copyright 1995-2024 Cadence Design Systems Inc - Simulator version: command - Coverage engine version: 24.09-s013
+Starting batch mode
+imc> # IMC đọc database của một testcase hoặc của nhóm testcase đã gộp.
+imc> set db $::env(VIT_DB)
+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/unit/TC06/scope/TC06
+imc> set action $::env(VIT_ACTION)
+report
+imc> # Gộp dữ liệu coverage của các testcase.
+imc> if {$action eq "merge"} {
+    set cmd [list merge]
+
+    foreach tc $::env(VIT_INPUTS) {
+        lappend cmd [file join [file dirname $db] $tc]
+    }
+
+    lappend cmd -out $db
+    eval $cmd
+}
+imc> # Nạp database coverage.
+imc> load -run $db
+imc: *I,RUNLD: Successfully loaded run /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/unit/TC06/scope/TC06.
+imc> # Xuất báo cáo tổng hợp và báo cáo chi tiết.
+imc> if {$action ne "imc"} {
+    set summary [file join $::env(VIT_OUT) summary.txt]
+    set detail  [file join $::env(VIT_OUT) detail.txt]
+
+    report -summary -inst *... -metrics all -out $summary
+    report -detail  -inst *... -metrics all -all -out $detail
+
+    # Kiểm tra hai file báo cáo đã được tạo và có dữ liệu.
+    foreach path [list $summary $detail] {
+        if {![file isfile $path] || [file size $path] == 0} {
+            error "IMC chưa ghi được file $path"
+        }
+    }
+
+    puts {VITERBI_IMC_REPORTS_OK}
+    puts {[IMC] Đã ghi đủ hai báo cáo.}
+}
+imc: *W,REPDEP: This is a legacy report and no future enhancement is planned for this report. It is recommended that you use the 'report_metrics' command and generate a dynamic report.
+imc: *W,REPDEP: This is a legacy report and no future enhancement is planned for this report. It is recommended that you use the 'report_metrics' command and generate a dynamic report.
+VITERBI_IMC_REPORTS_OK
+[IMC] Đã ghi đủ hai báo cáo.
