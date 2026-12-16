@@ -1,0 +1,53 @@
+Coverage Report Summary Data by file
+
+=================================================================================
+=== File: C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v
+=================================================================================
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                           15        15         0    100.00
+    Branches                         8         8         0    100.00
+    FEC Expression Terms            12        12         0    100.00
+
+=================================================================================
+=== File: C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v
+=================================================================================
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                           20        20         0    100.00
+    Branches                        23        23         0    100.00
+    FEC Condition Terms              3         3         0    100.00
+
+=================================================================================
+=== File: C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v
+=================================================================================
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                            8         8         0    100.00
+    Branches                         6         6         0    100.00
+
+=================================================================================
+=== File: C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v
+=================================================================================
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                           14        14         0    100.00
+    Branches                        11        11         0    100.00
+    FEC Condition Terms              2         2         0    100.00
+
+=================================================================================
+=== File: C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v
+=================================================================================
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                           23        23         0    100.00
+    Branches                        12        12         0    100.00
+    FEC Condition Terms              2         2         0    100.00
+    FEC Expression Terms            14        14         0    100.00
+    FSMs                                                      100.00
+        States                       3         3         0    100.00
+        Transitions                  4         4         0    100.00
+
+
+Total Coverage By File (code coverage only, filtered view): 100.00%
+

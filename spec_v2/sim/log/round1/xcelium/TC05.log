@@ -1,0 +1,144 @@
+[Bắt đầu] TC05 | RUN=vplan01 | DUT=frame_survivor_bank | WAVE=1 | DETAIL=1
+[Thư mục] /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/work/vplan01/TC05
+TOOL:	xrun(64)	24.09-s013: Started on Dec 16, 2026 at 16:44:34 +07
+xrun(64): 24.09-s013: (c) Copyright 1995-2025 Cadence Design Systems, Inc.
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/viterbi_top.v
+	module worklib.viterbi_top:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/frame_survivor_bank.v
+	module worklib.frame_survivor_bank:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/viterbi_controller.v
+	module worklib.viterbi_controller:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/path_metric_bank.v
+	module worklib.path_metric_bank:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/add_compare_select_unit.v
+	module worklib.add_compare_select_unit:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/traceback_unit.v
+	module worklib.traceback_unit:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb/viterbi_tb_if.sv
+	interface worklib.viterbi_tb_if:sv
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb/test_case/TC05_frame_bank.sv
+	module worklib.tb_frame_bank:sv
+		errors: 0, warnings: 0
+xmvlog: *W,SPDUSD: Include directory /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb/test_case given but not used.
+	Total errors/warnings found outside modules and primitives:
+		errors: 0, warnings: 1
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		tb_frame_bank
+
+	Extracting FSMs for coverage:
+		worklib.frame_survivor_bank
+	Total FSMs extracted = 0
+	Building instance overlay tables: .................... Done
+	Enabling instrumentation for coverage types: block expression FSM
+	Generating native compiled code:
+		worklib.tb_frame_bank:sv <0x2b4409bb>
+			streams:  18, words: 35257
+		worklib.frame_survivor_bank:v <0x62142b1e>
+			streams:  10, words:  9887
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 2       2
+		Registers:              53      53
+		Scalar wires:            5       -
+		Vectored wires:          5       -
+		Always blocks:           4       4
+		Initial blocks:          3       3
+		Pseudo assignments:      8       -
+		Process Clocks:          1       1
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_frame_bank:sv
+Loading snapshot worklib.tb_frame_bank:sv .................... Done
+xcelium> source /Cadence/XCELIUM2409/tools/xcelium/files/xmsimrc
+xcelium> # Ghi tín hiệu testbench và các cấp bên dưới vào cơ sở dữ liệu SHM.
+xcelium> database -open waves -into $::env(VITERBI_WAVE_DB) -default
+Created default SHM database waves
+xcelium> probe -create $::env(VITERBI_TB_TOP) -depth all -all -database waves
+Created probe 1
+xcelium> run
+[Định thời] frame_survivor_bank, đối chiếu 41 mốc từ T-2 đến T38.
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b         -2x 0 x x x x
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b         -1x 0 x x x x
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b          00 0 123 x X
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b          10 0 123 x X
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b          20 0 123 x X
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b          30 0 123 x X
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b          43 0 123 x X
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b          53 0 123 x X
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b          63 0 123 x X
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b          73 0 123 x X
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b          80 X 123 x X
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b          90 X 223 x X
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b         100 X 223 X X
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b         110 X 246 X X
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b         121 X 246 X X
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b         131 X 546 X X
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b         141 X 546 X X
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b         151 X 529 X X
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b         160 4 529 X X
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b         170121029 X X
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b         180141029 X X
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b         190101058 X X
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b         201 61058 X X
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b         211142058 X X
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b         221122058 6 X
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b         231 82052 6 X
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b         241 02052 6 0
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b         251 04052 6 0
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b         261 04052 6 0
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b         271 44041 6 0
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b         283 04041 6 0
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b         293 81741 6 0
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b         303 41741 6 0
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b         313 01741 6 0
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b         323 21741 6 0
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b         333141741 6 0
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b         343 01741 6 0
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b         353 01741 6 0
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b         363 01741 6 0
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b         373 01741 6 0
+[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b         383 01741 6 0
+[Định thời] Khớp 41/41 mốc từ T-2 đến T38.
+[TC05] Đã kiểm tra ưu tiên nhận khung, nạp cặp mã, chặn ghi và giữ dữ liệu.
+[DUT] TC05 | 294 phép kiểm tra đúng
+Simulation complete via $finish(1) at time 228500 PS + 0
+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb/test_case/TC05_frame_bank.sv:216         $finish;
+xcelium> exit
+
+coverage setup:
+  workdir  :  /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/unit/TC05
+  dutinst  :  tb_frame_bank.dut(frame_survivor_bank)
+  scope    :  scope
+  testname :  TC05
+
+coverage files:
+  model(design data) :  /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/unit/TC05/scope/icc_4fc86b9a_00000000.ucm
+  data               :  /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/unit/TC05/scope/TC05/icc_4fc86b9a_00000000.ucd
+TOOL:	xrun(64)	24.09-s013: Exiting on Dec 16, 2026 at 16:44:35 +07  (total: 00:00:01)
+[Xcelium] Đã kết thúc mô phỏng.
+[Dạng sóng] /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/wave/vplan01/TC05.shm
+[Coverage] /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/unit/TC05/scope/TC05
+*I,imc.tool.cov.version.diff: "There is a difference between the IMC tool version 23.09 and the coverage version 24.09-s013"
+IMC(64): 23.09-s002: (c) Copyright 1995-2024 Cadence Design Systems Inc - Simulator version: command - Coverage engine version: 24.09-s013
+Starting batch mode
+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/unit/TC05/scope/TC05
+report
+*I,RUNLD: Successfully loaded run /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/unit/TC05/scope/TC05.
+*W,REPDEP: This is a legacy report and no future enhancement is planned for this report. It is recommended that you use the 'report_metrics' command and generate a dynamic report.
+*W,REPDEP: This is a legacy report and no future enhancement is planned for this report. It is recommended that you use the 'report_metrics' command and generate a dynamic report.
+VITERBI_IMC_REPORTS_OK
+[IMC] Đã ghi đủ hai báo cáo.
+[Tổng hợp] /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/reports/TC05/summary.txt
+[Chi tiết] /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/reports/TC05/detail.txt
+[Nhật ký] /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/log/vplan01/TC05.log
+[PASS] TC05 | RUN=vplan01 | Đã kiểm tra DUT và có dữ liệu coverage.

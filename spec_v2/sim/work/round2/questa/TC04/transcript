@@ -1,0 +1,72 @@
+# vsim -modelsimini C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/work/round2/questa/TC04/modelsim.ini -c -t 1ps -coverage -voptargs="+acc" -onfinish exit work.tb_controller "+TEST=TC04" "+DATA_DIR=C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/data" "+WAVE_DIR=C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/data/spec_waveform" -do "do simulate.do" 
+# Start time: 21:40:12 on Dec 16,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Note: (vopt-143) Recognized 1 FSM in module "viterbi_controller(fast)".
+# //  Questa Sim-64
+# //  Version 10.7c win64 Aug 18 2018
+# //
+# //  Copyright 1991-2018 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  QuestaSim and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.tb_controller(fast)
+# Loading work.viterbi_controller(fast)
+# do simulate.do
+# [Định thời] viterbi_controller, đối chiếu 41 mốc từ T-2 đến T38.
+# [T-2] o_count=000 o_phase=00 o_accept=0 o_load_pair=0 o_update_pm=0 o_wr_enable=0 o_init_trace=0 o_trace_en=0 o_output_done=0 state=00 last_pm=0
+# [T-1] o_count=000 o_phase=00 o_accept=1 o_load_pair=0 o_update_pm=0 o_wr_enable=0 o_init_trace=0 o_trace_en=0 o_output_done=0 state=00 last_pm=0
+# [T0] o_count=000 o_phase=00 o_accept=0 o_load_pair=0 o_update_pm=1 o_wr_enable=0 o_init_trace=0 o_trace_en=0 o_output_done=0 state=01 last_pm=0
+# [T1] o_count=000 o_phase=01 o_accept=0 o_load_pair=0 o_update_pm=1 o_wr_enable=0 o_init_trace=0 o_trace_en=0 o_output_done=0 state=01 last_pm=0
+# [T2] o_count=000 o_phase=10 o_accept=0 o_load_pair=0 o_update_pm=1 o_wr_enable=0 o_init_trace=0 o_trace_en=0 o_output_done=0 state=01 last_pm=0
+# [T3] o_count=000 o_phase=11 o_accept=0 o_load_pair=1 o_update_pm=1 o_wr_enable=0 o_init_trace=0 o_trace_en=0 o_output_done=0 state=01 last_pm=0
+# [T4] o_count=001 o_phase=00 o_accept=0 o_load_pair=0 o_update_pm=1 o_wr_enable=0 o_init_trace=0 o_trace_en=0 o_output_done=0 state=01 last_pm=0
+# [T5] o_count=001 o_phase=01 o_accept=0 o_load_pair=0 o_update_pm=1 o_wr_enable=0 o_init_trace=0 o_trace_en=0 o_output_done=0 state=01 last_pm=0
+# [T6] o_count=001 o_phase=10 o_accept=0 o_load_pair=0 o_update_pm=1 o_wr_enable=0 o_init_trace=0 o_trace_en=0 o_output_done=0 state=01 last_pm=0
+# [T7] o_count=001 o_phase=11 o_accept=0 o_load_pair=1 o_update_pm=1 o_wr_enable=0 o_init_trace=0 o_trace_en=0 o_output_done=0 state=01 last_pm=0
+# [T8] o_count=010 o_phase=00 o_accept=0 o_load_pair=0 o_update_pm=1 o_wr_enable=1 o_init_trace=0 o_trace_en=0 o_output_done=0 state=01 last_pm=0
+# [T9] o_count=010 o_phase=01 o_accept=0 o_load_pair=0 o_update_pm=1 o_wr_enable=1 o_init_trace=0 o_trace_en=0 o_output_done=0 state=01 last_pm=0
+# [T10] o_count=010 o_phase=10 o_accept=0 o_load_pair=0 o_update_pm=1 o_wr_enable=1 o_init_trace=0 o_trace_en=0 o_output_done=0 state=01 last_pm=0
+# [T11] o_count=010 o_phase=11 o_accept=0 o_load_pair=1 o_update_pm=1 o_wr_enable=1 o_init_trace=0 o_trace_en=0 o_output_done=0 state=01 last_pm=0
+# [T12] o_count=011 o_phase=00 o_accept=0 o_load_pair=0 o_update_pm=1 o_wr_enable=1 o_init_trace=0 o_trace_en=0 o_output_done=0 state=01 last_pm=0
+# [T13] o_count=011 o_phase=01 o_accept=0 o_load_pair=0 o_update_pm=1 o_wr_enable=1 o_init_trace=0 o_trace_en=0 o_output_done=0 state=01 last_pm=0
+# [T14] o_count=011 o_phase=10 o_accept=0 o_load_pair=0 o_update_pm=1 o_wr_enable=1 o_init_trace=0 o_trace_en=0 o_output_done=0 state=01 last_pm=0
+# [T15] o_count=011 o_phase=11 o_accept=0 o_load_pair=1 o_update_pm=1 o_wr_enable=1 o_init_trace=0 o_trace_en=0 o_output_done=0 state=01 last_pm=0
+# [T16] o_count=100 o_phase=00 o_accept=0 o_load_pair=0 o_update_pm=1 o_wr_enable=1 o_init_trace=0 o_trace_en=0 o_output_done=0 state=01 last_pm=0
+# [T17] o_count=100 o_phase=01 o_accept=0 o_load_pair=0 o_update_pm=1 o_wr_enable=1 o_init_trace=0 o_trace_en=0 o_output_done=0 state=01 last_pm=0
+# [T18] o_count=100 o_phase=10 o_accept=0 o_load_pair=0 o_update_pm=1 o_wr_enable=1 o_init_trace=0 o_trace_en=0 o_output_done=0 state=01 last_pm=0
+# [T19] o_count=100 o_phase=11 o_accept=0 o_load_pair=1 o_update_pm=1 o_wr_enable=1 o_init_trace=0 o_trace_en=0 o_output_done=0 state=01 last_pm=0
+# [T20] o_count=101 o_phase=00 o_accept=0 o_load_pair=0 o_update_pm=1 o_wr_enable=1 o_init_trace=0 o_trace_en=0 o_output_done=0 state=01 last_pm=0
+# [T21] o_count=101 o_phase=01 o_accept=0 o_load_pair=0 o_update_pm=1 o_wr_enable=1 o_init_trace=0 o_trace_en=0 o_output_done=0 state=01 last_pm=0
+# [T22] o_count=101 o_phase=10 o_accept=0 o_load_pair=0 o_update_pm=1 o_wr_enable=1 o_init_trace=0 o_trace_en=0 o_output_done=0 state=01 last_pm=0
+# [T23] o_count=101 o_phase=11 o_accept=0 o_load_pair=1 o_update_pm=1 o_wr_enable=1 o_init_trace=0 o_trace_en=0 o_output_done=0 state=01 last_pm=0
+# [T24] o_count=110 o_phase=00 o_accept=0 o_load_pair=0 o_update_pm=1 o_wr_enable=1 o_init_trace=0 o_trace_en=0 o_output_done=0 state=01 last_pm=0
+# [T25] o_count=110 o_phase=01 o_accept=0 o_load_pair=0 o_update_pm=1 o_wr_enable=1 o_init_trace=0 o_trace_en=0 o_output_done=0 state=01 last_pm=0
+# [T26] o_count=110 o_phase=10 o_accept=0 o_load_pair=0 o_update_pm=1 o_wr_enable=1 o_init_trace=0 o_trace_en=0 o_output_done=0 state=01 last_pm=0
+# [T27] o_count=110 o_phase=11 o_accept=0 o_load_pair=1 o_update_pm=1 o_wr_enable=1 o_init_trace=0 o_trace_en=0 o_output_done=0 state=01 last_pm=0
+# [T28] o_count=111 o_phase=00 o_accept=0 o_load_pair=0 o_update_pm=1 o_wr_enable=1 o_init_trace=1 o_trace_en=0 o_output_done=0 state=01 last_pm=1
+# [T29] o_count=111 o_phase=00 o_accept=0 o_load_pair=0 o_update_pm=0 o_wr_enable=0 o_init_trace=0 o_trace_en=1 o_output_done=0 state=10 last_pm=1
+# [T30] o_count=110 o_phase=00 o_accept=0 o_load_pair=0 o_update_pm=0 o_wr_enable=0 o_init_trace=0 o_trace_en=1 o_output_done=0 state=10 last_pm=0
+# [T31] o_count=101 o_phase=00 o_accept=0 o_load_pair=0 o_update_pm=0 o_wr_enable=0 o_init_trace=0 o_trace_en=1 o_output_done=0 state=10 last_pm=0
+# [T32] o_count=100 o_phase=00 o_accept=0 o_load_pair=0 o_update_pm=0 o_wr_enable=0 o_init_trace=0 o_trace_en=1 o_output_done=0 state=10 last_pm=0
+# [T33] o_count=011 o_phase=00 o_accept=0 o_load_pair=0 o_update_pm=0 o_wr_enable=0 o_init_trace=0 o_trace_en=1 o_output_done=0 state=10 last_pm=0
+# [T34] o_count=010 o_phase=00 o_accept=0 o_load_pair=0 o_update_pm=0 o_wr_enable=0 o_init_trace=0 o_trace_en=1 o_output_done=0 state=10 last_pm=0
+# [T35] o_count=001 o_phase=00 o_accept=0 o_load_pair=0 o_update_pm=0 o_wr_enable=0 o_init_trace=0 o_trace_en=1 o_output_done=0 state=10 last_pm=0
+# [T36] o_count=000 o_phase=00 o_accept=0 o_load_pair=0 o_update_pm=0 o_wr_enable=0 o_init_trace=0 o_trace_en=1 o_output_done=0 state=10 last_pm=0
+# [T37] o_count=000 o_phase=00 o_accept=0 o_load_pair=0 o_update_pm=0 o_wr_enable=0 o_init_trace=0 o_trace_en=0 o_output_done=1 state=00 last_pm=0
+# [T38] o_count=000 o_phase=00 o_accept=0 o_load_pair=0 o_update_pm=0 o_wr_enable=0 o_init_trace=0 o_trace_en=0 o_output_done=0 state=00 last_pm=0
+# [Định thời] Khớp 41/41 mốc từ T-2 đến T38.
+# [TC04] FSM, bộ đếm, pha và các tín hiệu điều khiển đều khớp với waveform.
+# [DUT] TC04 | 494 phép kiểm tra đúng
+# ** Note: $finish    : C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb/test_case/TC04_controller.sv(128)
+#    Time: 202700 ps  Iteration: 0  Instance: /tb_controller
+# Saving coverage database on exit...
+# End time: 21:40:13 on Dec 16,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0

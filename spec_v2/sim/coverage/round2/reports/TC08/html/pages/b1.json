@@ -1,0 +1,40 @@
+var g_data = {
+b2:[{dummy:0},
+{anchor:'cvg4',items:[{z:'        case (cur)',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v',l:'17',c:'G',p:'100.00'}
+,{cr:'c',t:'T',z:'            2\'b00: d = i_rd_data[3];',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v',l:'18',h:'6',c:'g'}
+,{cr:'c',t:'T',z:'            2\'b01: d = i_rd_data[2];',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v',l:'19',h:'9',c:'g'}
+,{cr:'c',t:'T',z:'            2\'b10: d = i_rd_data[1];',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v',l:'20',h:'5',c:'g'}
+,{cr:'c',t:'T',z:'            2\'b11: d = i_rd_data[0];',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v',l:'21',h:'6',c:'g'}
+,{cr:'c',t:'T',z:'            default: d = 1\'b0;',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v',l:'22',h:'15',c:'g'}
+]},
+{anchor:'cvg5',items:[{z:'        if (i_init_trace)',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v',l:'30',c:'G',p:'100.00'}
+,{cr:'c',t:'I',z:'        if (i_init_trace)',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v',l:'30',h:'3',c:'g'}
+,{cr:'c',t:'T',z:'        else if (i_trace_en)',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v',l:'32',h:'14',c:'g'}
+,{cr:'c',t:'A',z:'        if (i_init_trace)',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v',l:'30',h:'3',c:'g'}
+]},
+{anchor:'cvg6',items:[{z:'        if (!rstn)',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v',l:'37',c:'G',p:'100.00'}
+,{cr:'c',t:'I',z:'        if (!rstn)',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v',l:'37',h:'6',c:'g'}
+,{cr:'c',t:'T',z:'        else if (i_trace_en && (i_count &lt; 3\'d6))',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v',l:'39',h:'10',c:'g'}
+,{cr:'c',t:'A',z:'        if (!rstn)',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v',l:'37',h:'15',c:'g'}
+]}],
+b3:[{dummy:0},
+{anchor:'cvg4',items:[{z:'        case (cur)',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v',l:'17',c:'G',p:'100.00'}
+,{cr:'c',t:'T',z:'            2\'b00: d = i_rd_data[3];',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v',l:'18',h:'6',c:'g'}
+,{cr:'c',t:'T',z:'            2\'b01: d = i_rd_data[2];',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v',l:'19',h:'9',c:'g'}
+,{cr:'c',t:'T',z:'            2\'b10: d = i_rd_data[1];',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v',l:'20',h:'5',c:'g'}
+,{cr:'c',t:'T',z:'            2\'b11: d = i_rd_data[0];',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v',l:'21',h:'6',c:'g'}
+,{cr:'c',t:'T',z:'            default: d = 1\'b0;',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v',l:'22',h:'15',c:'g'}
+]},
+{anchor:'cvg5',items:[{z:'        if (i_init_trace)',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v',l:'30',c:'G',p:'100.00'}
+,{cr:'c',t:'I',z:'        if (i_init_trace)',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v',l:'30',h:'3',c:'g'}
+,{cr:'c',t:'T',z:'        else if (i_trace_en)',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v',l:'32',h:'14',c:'g'}
+,{cr:'c',t:'A',z:'        if (i_init_trace)',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v',l:'30',h:'3',c:'g'}
+]},
+{anchor:'cvg6',items:[{z:'        if (!rstn)',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v',l:'37',c:'G',p:'100.00'}
+,{cr:'c',t:'I',z:'        if (!rstn)',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v',l:'37',h:'6',c:'g'}
+,{cr:'c',t:'T',z:'        else if (i_trace_en && (i_count &lt; 3\'d6))',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v',l:'39',h:'10',c:'g'}
+,{cr:'c',t:'A',z:'        if (!rstn)',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v',l:'37',h:'15',c:'g'}
+]}],
+dummyEnd:0
+};
+processBranchesData(g_data);

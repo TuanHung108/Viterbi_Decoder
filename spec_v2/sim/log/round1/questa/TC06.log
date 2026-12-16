@@ -1,0 +1,116 @@
+C:/Questasim/win64/vlib.EXE work
+
+C:/Questasim/win64/vmap.EXE -c
+QuestaSim-64 vmap 10.7c Lib Mapping Utility 2018.08 Aug 18 2018
+vmap -c 
+Copying C:/Questasim/win64/../modelsim.ini to modelsim.ini
+** Warning: Copied C:/Questasim/win64/../modelsim.ini to modelsim.ini.
+         MODELSIM set to C:/Questasim/win64/../modelsim.ini.
+         The MODELSIM environment variable is used to find the modelsim.ini
+         file, so this local copy will not be used.
+C:/Questasim/win64/vmap.EXE -modelsimini C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/work/round1/questa/TC06/modelsim.ini work C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/work/round1/questa/TC06/work
+QuestaSim-64 vmap 10.7c Lib Mapping Utility 2018.08 Aug 18 2018
+vmap -modelsimini C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/work/round1/questa/TC06/modelsim.ini work C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/work/round1/questa/TC06/work 
+Modifying C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/work/round1/questa/TC06/modelsim.ini
+C:/Questasim/win64/vlog.EXE -modelsimini C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/work/round1/questa/TC06/modelsim.ini -work work -timescale 1ns/1ps +cover=bcefs C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_top.v C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v
+QuestaSim-64 vlog 10.7c Compiler 2018.08 Aug 18 2018
+Start time: 21:03:24 on Dec 16,2026
+vlog -modelsimini C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/work/round1/questa/TC06/modelsim.ini -work work -timescale 1ns/1ps "+cover=bcefs" C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_top.v C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v 
+-- Compiling module viterbi_top
+-- Compiling module frame_survivor_bank
+-- Compiling module viterbi_controller
+-- Compiling module path_metric_bank
+-- Compiling module add_compare_select_unit
+-- Compiling module traceback_unit
+
+Top level modules:
+	viterbi_top
+End time: 21:03:24 on Dec 16,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0
+C:/Questasim/win64/vlog.EXE -modelsimini C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/work/round1/questa/TC06/modelsim.ini -work work -sv +incdir+C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb +incdir+C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb/test_case C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb/viterbi_tb_if.sv C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb/test_case/TC06_metric_bank.sv
+QuestaSim-64 vlog 10.7c Compiler 2018.08 Aug 18 2018
+Start time: 21:03:24 on Dec 16,2026
+vlog -modelsimini C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/work/round1/questa/TC06/modelsim.ini -work work -sv "+incdir+C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb" "+incdir+C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb/test_case" C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb/viterbi_tb_if.sv C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb/test_case/TC06_metric_bank.sv 
+-- Compiling interface viterbi_tb_if
+-- Compiling module tb_metric_bank
+
+Top level modules:
+	tb_metric_bank
+End time: 21:03:24 on Dec 16,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0
+C:/Questasim/win64/vsim.EXE -modelsimini C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/work/round1/questa/TC06/modelsim.ini -c -t 1ps -coverage -voptargs=+acc -onfinish exit work.tb_metric_bank +TEST=TC06 +DATA_DIR=C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/data +WAVE_DIR=C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/data/spec_waveform -do {do simulate.do}
+Reading C:/Questasim/tcl/vsim/pref.tcl
+
+# 10.7c
+
+# vsim -modelsimini C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/work/round1/questa/TC06/modelsim.ini -c -t 1ps -coverage -voptargs="+acc" -onfinish exit work.tb_metric_bank "+TEST=TC06" "+DATA_DIR=C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/data" "+WAVE_DIR=C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/data/spec_waveform" -do "do simulate.do" 
+# Start time: 21:03:25 on Dec 16,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# //  Questa Sim-64
+# //  Version 10.7c win64 Aug 18 2018
+# //
+# //  Copyright 1991-2018 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  QuestaSim and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.tb_metric_bank(fast)
+# Loading work.path_metric_bank(fast)
+# do simulate.do
+# [Äá»?nh thá»i] path_metric_bank, Ä?á»?i chiáº¿u 41 má»?c tá»« T-2 Ä?áº¿n T38.
+# [T-2] o_pm_a=xx o_pm_b=xx pm_c=xx pm_d=xx pm_temp=xx
+# [T-1] o_pm_a=xx o_pm_b=xx pm_c=xx pm_d=xx pm_temp=xx
+# [T0] o_pm_a=xx o_pm_b=xx pm_c=xx pm_d=xx pm_temp=xx
+# [T1] o_pm_a=xx o_pm_b=xx pm_c=xx pm_d=xx pm_temp=00
+# [T2] o_pm_a=xx o_pm_b=xx pm_c=00 pm_d=10 pm_temp=00
+# [T3] o_pm_a=xx o_pm_b=xx pm_c=00 pm_d=10 pm_temp=01
+# [T4] o_pm_a=00 o_pm_b=01 pm_c=10 pm_d=01 pm_temp=01
+# [T5] o_pm_a=00 o_pm_b=01 pm_c=10 pm_d=01 pm_temp=10
+# [T6] o_pm_a=10 o_pm_b=01 pm_c=10 pm_d=00 pm_temp=10
+# [T7] o_pm_a=10 o_pm_b=01 pm_c=10 pm_d=00 pm_temp=11
+# [T8] o_pm_a=10 o_pm_b=11 pm_c=00 pm_d=11 pm_temp=11
+# [T9] o_pm_a=10 o_pm_b=11 pm_c=00 pm_d=11 pm_temp=10
+# [T10] o_pm_a=00 o_pm_b=11 pm_c=10 pm_d=11 pm_temp=10
+# [T11] o_pm_a=00 o_pm_b=11 pm_c=10 pm_d=11 pm_temp=01
+# [T12] o_pm_a=10 o_pm_b=01 pm_c=11 pm_d=01 pm_temp=01
+# [T13] o_pm_a=10 o_pm_b=01 pm_c=11 pm_d=01 pm_temp=10
+# [T14] o_pm_a=11 o_pm_b=01 pm_c=10 pm_d=10 pm_temp=10
+# [T15] o_pm_a=11 o_pm_b=01 pm_c=10 pm_d=10 pm_temp=01
+# [T16] o_pm_a=10 o_pm_b=01 pm_c=10 pm_d=11 pm_temp=01
+# [T17] o_pm_a=10 o_pm_b=01 pm_c=10 pm_d=11 pm_temp=10
+# [T18] o_pm_a=10 o_pm_b=11 pm_c=10 pm_d=01 pm_temp=10
+# [T19] o_pm_a=10 o_pm_b=11 pm_c=10 pm_d=01 pm_temp=11
+# [T20] o_pm_a=10 o_pm_b=11 pm_c=01 pm_d=11 pm_temp=11
+# [T21] o_pm_a=10 o_pm_b=11 pm_c=01 pm_d=11 pm_temp=11
+# [T22] o_pm_a=01 o_pm_b=11 pm_c=11 pm_d=11 pm_temp=11
+# [T23] o_pm_a=01 o_pm_b=11 pm_c=11 pm_d=11 pm_temp=11
+# [T24] o_pm_a=11 o_pm_b=11 pm_c=11 pm_d=01 pm_temp=11
+# [T25] o_pm_a=11 o_pm_b=11 pm_c=11 pm_d=01 pm_temp=11
+# [T26] o_pm_a=11 o_pm_b=01 pm_c=11 pm_d=11 pm_temp=11
+# [T27] o_pm_a=11 o_pm_b=01 pm_c=11 pm_d=11 pm_temp=01
+# [T28] o_pm_a=11 o_pm_b=01 pm_c=11 pm_d=11 pm_temp=01
+# [T29] o_pm_a=11 o_pm_b=01 pm_c=11 pm_d=11 pm_temp=01
+# [T30] o_pm_a=11 o_pm_b=01 pm_c=11 pm_d=11 pm_temp=01
+# [T31] o_pm_a=11 o_pm_b=01 pm_c=11 pm_d=11 pm_temp=01
+# [T32] o_pm_a=11 o_pm_b=01 pm_c=11 pm_d=11 pm_temp=01
+# [T33] o_pm_a=11 o_pm_b=01 pm_c=11 pm_d=11 pm_temp=01
+# [T34] o_pm_a=11 o_pm_b=01 pm_c=11 pm_d=11 pm_temp=01
+# [T35] o_pm_a=11 o_pm_b=01 pm_c=11 pm_d=11 pm_temp=01
+# [T36] o_pm_a=11 o_pm_b=01 pm_c=11 pm_d=11 pm_temp=01
+# [T37] o_pm_a=11 o_pm_b=01 pm_c=11 pm_d=11 pm_temp=01
+# [T38] o_pm_a=11 o_pm_b=01 pm_c=11 pm_d=11 pm_temp=01
+# [Äá»?nh thá»i] Khá»?p 41/41 má»?c tá»« T-2 Ä?áº¿n T38.
+# [TC06] ÄÃ£ kiá»?m tra cáº£ bá»?n pha khi giá»¯ vÃ  khi cáº­p nháº­t PM.
+# [DUT] TC06 | 256 phÃ©p kiá»?m tra Ä?Ãºng
+# ** Note: $finish    : C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb/test_case/TC06_metric_bank.sv(155)
+#    Time: 243500 ps  Iteration: 0  Instance: /tb_metric_bank
+# Saving coverage database on exit...
+# End time: 21:03:26 on Dec 16,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0

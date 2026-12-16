@@ -1,41 +1,101 @@
 #!/usr/bin/env bash
-# Dùng cùng quy tắc đặt tên cho mô phỏng, mở kết quả và dọn thư mục.
+# Các script dùng chung danh sách file và ánh xạ testcase sang testbench.
 SIM=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)
 ROOT=$(dirname -- "$SIM")
 SCRIPT="$SIM/scripts"
+CODES=bcefs
 
 fail() {
     printf '[LỖI] %s\n' "$*" >&2
     exit 2
 }
 
+need_tools() {
+    local cmd
+    for cmd in "$@"; do
+        command -v "$cmd" >/dev/null 2>&1 || fail "Thiếu lệnh $cmd. Kiểm tra môi trường công cụ hoặc PATH."
+    done
+}
+
 check_run() {
     local LC_ALL=C
-    [[ ${1:-} =~ ^[A-Za-z0-9_-]+$ ]] || fail 'Cần RUN cụ thể, chỉ gồm chữ không dấu, chữ số, dấu gạch dưới hoặc gạch ngang.'
+    [[ ${1:-} =~ ^[A-Za-z0-9_-]+$ ]] || fail 'Ghi RUN gồm chữ không dấu, số, gạch dưới hoặc gạch ngang.'
 }
 
 check_test() {
     [[ ${1:-} =~ ^TC0[1-9]$ ]] || fail "Tên testcase phải từ TC01 đến TC09."
 }
 
-cov_base() {
-    local dir=${3:-$SIM/coverage/$1}
-    case "$2" in
-        TC0[4-8]) printf '%s/unit/%s\n' "$dir" "$2" ;;
-        *)        printf '%s/top\n' "$dir" ;;
+# Không dọn thư mục khi vẫn có tiến trình đang dùng kết quả.
+lock_results() {
+    need_tools flock
+    exec 9< "$SIM"
+    flock -n "$1" 9 || fail "Thư mục đang được sử dụng. Hãy thử lại khi tiến trình khác đã xong."
+}
+
+set_test() {
+    check_test "$1"
+    case "$1" in
+        TC01|TC02|TC03|TC09) top=tb_top; entry=tb_top.sv; scope=top ;;
+        TC04) top=tb_controller; entry=test_case/TC04_controller.sv; scope=unit ;;
+        TC05) top=tb_frame_bank; entry=test_case/TC05_frame_bank.sv; scope=unit ;;
+        TC06) top=tb_metric_bank; entry=test_case/TC06_metric_bank.sv; scope=unit ;;
+        TC07) top=tb_acs; entry=test_case/TC07_acs.sv; scope=unit ;;
+        TC08) top=tb_traceback; entry=test_case/TC08_traceback.sv; scope=unit ;;
     esac
 }
 
-has_ucd() {
+read_sources() {
     local f
-    [[ -d "$1" ]] || return 1
-    f=$(find "$1" -type f -name '*.ucd' -size +0c -print -quit) || return 1
-    [[ -n "$f" ]]
+    [[ ${DETAIL:-0} == 0 || ${DETAIL:-0} == 1 ]] || fail "DETAIL phải bằng 0 hoặc 1."
+    [[ -r "$ROOT/rtl/files.f" ]] || fail "Thiếu rtl/files.f."
+    rtl=()
+    while IFS= read -r f || [[ -n "$f" ]]; do
+        f=${f%$'\r'}
+        [[ -n "$f" ]] || continue
+        [[ -s "$ROOT/rtl/$f" ]] || fail "Thiếu file RTL $f."
+        rtl+=("$ROOT/rtl/$f")
+    done < "$ROOT/rtl/files.f"
+    [[ ${#rtl[@]} -gt 0 ]] || fail "Danh sách RTL rỗng."
+    includes=("+incdir+$ROOT/tb" "+incdir+$ROOT/tb/test_case")
 }
 
-# Dùng khóa thư mục, không tạo file khóa. Nhiều bài có thể cùng đọc hoặc ghi kết quả.
-lock_results() {
-    command -v flock >/dev/null || fail "Cần lệnh flock của Linux."
-    exec 9< "$SIM"
-    flock -n "$1" 9 || fail "Đang có tiến trình mô phỏng, đọc báo cáo hoặc dọn thư mục."
+test_args() {
+    set_test "$1"
+    tb=("$ROOT/tb/viterbi_tb_if.sv" "$ROOT/tb/$entry")
+    args=("+TEST=$1" "+DATA_DIR=$ROOT/data" "+WAVE_DIR=$ROOT/data/spec_waveform")
+    if [[ ${DETAIL:-0} == 1 ]]; then args+=(+CHI_TIET); fi
 }
+
+# Cả hai công cụ phải kết thúc ở đúng dòng tổng kết do checker phát ra.
+check_log() {
+    local tc=$1 log=$2
+    if grep -aEq '\[FAIL\]|\*\* (Fatal|Error):|^.*: \*[EF],' "$log"; then
+        fail "$tc có lỗi. Xem $log"
+    fi
+    grep -aEq "^[#[:space:]]*\\[DUT\\] +$tc +[|] +[1-9][0-9]* " "$log" ||
+        fail "$tc chưa in tổng kết kiểm tra. Xem $log"
+    if [[ $tc =~ ^TC0[3-8]$ ]]; then
+        grep -aFq '41/41' "$log" || fail "$tc chưa đối chiếu đủ 41 mốc."
+    fi
+}
+
+# Cùng một tên testcase sẽ chọn cùng bộ nguồn trên hai công cụ.
+select_tests() {
+    case "$1" in
+        test)       tests=("${TEST:-TC01}") ;;
+        top)        tests=(TC01 TC02 TC03) ;;
+        units)      tests=(TC04 TC05 TC06 TC07 TC08) ;;
+        regression) tests=(TC01 TC02 TC03 TC04 TC05 TC06 TC07 TC08) ;;
+        defaults)   tests=(TC09) ;;
+        all)        tests=(TC01 TC02 TC03 TC04 TC05 TC06 TC07 TC08 TC09) ;;
+        *)          fail "Nhóm testcase không hợp lệ." ;;
+    esac
+}
+
+# So sánh phiên bản RTL, testbench và dữ liệu giữa hai công cụ.
+source_hashes() (
+    cd -- "$ROOT" || exit 1
+    sha256sum rtl/files.f rtl/*.v tb/*.sv tb/test_case/*.sv \
+        data/input.txt data/output.txt data/spec_waveform/*.txt
+)

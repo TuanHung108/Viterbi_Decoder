@@ -1,0 +1,70 @@
+Coverage Report by file with details
+
+=================================================================================
+=== File: C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v
+=================================================================================
+Branch Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Branches                        23        23         0    100.00
+
+================================Branch Details================================
+
+Branch Coverage for file C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v --
+
+------------------------------------IF Branch------------------------------------
+    24                                        44     Count coming in to IF
+    24              1                          2             if (i_accept) begin
+    32              1                         24             end else if (i_wr_enable) begin
+                                              18     All False Count
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    36                                        24     Count coming in to CASE
+    37              1                          7                     2'd0: mem_00 <= {mem_00[4:0], i_dec};
+    39              1                          6                     2'd1: if (i_count < 3'd6) mem_10 <= {mem_10[2:0], i_dec};
+    40              1                          5                     2'd2: mem_01 <= {mem_01[4:0], i_dec};
+    41              1                          6                     default: if (i_count < 3'd6) mem_11 <= {mem_11[2:0], i_dec};
+Branch totals: 4 hits of 4 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    39                                         6     Count coming in to IF
+    39              2                          4                     2'd1: if (i_count < 3'd6) mem_10 <= {mem_10[2:0], i_dec};
+                                               2     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    41                                         6     Count coming in to IF
+    41              2                          4                     default: if (i_count < 3'd6) mem_11 <= {mem_11[2:0], i_dec};
+                                               2     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    49                                        33     Count coming in to IF
+    49              1                          2             if (i_accept) begin
+    51              1                          8             end else if (i_load_pair) begin
+                                              23     All False Count
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    53                                         8     Count coming in to IF
+    53              1                          1                 if (i_count == 3'd0)
+    55              1                          7                 else
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    64                                        39     Count coming in to CASE
+    65              1                          2                 3'd7: o_rd_data = {mem_00[0], 3'b000};
+    66              1                          5                 3'd6: o_rd_data = {mem_00[1], mem_01[0], 2'b00};
+    67              1                          6                 3'd5: o_rd_data = {mem_00[2], mem_01[1], mem_10[0], mem_11[0]};
+    68              1                          6                 3'd4: o_rd_data = {mem_00[3], mem_01[2], mem_10[1], mem_11[1]};
+    69              1                          6                 3'd3: o_rd_data = {mem_00[4], mem_01[3], mem_10[2], mem_11[2]};
+    70              1                          9                 3'd2: o_rd_data = {mem_00[5], mem_01[4], mem_10[3], mem_11[3]};
+    71              1                          5                 default: o_rd_data = 4'b0000; // Hai bước đầu luôn chọn nhánh A.
+Branch totals: 7 hits of 7 branches = 100.00%
+
+
+
+
+Total Coverage By File (code coverage only, filtered view): 100.00%
+

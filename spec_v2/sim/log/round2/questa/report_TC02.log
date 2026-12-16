@@ -1,0 +1,93 @@
+C:/Questasim/win64/vcover.EXE report -code bcefs -output summary.txt C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/coverage/round2/top/TC02.ucdb
+QuestaSim-64 vcover 10.7c Coverage Utility 2018.08 Aug 18 2018
+Start time: 21:40:27 on Dec 16,2026
+vcover report -code bcefs -output summary.txt C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/coverage/round2/top/TC02.ucdb 
+End time: 21:40:27 on Dec 16,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0
+C:/Questasim/win64/vcover.EXE report -details -code bcefs -output detail.txt C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/coverage/round2/top/TC02.ucdb
+QuestaSim-64 vcover 10.7c Coverage Utility 2018.08 Aug 18 2018
+Start time: 21:40:27 on Dec 16,2026
+vcover report -details -code bcefs -output detail.txt C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/coverage/round2/top/TC02.ucdb 
+End time: 21:40:27 on Dec 16,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0
+C:/Questasim/win64/vcover.EXE report -zeros -details -code bcefs -output uncovered.txt C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/coverage/round2/top/TC02.ucdb
+QuestaSim-64 vcover 10.7c Coverage Utility 2018.08 Aug 18 2018
+Start time: 21:40:27 on Dec 16,2026
+vcover report -zeros -details -code bcefs -output uncovered.txt C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/coverage/round2/top/TC02.ucdb 
+** Note: (vcover-17388) No matching coverage data found in file 'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/coverage/round2/top/TC02.ucdb'.
+End time: 21:40:27 on Dec 16,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0
+C:/Questasim/win64/vcover.EXE stats -code bcefs C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/coverage/round2/top/TC02.ucdb
+QuestaSim-64 vcover 10.7c Coverage Utility 2018.08 Aug 18 2018
+Start time: 21:40:27 on Dec 16,2026
+vcover stats -code bcefs C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/coverage/round2/top/TC02.ucdb 
+SUMMARY FOR FILE "C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/coverage/round2/top/TC02.ucdb":
+Coverage Summary BY INSTANCES: Number of Instances 6
+    Enabled Coverage            Active      Hits    Misses    Weight   Percent
+    ----------------            ------      ----    ------    ------ ---------
+    Stmts                           80        80         0         1    100.00
+    Branches                        60        60         0         1    100.00
+    FEC Condition Terms              7         7         0         1    100.00
+    FEC Expression Terms            26        26         0         1    100.00
+    FSMs                                                           1    100.00
+        States                       3         3         0         1    100.00
+        Transitions                  4         4         0         1    100.00
+Total coverage: 100.00%
+ 
+End time: 21:40:27 on Dec 16,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0
+C:/Questasim/win64/vcover.EXE report -details -code s -output statement.txt C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/coverage/round2/top/TC02.ucdb
+QuestaSim-64 vcover 10.7c Coverage Utility 2018.08 Aug 18 2018
+Start time: 21:40:27 on Dec 16,2026
+vcover report -details -code s -output statement.txt C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/coverage/round2/top/TC02.ucdb 
+End time: 21:40:27 on Dec 16,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0
+C:/Questasim/win64/vcover.EXE report -details -code b -output branch.txt C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/coverage/round2/top/TC02.ucdb
+QuestaSim-64 vcover 10.7c Coverage Utility 2018.08 Aug 18 2018
+Start time: 21:40:27 on Dec 16,2026
+vcover report -details -code b -output branch.txt C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/coverage/round2/top/TC02.ucdb 
+End time: 21:40:27 on Dec 16,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0
+C:/Questasim/win64/vcover.EXE report -details -code f -output fsm.txt C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/coverage/round2/top/TC02.ucdb
+QuestaSim-64 vcover 10.7c Coverage Utility 2018.08 Aug 18 2018
+Start time: 21:40:27 on Dec 16,2026
+vcover report -details -code f -output fsm.txt C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/coverage/round2/top/TC02.ucdb 
+End time: 21:40:27 on Dec 16,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0
+C:/Questasim/win64/vcover.EXE report -details -code c -output condition.txt C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/coverage/round2/top/TC02.ucdb
+QuestaSim-64 vcover 10.7c Coverage Utility 2018.08 Aug 18 2018
+Start time: 21:40:27 on Dec 16,2026
+vcover report -details -code c -output condition.txt C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/coverage/round2/top/TC02.ucdb 
+End time: 21:40:27 on Dec 16,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0
+C:/Questasim/win64/vcover.EXE report -details -code e -output expression.txt C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/coverage/round2/top/TC02.ucdb
+QuestaSim-64 vcover 10.7c Coverage Utility 2018.08 Aug 18 2018
+Start time: 21:40:27 on Dec 16,2026
+vcover report -details -code e -output expression.txt C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/coverage/round2/top/TC02.ucdb 
+End time: 21:40:27 on Dec 16,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0
+C:/Questasim/win64/vcover.EXE report -html -details -annotate -code bcefs C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/coverage/round2/top/TC02.ucdb
+QuestaSim-64 vcover 10.7c Coverage Utility 2018.08 Aug 18 2018
+Start time: 21:40:27 on Dec 16,2026
+vcover report -html -details -annotate -code bcefs C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/coverage/round2/top/TC02.ucdb 
+End time: 21:40:27 on Dec 16,2026, Elapsed time: 0:00:00
+Errors: 1, Warnings: 0
+** Error: (vcover-4003) Invalid option '-annotate'.
+       vcover report -html [-htmldir <outdir>] [-verbose] [-code [bcesf(t|x)]] [-assert]
+                           [-cvg] [-instance <pathname>] [-du <du name>] 
+                           [-directive] [-noinstance] [-source] [-details[=abcdefgst]]
+                           [-nodu] [-noframes] [-notestplan] [-nofec] [-noudp]
+                           [-notimestamps] [-nozeroweights] [-noignorebins] [-binrhs]
+                           [-hidecvginsts] [-hidecvginstspi0] [-usecnpm] [-testhitdata[=<int>]] [-testhitdataAll]
+                           [-precision <int>] [-threshH <pct>] [-threshL <pct>] [-summary]
+                           [-stmtaltflow] [-showexcluded] [-showcvggaolpcnt] [-dynamic]
+                           [-servermode] [-stopserver] [-port <number>] [-testdetails] <ucdb_or_coverstore_test>
+
+child process exited abnormally
+C:/Questasim/win64/vcover.EXE report -html -details -code bcefs C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/coverage/round2/top/TC02.ucdb
+QuestaSim-64 vcover 10.7c Coverage Utility 2018.08 Aug 18 2018
+Start time: 21:40:27 on Dec 16,2026
+vcover report -html -details -code bcefs C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/coverage/round2/top/TC02.ucdb 
+Report created in covhtmlreport/index.html
+End time: 21:40:28 on Dec 16,2026, Elapsed time: 0:00:01
+Errors: 0, Warnings: 0

@@ -3,76 +3,149 @@ set -euo pipefail
 source "$(dirname -- "${BASH_SOURCE[0]}")/common.sh"
 action=${1:-}
 run=${2:-}
-mode=${3:-functional}
+mode=${3:-top_normal}
 tc=${4:-}
-IMC=${IMC:-imc}
+VCOVER=${VCOVER:-vcover}
 check_run "$run"
 lock_results -s
-case "$action" in merge|report|imc) ;; *) fail "Lệnh coverage chưa hợp lệ.";; esac
+base="$SIM/coverage/$run"
 case "$mode" in
-    functional)    tests="TC01 TC02 TC03" ;;
-    with_defaults) tests="TC01 TC02 TC03 TC09" ;;
-    *) fail "MODE phải là functional hoặc with_defaults." ;;
+    top_normal|functional) mode=top_normal; tests=(TC01 TC02 TC03) ;;
+    with_defaults) tests=(TC01 TC02 TC03 TC09) ;;
+    *) fail "MODE phải là top_normal hoặc with_defaults." ;;
 esac
-command -v "$IMC" >/dev/null || fail "Chưa tìm thấy IMC. Hãy nạp môi trường Cadence."
-# Có thể đọc trực tiếp dữ liệu của một đợt cũ. Chỉ ghi TXT ở dự án hiện tại.
-source_dir=${5:-}
-if [[ -n "$source_dir" ]]; then
-    [[ "$action" != merge ]] || fail "Chỉ dùng FROM khi xuất báo cáo hoặc mở IMC."
-    source_dir=$(cd -- "$source_dir" && pwd -P) || fail "Không mở được thư mục FROM."
-    [[ ! -d "$SIM/coverage/$run/top" && ! -d "$SIM/coverage/$run/unit" ]] ||
-        fail "Hãy chọn RUN mới cho báo cáo đọc từ thư mục khác."
-fi
-base=$(cov_base "$run" "$tc" "$source_dir")
-if [[ -n "$tc" ]]; then
-    check_test "$tc"
-    [[ "$mode" == functional && "$action" != merge ]] || fail "Khi chọn TEST, không gộp hoặc dùng MODE=with_defaults."
-    name=$tc
-    db="$base/scope/$tc"
+if [[ -n $tc ]]; then
+    [[ $action != coverage ]] || fail "Gộp theo MODE, không đặt TEST. Dùng make report cho từng bài."
+    set_test "$tc"
+    name="$tc"
 else
-    name=$mode
-    db="$base/scope/merged_$mode"
-fi
-out="$SIM/coverage/$run/reports/$name"
-log="$SIM/log/$run"
-export VIT_DB="$db" VIT_ACTION="$action" VIT_OUT="$out" VIT_INPUTS=""
-
-if [[ "$action" == merge ]]; then
-    for t in $tests; do
-        transcript="$log/$t.log"
-        [[ -s "$transcript" ]] && grep -aFq "[PASS] $t | RUN=$run |" "$transcript" ||
-            fail "Chưa có kết quả PASS của $t trong RUN=$run. Xem $transcript."
-        has_ucd "$base/scope/$t" || fail "Thiếu dữ liệu coverage của $t."
-    done
-    if [[ -e "$db" ]]; then
-        fail "Đã có $db. Dùng make report RUN=$run MODE=$mode để xuất lại TXT."
-    fi
-    export VIT_INPUTS="$tests"
-    echo "[IMC] Gộp $tests | RUN=$run | MODE=$mode"
-else
-    has_ucd "$db" || fail "Không tìm thấy dữ liệu UCD tại $db. Kiểm tra RUN, TEST và MODE."
+    scope=top
+    name="$mode"
 fi
 
-mkdir -p -- "$log" "$SIM/work/$run/imc_$name"
-cd -- "$SIM/work/$run/imc_$name"
-if [[ "$action" == imc ]]; then
-    echo "[IMC] Mở $db"
-    exec "$IMC" -gui -init "$SCRIPT/coverage.tcl"
-fi
-
-# Chỉ công bố báo cáo khi cả hai file mới đã được IMC ghi đầy đủ.
-mkdir -p -- "$out"
-tmp=$(mktemp -d "$out/.tmp.XXXXXXXX")
+db="$base/$scope/$name.ucdb"
+reports="$base/reports"
+out="$reports/$name"
+logs="$SIM/log/$run/questa"
+case "$action" in
+    viewcov)
+        [[ -s "$db" ]] || fail "Chưa có $db"
+        need_tools "${VSIM:-vsim}"
+        mkdir -p "$SIM/work/$run/viewcov"
+        cd "$SIM/work/$run/viewcov"
+        exec "${VSIM:-vsim}" -viewcov "$db" ;;
+    html)
+        [[ -s "$out/html/index.html" ]] || fail "Chưa có $out/html/index.html"
+        echo "$out/html/index.html"
+        if [[ -n ${DISPLAY:-} || -n ${WAYLAND_DISPLAY:-} ]] && command -v xdg-open >/dev/null; then
+            xdg-open "$out/html/index.html"
+        else
+            echo 'Chép cả thư mục html về máy có trình duyệt rồi mở index.html.'
+        fi
+        exit 0 ;;
+    report|coverage) need_tools "$VCOVER" ;;
+    *) fail "Lệnh coverage không hợp lệ." ;;
+esac
+mkdir -p -- "$logs" "$reports"
+exec 8< "$reports"
+flock -x 8
+tmp=$(mktemp -d "$reports/.${name}.XXXXXXXX")
 trap 'rm -rf -- "$tmp"' EXIT
-export VIT_OUT="$tmp"
-if ! "$IMC" -exec "$SCRIPT/coverage.tcl" 2>&1 | tee "$log/imc_$name.log"; then
-    fail "IMC gặp lỗi. Xem $log/imc_$name.log."
+cd -- "$tmp"
+
+# Giữ nguyên báo cáo đã xuất nếu một lệnh mới bị lỗi.
+if [[ $action == coverage ]]; then
+    inputs=()
+    for id in "${tests[@]}"; do
+        part="$base/top/$id"
+        [[ -s "$part.ucdb" && -s "$part.sha256" ]] || fail "Thiếu kết quả $id. Chạy make questa RUN=$run TEST=$id"
+        cmp -s "$base/top/TC01.sha256" "$part.sha256" ||
+            fail "Đầu vào $id và TC01 khác nhau. Cần chạy cùng phiên bản trong RUN mới."
+        inputs+=("$part.ucdb")
+    done
+    echo "[Gộp] $mode | ${tests[*]}"
+    "$VCOVER" merge -out merged.ucdb "${inputs[@]}" 2>&1 | tee "$logs/merge_$mode.log"
+    [[ -s merged.ucdb ]] || fail "Không tạo được UCDB gộp."
+    mv -f -- merged.ucdb "$db"
 fi
-grep -aFq '[IMC] Đã ghi đủ hai báo cáo.' "$log/imc_$name.log" || fail "IMC chưa xác nhận xuất xong báo cáo."
-has_ucd "$db" || fail "Chưa tìm thấy dữ liệu coverage sau khi gộp."
-for f in summary.txt detail.txt; do
-    [[ -f "$tmp/$f" && -s "$tmp/$f" ]] || fail "IMC chưa ghi $f."
+[[ -s "$db" ]] || fail "Chưa có $db. Dùng make coverage để gộp hoặc chỉ định TEST."
+log="$logs/report_$name.log"
+echo "[Báo cáo] $name | $db" | tee "$log"
+
+export_txt() {
+    local file=$1
+    shift
+    "$VCOVER" report "$@" -output "$file" "$db" 2>&1 | tee -a "$log"
+    [[ -s "$file" ]] || fail "Thiếu $file. Xem $log"
+}
+
+# TXT tổng hợp, chi tiết, các mục chưa đạt và từng loại coverage riêng.
+export_txt summary.txt -code "$CODES"
+# Thống kê cho toàn bộ DUT để lấy số liệu điền vào Vplan.
+if ! "$VCOVER" stats -code "$CODES" "$db" > totals.txt 2>>"$log" || [[ ! -s totals.txt ]]; then
+    echo "[Cảnh báo] Thử lấy tổng từ vcover report. Xem $log" | tee -a "$log"
+    export_txt totals.txt -totals -byinstance -code "$CODES"
+fi
+export_txt detail.txt -details -code "$CODES"
+if ! "$VCOVER" report -zeros -details -code "$CODES" -output uncovered.txt "$db" >>"$log" 2>&1; then
+    fail "Không xuất được mục chưa đạt. Xem $log"
+fi
+if [[ ! -s uncovered.txt ]]; then
+    echo 'vcover không trả dòng nào cho -zeros. Đối chiếu summary.txt trước khi kết luận.' > uncovered.txt
+fi
+# Một số khối riêng không có FSM hoặc không có biểu thức đủ điều kiện để chấm.
+# Giữ số liệu gốc. Không gán 100% cho loại mà công cụ không báo điểm.
+for item in s:statement b:branch f:fsm c:condition e:expression; do
+    letter=${item%:*}
+    file=${item#*:}.txt
+    if ! "$VCOVER" report -details -code "$letter" -output "$file" "$db" >>"$log" 2>&1; then
+        if [[ $scope == top ]]; then fail "Lỗi xuất $file. Xem $log"; fi
+        echo "[Cảnh báo] Kiểm tra $name và $file trong $log" | tee -a "$log"
+    fi
+    if [[ ! -s "$file" ]]; then
+        if [[ $scope == top ]]; then fail "Thiếu $file trên Top. Xem $log"; fi
+        echo 'Không có báo cáo riêng cho chỉ tiêu này. Kiểm tra summary.txt và log vcover.' > "$file"
+    fi
 done
-mv -f -- "$tmp/summary.txt" "$tmp/detail.txt" "$out/"
-echo "[Tổng hợp] $out/summary.txt"
-echo "[Chi tiết] $out/detail.txt"
+
+# vcover đặt index.html cùng các tài nguyên trong covhtmlreport.
+if ! "$VCOVER" report -html -details -annotate -code "$CODES" "$db" >>"$log" 2>&1 ||
+   [[ ! -s covhtmlreport/index.html ]]; then
+    echo "[Cảnh báo] Thử HTML không kèm mã nguồn. Xem $log" | tee -a "$log"
+    mkdir fallback
+    (cd fallback && "$VCOVER" report -html -details -code "$CODES" "$db") >>"$log" 2>&1
+    mv -- fallback/covhtmlreport html
+else
+    mv -- covhtmlreport html
+fi
+[[ -s html/index.html ]] || fail "Thiếu HTML cho $name. Xem $log"
+
+# Trích nguyên dòng thống kê để nhận biết mục nào chưa có điểm, không tự đổi mẫu số.
+{
+    echo "QuestaSim | RUN=$run | $name | +cover=$CODES"
+    echo 'Đối chiếu cột số mục, số đạt và tỷ lệ trong totals.txt. Dấu -- hoặc N/A cần xem lại.'
+    for metric in statement branch fsm condition expression; do
+        case $metric in
+            statement) pattern='statements?|stmts?' ;;
+            branch) pattern='branch(es)?' ;;
+            fsm) pattern='fsm|states?|transitions?' ;;
+            condition) pattern='conditions?|conds?' ;;
+            expression) pattern='expressions?|exprs?' ;;
+        esac
+        echo "[$metric]"
+        if ! grep -Ei "(^|[^a-z])($pattern)([^a-z]|$).*([0-9][[:space:]]*%)" totals.txt; then
+            echo "Chưa đọc được tỷ lệ trong totals.txt. Mở $metric.txt và HTML."
+        fi
+    done
+} > metrics.txt
+
+cd "$reports"
+# Chỉ thay thế kết quả xuất tự động của đúng tên report này.
+mkdir -p -- "$out"
+for f in summary totals detail uncovered statement branch fsm condition expression metrics; do
+    mv -f -- "$tmp/$f.txt" "$out/$f.txt"
+done
+if [[ -e "$out/html" ]]; then mv -- "$out/html" "$tmp/old_html"; fi
+mv -- "$tmp/html" "$out/html"
+printf '[Đã xuất] %s/summary.txt và html/index.html\n' "$out" | tee -a "$log"
+if [[ -z "$tc" ]]; then cat "$out/metrics.txt"; fi

@@ -89,9 +89,7 @@ task automatic test_waveform();
         check_wave("dec", dut.dec, golden_dec);
         check_wave("rd_data", dut.rd_data, golden_rd_data);
 
-        $display({"[T%0d] output_data=%b output_done=%b accept=%b load_pair=%b",
-                  " update_pm=%b wr_enable=%b init_trace=%b trace_en=%b count=%b",
-                  " phase=%b pair=%b pm_a=%b pm_b=%b pm_min=%b dec=%b rd_data=%b"},
+        $display("[T%0d] output_data=%b output_done=%b accept=%b load_pair=%b update_pm=%b wr_enable=%b init_trace=%b trace_en=%b count=%b phase=%b pair=%b pm_a=%b pm_b=%b pm_min=%b dec=%b rd_data=%b",
                  wave_t, tb.output_data, tb.output_done, dut.accept, dut.load_pair,
                  dut.update_pm, dut.wr_enable, dut.init_trace, dut.trace_en, dut.count,
                  dut.phase, dut.pair, dut.pm_a, dut.pm_b, dut.pm_min, dut.dec, dut.rd_data);

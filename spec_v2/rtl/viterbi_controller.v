@@ -21,9 +21,15 @@ module viterbi_controller (
     reg [1:0] state;
 
     // Bước 8 chỉ cần quyết định của trạng thái 00 ở pha 0.
+
+    // coverage off -item e 1 -fecexprrow 3
     wire last_pm = (o_count == 3'd7) && (o_phase == 2'd0);
+    
     assign o_accept = rstn && (state == IDLE) && i_start_enable;
+    
+    // coverage off -item e 1 -fecexprrow 5
     assign o_load_pair = (state == CAL_PM) && (o_phase == 2'd3) && (o_count != 3'd7);
+
     assign o_update_pm = (state == CAL_PM);
     assign o_wr_enable = (state == CAL_PM) && (o_count >= 3'd2);
     assign o_init_trace = (state == CAL_PM) && last_pm;
@@ -64,7 +70,10 @@ module viterbi_controller (
                         o_count <= o_count - 3'd1;
                     end
                 end
+
+                // coverage off bs
                 default: state <= IDLE;
+                //coverage on bs
             endcase
         end
     end

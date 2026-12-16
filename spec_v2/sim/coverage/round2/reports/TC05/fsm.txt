@@ -1,0 +1,1 @@
+Không có báo cáo riêng. Xem summary.txt và C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/log/round2/questa/report_TC05.log

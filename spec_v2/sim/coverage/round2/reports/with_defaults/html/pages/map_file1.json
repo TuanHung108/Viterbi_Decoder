@@ -1,0 +1,13 @@
+var g_data = {'dummy':{null},
+'work.frame_survivor_bank':{h:'6',s:1,b:1,c:1,z:1},
+'/dut/u_frame_survivor_bank':{h:'12',s:1,b:1,c:1,z:1},
+'work.viterbi_controller':{h:'7',s:1,b:1,e:1,c:1,f:1,z:1},
+'/dut/u_controller':{h:'26',s:1,b:1,e:1,c:1,f:1,z:1},
+'work.path_metric_bank':{h:'8',s:1,b:1,z:1},
+'/dut/u_metric_bank':{h:'53',s:1,b:1,z:1},
+'work.add_compare_select_unit':{h:'9',s:1,b:1,e:1,z:1},
+'/dut/u_acs':{h:'57',s:1,b:1,e:1,z:1},
+'work.traceback_unit':{h:'10',s:1,b:1,c:1,z:1},
+'/dut/u_traceback':{h:'76',s:1,b:1,c:1,z:1},
+'work.viterbi_top':{h:'5',z:1},
+'/dut':{h:'11',z:1}};

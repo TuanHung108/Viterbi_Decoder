@@ -1,0 +1,243 @@
+Coverage Report by file with details
+
+=================================================================================
+=== File: C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v
+=================================================================================
+Statement Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                           23        23         0    100.00
+
+================================Statement Details================================
+
+Statement Coverage for file C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v --
+
+    1                                                // Khối điều khiển lần lượt tính PM trong 29 chu kỳ và truy vết trong 8 chu kỳ.
+    2                                                // Chỉ nhận khung ở IDLE. Tín hiệu o_output_done lên 1 trong một chu kỳ.
+    3                                                
+    4                                                module viterbi_controller (
+    5                                                    input wire clk,
+    6                                                    input wire rstn,
+    7                                                    input wire i_start_enable,
+    8                                                    output reg [2:0] o_count,
+    9                                                    output reg [1:0] o_phase,
+    10                                                   output wire o_accept,
+    11                                                   output wire o_load_pair,
+    12                                                   output wire o_update_pm,
+    13                                                   output wire o_wr_enable,
+    14                                                   output wire o_init_trace,
+    15                                                   output wire o_trace_en,
+    16                                                   output reg o_output_done
+    17                                               );
+    18                                                   localparam [1:0] IDLE      = 2'd0,
+    19                                                                    CAL_PM    = 2'd1,
+    20                                                                    TRACEBACK = 2'd2;
+    21                                                   reg [1:0] state;
+    22                                               
+    23                                                   // Bước 8 chỉ cần quyết định của trạng thái 00 ở pha 0.
+    24                                               
+    25                                                   // coverage off -item e 1 -fecexprrow 3
+    26              1                         37         wire last_pm = (o_count == 3'd7) && (o_phase == 2'd0);
+    27                                                   
+    28              1                         14         assign o_accept = rstn && (state == IDLE) && i_start_enable;
+    29                                                   
+    30                                                   // coverage off -item e 1 -fecexprrow 5
+    31              1                         40         assign o_load_pair = (state == CAL_PM) && (o_phase == 2'd3) && (o_count != 3'd7);
+    32                                               
+    33              1                          5         assign o_update_pm = (state == CAL_PM);
+    34              1                         19         assign o_wr_enable = (state == CAL_PM) && (o_count >= 3'd2);
+    35              1                          8         assign o_init_trace = (state == CAL_PM) && last_pm;
+    36              1                          5         assign o_trace_en = (state == TRACEBACK);
+    37                                               
+    38              1                         41         always @(posedge clk or negedge rstn) begin
+    39                                                       if (!rstn) begin
+    40              1                          2                 state <= IDLE;
+    41              1                          2                 o_count <= 3'd0;
+    42              1                          2                 o_phase <= 2'd0;
+    43              1                          2                 o_output_done <= 1'b0;
+    44                                                       end else begin
+    45              1                         39                 o_output_done <= 1'b0;
+    46                                                           case (state)
+    47                                                               IDLE: begin
+    48                                                                   if (i_start_enable) begin
+    49              1                          1                             o_count <= 3'd0;
+    50              1                          1                             o_phase <= 2'd0;
+    51              1                          1                             state <= CAL_PM;
+    52                                                                   end
+    53                                                               end
+    54                                                               CAL_PM: begin
+    55                                                                   if (last_pm) begin
+    56                                                                       // Ghi quyết định cuối và khởi tạo truy vết từ trạng thái 00.
+    57              1                          1                             state <= TRACEBACK;
+    58                                                                   end else if (o_phase == 2'd3) begin
+    59              1                          7                             o_phase <= 2'd0;
+    60              1                          7                             o_count <= o_count + 3'd1;
+    61                                                                   end else begin
+    62              1                         21                             o_phase <= o_phase + 2'd1;
+    63                                                                   end
+    64                                                               end
+    65                                                               TRACEBACK: begin
+    66                                                                   if (o_count == 3'd0) begin
+    67              1                          1                             o_output_done <= 1'b1;
+    68              1                          1                             state <= IDLE;
+    69                                                                   end else begin
+    70              1                          7                             o_count <= o_count - 3'd1;
+    71                                                                   end
+    72                                                               end
+    73                                               
+    74                                                               // coverage off bs
+    75              1                          E                     default: state <= IDLE;
+    76                                                               //coverage on bs
+    77                                                           endcase
+    78                                                       end
+    79                                                   end
+    80                                               endmodule
+
+Branch Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Branches                        12        12         0    100.00
+
+================================Branch Details================================
+
+Branch Coverage for file C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v --
+
+------------------------------------IF Branch------------------------------------
+    39                                        41     Count coming in to IF
+    39              1                          2             if (!rstn) begin
+    44              1                         39             end else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    46                                        39     Count coming in to CASE
+    47              1                          2                     IDLE: begin
+    54              1                         29                     CAL_PM: begin
+    65              1                          8                     TRACEBACK: begin
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    48                                         2     Count coming in to IF
+    48              1                          1                         if (i_start_enable) begin
+                                               1     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    55                                        29     Count coming in to IF
+    55              1                          1                         if (last_pm) begin
+    58              1                          7                         end else if (o_phase == 2'd3) begin
+    61              1                         21                         end else begin
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    66                                         8     Count coming in to IF
+    66              1                          1                         if (o_count == 3'd0) begin
+    69              1                          7                         end else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Condition Terms              2         2         0    100.00
+
+================================Condition Details================================
+
+Condition Coverage for file C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v --
+
+----------------Focused Condition View-------------------
+Line       58 Item    1  (o_phase == 3)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       66 Item    1  (o_count == 0)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Expression Terms            14        14         0    100.00
+
+================================Expression Details================================
+
+Expression Coverage for file C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v --
+
+----------------Focused Expression View-----------------
+Line       26 Item    1  ((o_count == 7) && (o_phase == 0))
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       28 Item    1  ((rstn && (state == 0)) && i_start_enable)
+Expression totals: 3 of 3 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       31 Item    1  (((state == 1) && (o_phase == 3)) && (o_count != 7))
+Expression totals: 3 of 3 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       33 Item    1  (state == 1)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       34 Item    1  ((state == 1) && (o_count >= 2))
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       35 Item    1  ((state == 1) && last_pm)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       36 Item    1  (state == 2)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+
+FSM Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FSMs                                                       87.50
+        States                       3         3         0    100.00
+        Transitions                  4         3         1     75.00
+
+================================FSM Details================================
+
+FSM Coverage for file C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v --
+
+FSM_ID: state
+    Current State Object : state
+    ----------------------
+    State Value MapInfo :
+    ---------------------
+Line          State Name               Value
+----          ----------               -----
+  47                IDLE                   0
+  54              CAL_PM                   1
+  65           TRACEBACK                   2
+    Covered States :
+    ----------------
+                   State           Hit_count
+                   -----           ---------
+                    IDLE                   3
+                  CAL_PM                   1
+               TRACEBACK                   1
+    Covered Transitions :
+    ---------------------
+Line            Trans_ID           Hit_count          Transition          
+----            --------           ---------          ----------          
+  51                   0                   1          IDLE -> CAL_PM      
+  57                   1                   1          CAL_PM -> TRACEBACK 
+  68                   3                   1          TRACEBACK -> IDLE   
+    Uncovered Transitions :
+    -----------------------
+Line            Trans_ID          Transition          
+----            --------          ----------          
+  40                   2          CAL_PM -> IDLE      
+
+
+    Summary                     Active      Hits    Misses % Covered
+    -------                     ------      ----    ------ ---------
+        States                       3         3         0    100.00
+        Transitions                  4         3         1     75.00
+
+
+Total Coverage By File (code coverage only, filtered view): 97.50%
+

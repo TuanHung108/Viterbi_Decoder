@@ -1,0 +1,13 @@
+C:/Questasim/win64/vcover.EXE merge -out with_defaults.20261216_210332_25924.ucdb TC01.ucdb TC02.ucdb TC03.ucdb TC09.ucdb
+QuestaSim-64 vcover 10.7c Coverage Utility 2018.08 Aug 18 2018
+Start time: 21:03:32 on Dec 16,2026
+vcover merge -out with_defaults.20261216_210332_25924.ucdb TC01.ucdb TC02.ucdb TC03.ucdb TC09.ucdb 
+QuestaSim-64 vcover 10.7c Coverage Utility 2018.08 Aug 18 2018
+Merging file TC01.ucdb
+Merging file TC02.ucdb
+Merging file TC03.ucdb
+Merging file TC09.ucdb
+Writing merged result to with_defaults.20261216_210332_25924.ucdb
+
+End time: 21:03:32 on Dec 16,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0

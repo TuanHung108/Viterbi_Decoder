@@ -1,0 +1,14 @@
+QuestaSim-64 vcover 10.7c Coverage Utility 2018.08 Aug 18 2018
+Start time: 21:03:40 on Dec 16,2026
+vcover stats -code bcefs C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/coverage/round1/unit/TC05.ucdb 
+SUMMARY FOR FILE "C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/coverage/round1/unit/TC05.ucdb":
+Coverage Summary BY INSTANCES: Number of Instances 1
+    Enabled Coverage            Active      Hits    Misses    Weight   Percent
+    ----------------            ------      ----    ------    ------ ---------
+    Stmts                           20        20         0         1    100.00
+    Branches                        24        23         1         1     95.83
+    FEC Condition Terms              3         3         0         1    100.00
+Total coverage: 98.61%
+ 
+End time: 21:03:40 on Dec 16,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0

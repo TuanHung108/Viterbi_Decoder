@@ -1,0 +1,26 @@
+var g_data = {
+s2:[{dummy:0},{items:[{dummy:0},
+{cr:'c',z:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v:17',h:'41',c:'g'},
+{cr:'c',z:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v:21',h:'17',c:'g'},
+{cr:'c',z:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v:23',h:'16',c:'g'},
+{cr:'c',z:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v:24',h:'16',c:'g'},
+{cr:'c',z:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v:28',h:'8',c:'g'},
+{cr:'c',z:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v:29',h:'8',c:'g'},
+{cr:'c',z:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v:32',h:'8',c:'g'},
+{cr:'c',z:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v:33',h:'8',c:'g'}
+]}
+],
+s3:[{dummy:0},{items:[{dummy:0},
+{cr:'c',z:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v:17',h:'41',c:'g'},
+{cr:'c',z:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v:21',h:'17',c:'g'},
+{cr:'c',z:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v:23',h:'16',c:'g'},
+{cr:'c',z:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v:24',h:'16',c:'g'},
+{cr:'c',z:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v:28',h:'8',c:'g'},
+{cr:'c',z:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v:29',h:'8',c:'g'},
+{cr:'c',z:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v:32',h:'8',c:'g'},
+{cr:'c',z:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v:33',h:'8',c:'g'}
+]}
+],
+dummyEnd:0
+};
+processStatementsData(g_data);

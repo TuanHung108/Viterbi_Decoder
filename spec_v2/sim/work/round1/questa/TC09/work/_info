@@ -1,0 +1,208 @@
+m255
+K4
+z2
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z0 dC:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/work/round1/questa/TC09
+T_opt
+!s110 1797429811
+V3NkF5GUMK^iF6o_WaJ:Wm2
+04 6 4 work tb_top fast 0
+=1-581122e5bb87-6b229a33-1ea-1398
+o-quiet -auto_acc_if_foreign -work work +acc
+Z1 tCvgOpt 0
+n@_opt
+OL;O;10.7c;67
+vadd_compare_select_unit
+Z2 !s110 1797429810
+!i10b 1
+!s100 4m28GlXSVQiegm:XzH[7X0
+I?[Ub_PQW5k6dXCNgX]?@C2
+Z3 VDg1SIo80bB@j0V0VzS_@n1
+R0
+Z4 w1797428970
+8C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v
+FC:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v
+L0 4
+Z5 OL;L;10.7c;67
+r1
+!s85 0
+31
+Z6 !s108 1797429810.000000
+Z7 !s107 C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v|C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v|C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v|C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v|C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v|C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_top.v|
+Z8 !s90 -modelsimini|C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/work/round1/questa/TC09/modelsim.ini|-work|work|-timescale|1ns/1ps|+cover=bcefs|C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_top.v|C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v|C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v|C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v|C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v|C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v|
+!i113 0
+Z9 !s102 +cover=bcefs
+Z10 o-work work -timescale 1ns/1ps +cover=bcefs -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+R1
+vframe_survivor_bank
+R2
+!i10b 1
+!s100 GQZF065J7Ad4obm:0RbQn2
+IB[VXbI^6IeP@7FF_J4EEh2
+R3
+R0
+R4
+8C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v
+FC:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v
+L0 4
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 0
+R9
+R10
+R1
+vpath_metric_bank
+R2
+!i10b 1
+!s100 7M@_i3G4hCHF?^NPe68F63
+I2`Ez15h5D1JU_7OlZV]KF1
+R3
+R0
+R4
+8C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v
+FC:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v
+L0 4
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 0
+R9
+R10
+R1
+vtb_top
+Z11 DXx6 sv_std 3 std 0 22 d=_JfHTnXCN[H5FjiaJJc0
+R2
+!i10b 1
+!s100 aN5XGLeOIRoXdE<X2W78<1
+Ih4KF=[G:3]BBCBlKeE32B2
+R3
+!s105 tb_top_sv_unit
+S1
+R0
+R4
+8C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb/tb_top.sv
+FC:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb/tb_top.sv
+FC:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb/reference.sv
+FC:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb/check_cycle.sv
+FC:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb/waveform_io.sv
+FC:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb/test_case/TC01_input_file.sv
+FC:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb/test_case/TC02_protocol.sv
+FC:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb/test_case/TC03_top_waveform.sv
+FC:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb/test_case/TC09_default_paths.sv
+L0 3
+R5
+r1
+!s85 0
+31
+R6
+Z12 !s107 C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb/test_case/TC09_default_paths.sv|C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb/test_case/TC03_top_waveform.sv|C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb/test_case/TC02_protocol.sv|C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb/test_case/TC01_input_file.sv|C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb/waveform_io.sv|C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb/check_cycle.sv|C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb/reference.sv|C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb/tb_top.sv|C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb/viterbi_tb_if.sv|
+Z13 !s90 -modelsimini|C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/work/round1/questa/TC09/modelsim.ini|-work|work|-sv|+incdir+C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb|+incdir+C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb/test_case|C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb/viterbi_tb_if.sv|C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb/tb_top.sv|
+!i113 0
+Z14 o-work work -sv -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+Z15 !s92 -work work -sv +incdir+C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb +incdir+C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb/test_case -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+R1
+vtraceback_unit
+R2
+!i10b 1
+!s100 DSEY35Q?Sg68`BJoGKaTJ1
+IeOMDcQQf_VHN4N[D8QZ@U0
+R3
+R0
+R4
+8C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v
+FC:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v
+L0 4
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 0
+R9
+R10
+R1
+vviterbi_controller
+R2
+!i10b 1
+!s100 >LFj1Z:a?caffREaBAR[W3
+IHf;WCJN<]G[kEdkTJM9?]0
+R3
+R0
+R4
+8C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v
+FC:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v
+L0 4
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 0
+R9
+R10
+R1
+Yviterbi_tb_if
+R11
+R2
+!i10b 1
+!s100 Y[I54k=XKkYMl?Ad?]5i<3
+Ij3bP]aXW6Km1HNFEJHWD60
+R3
+!s105 viterbi_tb_if_sv_unit
+S1
+R0
+R4
+8C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb/viterbi_tb_if.sv
+FC:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb/viterbi_tb_if.sv
+L0 3
+R5
+r1
+!s85 0
+31
+R6
+R12
+R13
+!i113 0
+R14
+R15
+R1
+vviterbi_top
+R2
+!i10b 1
+!s100 0>zgUMI2djM>ni=Tg;B6o1
+IBdXLjo4Aj4IiTzNK[M`@b1
+R3
+R0
+R4
+8C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_top.v
+FC:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_top.v
+L0 4
+R5
+r1
+!s85 0
+31
+R6
+R7
+R8
+!i113 0
+R9
+R10
+R1

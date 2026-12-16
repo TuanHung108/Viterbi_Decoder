@@ -1,0 +1,7 @@
+C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v
+C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v
+C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v
+C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v
+C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v
+C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_top.v
+C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb/tb_top.sv

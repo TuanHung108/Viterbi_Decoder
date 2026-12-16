@@ -1,0 +1,80 @@
+var g_data = {
+b2:[{dummy:0},
+{anchor:'cvg4',items:[{z:'        if (i_accept) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'24',c:'G',p:'100.00'}
+,{cr:'c',t:'I',z:'        if (i_accept) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'24',h:'2',c:'g'}
+,{cr:'c',t:'T',z:'        end else if (i_wr_enable) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'32',h:'24',c:'g'}
+,{cr:'c',t:'A',z:'        if (i_accept) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'24',h:'18',c:'g'}
+]},
+{anchor:'cvg5',items:[{z:'            case (i_phase)',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'36',c:'G',p:'100.00'}
+,{cr:'c',t:'T',z:'                2\'d0: mem_00 &lt;= {mem_00[4:0], i_dec};',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'37',h:'7',c:'g'}
+,{cr:'c',t:'T',z:'                2\'d1: if (i_count &lt; 3\'d6) mem_10 &lt;= {mem_10[2:0], i_dec};...',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'39',h:'6',c:'g'}
+,{cr:'c',t:'T',z:'                2\'d2: mem_01 &lt;= {mem_01[4:0], i_dec};',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'40',h:'5',c:'g'}
+,{cr:'c',t:'T',z:'                default: if (i_count &lt; 3\'d6) mem_11 &lt;= {mem_11[2:0], i_de...',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'41',h:'6',c:'g'}
+]},
+{anchor:'cvg6',items:[{z:'                2\'d1: if (i_count &lt; 3\'d6) mem_10 &lt;= {mem_10[2:0], i_dec};...',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'39',c:'G',p:'100.00'}
+,{cr:'c',t:'I',z:'                2\'d1: if (i_count &lt; 3\'d6) mem_10 &lt;= {mem_10[2:0], i_dec};...',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'39',h:'4',c:'g'}
+,{cr:'c',t:'A',z:'                2\'d1: if (i_count &lt; 3\'d6) mem_10 &lt;= {mem_10[2:0], i_dec};...',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'39',h:'2',c:'g'}
+]},
+{anchor:'cvg7',items:[{z:'                default: if (i_count &lt; 3\'d6) mem_11 &lt;= {mem_11[2:0], i_de...',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'41',c:'G',p:'100.00'}
+,{cr:'c',t:'I',z:'                default: if (i_count &lt; 3\'d6) mem_11 &lt;= {mem_11[2:0], i_de...',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'41',h:'4',c:'g'}
+,{cr:'c',t:'A',z:'                default: if (i_count &lt; 3\'d6) mem_11 &lt;= {mem_11[2:0], i_de...',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'41',h:'2',c:'g'}
+]},
+{anchor:'cvg8',items:[{z:'        if (i_accept) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'49',c:'G',p:'100.00'}
+,{cr:'c',t:'I',z:'        if (i_accept) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'49',h:'2',c:'g'}
+,{cr:'c',t:'T',z:'        end else if (i_load_pair) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'51',h:'8',c:'g'}
+,{cr:'c',t:'A',z:'        if (i_accept) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'49',h:'23',c:'g'}
+]},
+{anchor:'cvg9',items:[{z:'            if (i_count == 3\'d0)',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'53',c:'G',p:'100.00'}
+,{cr:'c',t:'I',z:'            if (i_count == 3\'d0)',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'53',h:'1',c:'g'}
+,{cr:'c',t:'E',z:'            else',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'55',h:'7',c:'g'}
+]},
+{anchor:'cvg10',items:[{z:'        case (i_count)',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'64',c:'G',p:'100.00'}
+,{cr:'c',t:'T',z:'            3\'d7: o_rd_data = {mem_00[0], 3\'b000};',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'65',h:'2',c:'g'}
+,{cr:'c',t:'T',z:'            3\'d6: o_rd_data = {mem_00[1], mem_01[0], 2\'b00};',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'66',h:'5',c:'g'}
+,{cr:'c',t:'T',z:'            3\'d5: o_rd_data = {mem_00[2], mem_01[1], mem_10[0], mem_11[0]...',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'67',h:'6',c:'g'}
+,{cr:'c',t:'T',z:'            3\'d4: o_rd_data = {mem_00[3], mem_01[2], mem_10[1], mem_11[1]...',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'68',h:'6',c:'g'}
+,{cr:'c',t:'T',z:'            3\'d3: o_rd_data = {mem_00[4], mem_01[3], mem_10[2], mem_11[2]...',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'69',h:'6',c:'g'}
+,{cr:'c',t:'T',z:'            3\'d2: o_rd_data = {mem_00[5], mem_01[4], mem_10[3], mem_11[3]...',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'70',h:'9',c:'g'}
+,{cr:'c',t:'T',z:'            default: o_rd_data = 4\'b0000; // Hai bước đầu luôn ch�...',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'71',h:'5',c:'g'}
+]}],
+b3:[{dummy:0},
+{anchor:'cvg4',items:[{z:'        if (i_accept) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'24',c:'G',p:'100.00'}
+,{cr:'c',t:'I',z:'        if (i_accept) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'24',h:'2',c:'g'}
+,{cr:'c',t:'T',z:'        end else if (i_wr_enable) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'32',h:'24',c:'g'}
+,{cr:'c',t:'A',z:'        if (i_accept) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'24',h:'18',c:'g'}
+]},
+{anchor:'cvg5',items:[{z:'            case (i_phase)',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'36',c:'G',p:'100.00'}
+,{cr:'c',t:'T',z:'                2\'d0: mem_00 &lt;= {mem_00[4:0], i_dec};',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'37',h:'7',c:'g'}
+,{cr:'c',t:'T',z:'                2\'d1: if (i_count &lt; 3\'d6) mem_10 &lt;= {mem_10[2:0], i_dec};...',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'39',h:'6',c:'g'}
+,{cr:'c',t:'T',z:'                2\'d2: mem_01 &lt;= {mem_01[4:0], i_dec};',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'40',h:'5',c:'g'}
+,{cr:'c',t:'T',z:'                default: if (i_count &lt; 3\'d6) mem_11 &lt;= {mem_11[2:0], i_de...',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'41',h:'6',c:'g'}
+]},
+{anchor:'cvg6',items:[{z:'                2\'d1: if (i_count &lt; 3\'d6) mem_10 &lt;= {mem_10[2:0], i_dec};...',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'39',c:'G',p:'100.00'}
+,{cr:'c',t:'I',z:'                2\'d1: if (i_count &lt; 3\'d6) mem_10 &lt;= {mem_10[2:0], i_dec};...',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'39',h:'4',c:'g'}
+,{cr:'c',t:'A',z:'                2\'d1: if (i_count &lt; 3\'d6) mem_10 &lt;= {mem_10[2:0], i_dec};...',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'39',h:'2',c:'g'}
+]},
+{anchor:'cvg7',items:[{z:'                default: if (i_count &lt; 3\'d6) mem_11 &lt;= {mem_11[2:0], i_de...',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'41',c:'G',p:'100.00'}
+,{cr:'c',t:'I',z:'                default: if (i_count &lt; 3\'d6) mem_11 &lt;= {mem_11[2:0], i_de...',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'41',h:'4',c:'g'}
+,{cr:'c',t:'A',z:'                default: if (i_count &lt; 3\'d6) mem_11 &lt;= {mem_11[2:0], i_de...',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'41',h:'2',c:'g'}
+]},
+{anchor:'cvg8',items:[{z:'        if (i_accept) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'49',c:'G',p:'100.00'}
+,{cr:'c',t:'I',z:'        if (i_accept) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'49',h:'2',c:'g'}
+,{cr:'c',t:'T',z:'        end else if (i_load_pair) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'51',h:'8',c:'g'}
+,{cr:'c',t:'A',z:'        if (i_accept) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'49',h:'23',c:'g'}
+]},
+{anchor:'cvg9',items:[{z:'            if (i_count == 3\'d0)',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'53',c:'G',p:'100.00'}
+,{cr:'c',t:'I',z:'            if (i_count == 3\'d0)',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'53',h:'1',c:'g'}
+,{cr:'c',t:'E',z:'            else',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'55',h:'7',c:'g'}
+]},
+{anchor:'cvg10',items:[{z:'        case (i_count)',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'64',c:'G',p:'100.00'}
+,{cr:'c',t:'T',z:'            3\'d7: o_rd_data = {mem_00[0], 3\'b000};',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'65',h:'2',c:'g'}
+,{cr:'c',t:'T',z:'            3\'d6: o_rd_data = {mem_00[1], mem_01[0], 2\'b00};',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'66',h:'5',c:'g'}
+,{cr:'c',t:'T',z:'            3\'d5: o_rd_data = {mem_00[2], mem_01[1], mem_10[0], mem_11[0]...',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'67',h:'6',c:'g'}
+,{cr:'c',t:'T',z:'            3\'d4: o_rd_data = {mem_00[3], mem_01[2], mem_10[1], mem_11[1]...',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'68',h:'6',c:'g'}
+,{cr:'c',t:'T',z:'            3\'d3: o_rd_data = {mem_00[4], mem_01[3], mem_10[2], mem_11[2]...',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'69',h:'6',c:'g'}
+,{cr:'c',t:'T',z:'            3\'d2: o_rd_data = {mem_00[5], mem_01[4], mem_10[3], mem_11[3]...',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'70',h:'9',c:'g'}
+,{cr:'c',t:'T',z:'            default: o_rd_data = 4\'b0000; // Hai bước đầu luôn ch�...',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v',l:'71',h:'5',c:'g'}
+]}],
+dummyEnd:0
+};
+processBranchesData(g_data);

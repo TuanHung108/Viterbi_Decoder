@@ -108,9 +108,7 @@ module tb_controller;
             check_wave("state", dut.state, golden_state);
             check_wave("last_pm", dut.last_pm, golden_last_pm);
 
-            $display({"[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b",
-                      " o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b",
-                      " o_output_done=%b state=%b last_pm=%b"},
+            $display("[T%0d] o_count=%b o_phase=%b o_accept=%b o_load_pair=%b o_update_pm=%b o_wr_enable=%b o_init_trace=%b o_trace_en=%b o_output_done=%b state=%b last_pm=%b",
                      wave_t, o_count, o_phase, o_accept, o_load_pair, o_update_pm, o_wr_enable,
                      o_init_trace, o_trace_en, o_output_done, dut.state, dut.last_pm);
         end

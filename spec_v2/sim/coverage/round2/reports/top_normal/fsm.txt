@@ -1,0 +1,51 @@
+Coverage Report by file with details
+
+=================================================================================
+=== File: C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v
+=================================================================================
+FSM Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FSMs                                                      100.00
+        States                       3         3         0    100.00
+        Transitions                  4         4         0    100.00
+
+================================FSM Details================================
+
+FSM Coverage for file C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v --
+
+FSM_ID: state
+    Current State Object : state
+    ----------------------
+    State Value MapInfo :
+    ---------------------
+Line          State Name               Value
+----          ----------               -----
+  47                IDLE                   0
+  54              CAL_PM                   1
+  65           TRACEBACK                   2
+    Covered States :
+    ----------------
+                   State           Hit_count
+                   -----           ---------
+                    IDLE                1151
+                  CAL_PM                1104
+               TRACEBACK                1075
+    Covered Transitions :
+    ---------------------
+Line            Trans_ID           Hit_count          Transition          
+----            --------           ---------          ----------          
+  51                   0                1104          IDLE -> CAL_PM      
+  57                   1                1075          CAL_PM -> TRACEBACK 
+  40                   2                  29          CAL_PM -> IDLE      
+  68                   3                1075          TRACEBACK -> IDLE   
+
+
+    Summary                     Active      Hits    Misses % Covered
+    -------                     ------      ----    ------ ---------
+        States                       3         3         0    100.00
+        Transitions                  4         4         0    100.00
+
+
+Total Coverage By File (code coverage only, filtered view): 100.00%
+

@@ -1,9 +1,9 @@
 SHELL := /bin/bash
 .DEFAULT_GOAL := all
 
-# Chỉ tự đặt tên khi bắt đầu mô phỏng. Đọc và xóa kết quả luôn cần RUN cụ thể.
+# Chỉ cấp tên tự động cho những lệnh tạo kết quả mới.
 ifeq ($(origin RUN),undefined)
-ifneq ($(filter test wave defaults top units regression all,$(or $(MAKECMDGOALS),all)),)
+ifneq ($(filter all xcelium questa test regression top units defaults wave waves,$(or $(MAKECMDGOALS),all)),)
 RUN := run_$(shell date +%Y%m%d_%H%M%S)_$(shell printf '%s' $$$$)
 endif
 endif
@@ -12,82 +12,74 @@ override RUN := $(value RUN)
 endif
 ifneq ($(filter clean,$(MAKECMDGOALS)),)
 ifneq ($(origin RUN),override)
-$(error Hãy ghi rõ tên cần xóa, ví dụ make clean RUN=round1)
+$(error Ghi rõ tên đợt cần xóa. Ví dụ make clean RUN=thu01 DRY_RUN=1)
 endif
 ifneq ($(words $(MAKECMDGOALS)),1)
-$(error Chạy riêng lệnh clean để không xóa dữ liệu đang sử dụng)
+$(error Chạy riêng lệnh clean)
 endif
 endif
 
 TEST ?=
-WAVE ?= 0
+TESTS ?= TC03 TC04 TC05 TC06 TC07 TC08
 DETAIL ?= 0
-TXT ?= 1
-MODE ?= functional
-XRUN ?= xrun
-IMC ?= imc
-SIMVISION ?= simvision
+MODE ?= top_normal
+WAVE ?= 0
 DRY_RUN ?= 0
-FROM ?=
-export RUN TEST WAVE DETAIL TXT MODE XRUN IMC SIMVISION DRY_RUN FROM
-.PHONY: help test wave view regression top units all defaults coverage report imc clean
+VLIB ?= vlib
+VMAP ?= vmap
+VLOG ?= vlog
+VSIM ?= vsim
+VCOVER ?= vcover
+XRUN ?= xrun
+SIMVISION ?= simvision
+export RUN TEST TESTS WAVE DETAIL MODE DRY_RUN VLIB VMAP VLOG VSIM VCOVER XRUN SIMVISION
+.PHONY: all xcelium questa summary test regression top units defaults coverage report viewcov html wave waves view clean help
+group = $(if $(strip $(TEST)),test,all)
 
-test:
-	@bash scripts/run_test.sh "$$RUN" "$${TEST:-TC01}" "$$WAVE"
+# Khi có bộ log Xcelium lưu từ trước, chỉ đọc log rồi chạy QuestaSim.
+all:
+	@if [[ -f "log/$$RUN/xcelium/source_run.txt" ]]; then \
+	    bash scripts/functional.sh "$$RUN"; \
+	else \
+	    bash scripts/run_xcelium.sh "$(group)" "$$RUN"; \
+	fi
+	@bash scripts/run_questa.sh "$(group)" "$$RUN"
 
-wave:
-	@bash scripts/run_test.sh "$$RUN" "$${TEST:-TC01}" 1
+xcelium:
+	@bash scripts/run_xcelium.sh "$(group)" "$$RUN"
 
-defaults:
-	@bash scripts/run_test.sh "$$RUN" TC09 "$$WAVE"
+test regression top units defaults wave waves view:
+	@bash scripts/run_xcelium.sh "$@" "$$RUN"
 
-# TC03 đến TC08 cần quan sát dạng sóng của từng khối.
-top units regression:
-	@set -e; case "$@" in \
-	    top) tests="TC01 TC02 TC03";; \
-	    units) tests="TC04 TC05 TC06 TC07 TC08";; \
-	    regression) tests="TC01 TC02 TC03 TC04 TC05 TC06 TC07 TC08";; \
-	esac; \
-	for tc in $$tests; do \
-	    w="$$WAVE"; case $$tc in TC0[3-8]) w=1;; esac; \
-	    bash scripts/run_test.sh "$$RUN" "$$tc" "$$w"; \
-	done; \
-	echo "[Hoàn tất] RUN=$$RUN | Đã chạy $$tests"
+summary:
+	@bash scripts/functional.sh "$$RUN"
 
-all: regression
-	@bash scripts/coverage.sh merge "$$RUN" functional
+questa:
+	@bash scripts/run_questa.sh "$(group)" "$$RUN"
 
-coverage:
-	@bash scripts/coverage.sh merge "$$RUN" "$$MODE"
-
-report imc:
-	@bash scripts/coverage.sh "$@" "$$RUN" "$$MODE" "$$TEST" "$$FROM"
-
-view:
-	@set -eu; source scripts/common.sh; check_run "$$RUN"; \
-	tc="$${TEST:-TC01}"; check_test "$$tc"; db="$$SIM/wave/$$RUN/$$tc.shm"; \
-	[[ -e "$$db" ]] || fail "Không tìm thấy $$db. Hãy dùng make wave với RUN mới."; \
-	lock_results -s; command -v "$$SIMVISION" >/dev/null || fail "Chưa nạp SimVision."; \
-	"$$SIMVISION" "$$db"
+coverage report viewcov html:
+	@bash scripts/coverage.sh "$@" "$$RUN" "$$MODE" "$$TEST"
 
 clean:
 	@bash scripts/clean.sh "$$RUN" "$$DRY_RUN"
 
 help:
-	@echo 'Chạy từ sim/. Xem thêm README.md trong thư mục này.'
-	@echo 'make test TEST=TC01 RUN=thu1          Chạy một bài, có thể bỏ RUN để tự đặt tên'
-	@echo 'make wave TEST=TC04 RUN=vi_du        Chạy một bài và ghi dạng sóng SHM'
-	@echo 'make view TEST=TC04 RUN=vi_du        Mở dạng sóng đã lưu bằng SimVision'
-	@echo 'make top RUN=nhom1                   Chạy TC01 đến TC03'
-	@echo 'make units RUN=nhom1                 Chạy TC04 đến TC08'
-	@echo 'make regression RUN=thu2             Chạy TC01 đến TC08, chưa gộp coverage'
-	@echo 'make all RUN=round1                  Chạy TC01 đến TC08 và gộp TC01 đến TC03'
-	@echo 'make coverage RUN=round1             Gộp coverage của Top và xuất TXT'
-	@echo 'make defaults RUN=round1             Chạy riêng TC09 có ép tín hiệu'
-	@echo 'make coverage RUN=round1 MODE=with_defaults   Gộp thêm TC09 vào báo cáo riêng'
-	@echo 'make report RUN=round1 TEST=TC01     Xuất TXT từ dữ liệu đã có, bỏ TEST để đọc bản gộp'
-	@echo 'make report RUN=cu TEST=TC01 FROM=/duong/dan/coverage/round1   Đọc đợt cũ tại chỗ'
-	@echo 'make imc RUN=round1                  Mở bản gộp trong IMC, thêm TEST để mở một bài'
-	@echo 'make clean RUN=thu1 DRY_RUN=1        Liệt kê các thư mục sẽ bị xóa'
-	@echo 'make clean RUN=thu1                  Xóa log, wave, work và coverage của đúng tên này'
-	@echo 'Tùy chọn khi chạy bài riêng: WAVE=1 ghi SHM, DETAIL=1 in chi tiết, TXT=0 bỏ xuất TXT từng bài.'
+	@echo 'Round 1 đã có log và SHM Xcelium. Chỉ cần chạy make questa RUN=round1.'
+	@echo 'Xcelium  |  Kết quả kiểm thử chức năng cho Vplan và báo cáo final'
+	@echo 'make xcelium RUN=r01 DETAIL=1 WAVE=1       Chạy TC01–TC09, ghi log và SHM'
+	@echo 'make xcelium RUN=thu1 TEST=TC01           Chạy một bài, mặc định không ghi SHM'
+	@echo 'make summary RUN=round1                  Đọc lại log Xcelium, xuất TXT và CSV'
+	@echo 'make wave RUN=w01 TEST=TC03               Ghi một SHM'
+	@echo 'make waves RUN=w02 TESTS="TC03 TC04"      Ghi nhiều SHM, mặc định TC03–TC08'
+	@echo 'make view RUN=round1 TEST=TC08           Mở SHM có sẵn bằng SimVision'
+	@echo 'QuestaSim  |  Code coverage của DUT'
+	@echo 'make questa RUN=r01                       Chạy TC01–TC09, gộp và xuất UCDB, TXT, HTML'
+	@echo 'make questa RUN=thu1 TEST=TC01            Đo riêng một bài'
+	@echo 'make coverage RUN=r01                     Gộp lại TC01–TC03 từ UCDB'
+	@echo 'make coverage RUN=r01 MODE=with_defaults  Gộp lại TC01–TC03 và TC09'
+	@echo 'make report RUN=r01 TEST=TC04             Xuất lại từ UCDB, bỏ TEST để đọc bản gộp'
+	@echo 'make viewcov RUN=r01                      Mở UCDB bằng QuestaSim'
+	@echo 'make html RUN=r01                         Mở báo cáo HTML'
+	@echo 'Cả hai công cụ'
+	@echo 'make all RUN=r02 DETAIL=1 WAVE=1           Chạy Xcelium rồi QuestaSim'
+	@echo 'make clean RUN=r02 DRY_RUN=1              Xem trước, bỏ DRY_RUN=1 để xóa đợt này'

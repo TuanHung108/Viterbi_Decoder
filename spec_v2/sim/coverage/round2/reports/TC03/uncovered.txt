@@ -1,0 +1,36 @@
+Coverage Report by file with details
+
+=================================================================================
+=== File: C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v
+=================================================================================
+FSM Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FSMs                                                       87.50
+        Transitions                  4         3         1     75.00
+
+================================FSM Details================================
+
+FSM Coverage for file C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v --
+
+FSM_ID: state
+    Current State Object : state
+    ----------------------
+    State Value MapInfo :
+    ---------------------
+Line          State Name               Value
+----          ----------               -----
+  47                IDLE                   0
+  54              CAL_PM                   1
+  65           TRACEBACK                   2
+    Uncovered Transitions :
+    -----------------------
+Line            Trans_ID          Transition          
+----            --------          ----------          
+  40                   2          CAL_PM -> IDLE      
+
+
+    Summary                     Active      Hits    Misses % Covered
+    -------                     ------      ----    ------ ---------
+        Transitions                  4         3         1     75.00
+

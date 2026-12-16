@@ -1,0 +1,71 @@
+# vsim -modelsimini C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/sim/work/round2/questa/TC05/modelsim.ini -c -t 1ps -coverage -voptargs="+acc" -onfinish exit work.tb_frame_bank "+TEST=TC05" "+DATA_DIR=C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/data" "+WAVE_DIR=C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/data/spec_waveform" -do "do simulate.do" 
+# Start time: 21:40:14 on Dec 16,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# //  Questa Sim-64
+# //  Version 10.7c win64 Aug 18 2018
+# //
+# //  Copyright 1991-2018 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  QuestaSim and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# Loading sv_std.std
+# Loading work.tb_frame_bank(fast)
+# Loading work.frame_survivor_bank(fast)
+# do simulate.do
+# [Định thời] frame_survivor_bank, đối chiếu 41 mốc từ T-2 đến T38.
+# [T-2] o_pair=xx o_rd_data=0000 mem_00=xxxxxx mem_01=xxxxxx mem_10=xxxx mem_11=xxxx
+# [T-1] o_pair=xx o_rd_data=0000 mem_00=xxxxxx mem_01=xxxxxx mem_10=xxxx mem_11=xxxx
+# [T0] o_pair=00 o_rd_data=0000 mem_00=000001 mem_01=010111 mem_10=xxxx mem_11=11xx
+# [T1] o_pair=00 o_rd_data=0000 mem_00=000001 mem_01=010111 mem_10=xxxx mem_11=11xx
+# [T2] o_pair=00 o_rd_data=0000 mem_00=000001 mem_01=010111 mem_10=xxxx mem_11=11xx
+# [T3] o_pair=00 o_rd_data=0000 mem_00=000001 mem_01=010111 mem_10=xxxx mem_11=11xx
+# [T4] o_pair=11 o_rd_data=0000 mem_00=000001 mem_01=010111 mem_10=xxxx mem_11=11xx
+# [T5] o_pair=11 o_rd_data=0000 mem_00=000001 mem_01=010111 mem_10=xxxx mem_11=11xx
+# [T6] o_pair=11 o_rd_data=0000 mem_00=000001 mem_01=010111 mem_10=xxxx mem_11=11xx
+# [T7] o_pair=11 o_rd_data=0000 mem_00=000001 mem_01=010111 mem_10=xxxx mem_11=11xx
+# [T8] o_pair=00 o_rd_data=01x1 mem_00=000001 mem_01=010111 mem_10=xxxx mem_11=11xx
+# [T9] o_pair=00 o_rd_data=01x1 mem_00=000010 mem_01=010111 mem_10=xxxx mem_11=11xx
+# [T10] o_pair=00 o_rd_data=01x1 mem_00=000010 mem_01=010111 mem_10=xxx0 mem_11=11xx
+# [T11] o_pair=00 o_rd_data=00x1 mem_00=000010 mem_01=101110 mem_10=xxx0 mem_11=11xx
+# [T12] o_pair=01 o_rd_data=01xx mem_00=000010 mem_01=101110 mem_10=xxx0 mem_11=1xx0
+# [T13] o_pair=01 o_rd_data=01xx mem_00=000101 mem_01=101110 mem_10=xxx0 mem_11=1xx0
+# [T14] o_pair=01 o_rd_data=01xx mem_00=000101 mem_01=101110 mem_10=xx01 mem_11=1xx0
+# [T15] o_pair=01 o_rd_data=01xx mem_00=000101 mem_01=011101 mem_10=xx01 mem_11=1xx0
+# [T16] o_pair=00 o_rd_data=0100 mem_00=000101 mem_01=011101 mem_10=xx01 mem_11=xx00
+# [T17] o_pair=00 o_rd_data=1100 mem_00=001010 mem_01=011101 mem_10=xx01 mem_11=xx00
+# [T18] o_pair=00 o_rd_data=1110 mem_00=001010 mem_01=011101 mem_10=x011 mem_11=xx00
+# [T19] o_pair=00 o_rd_data=1010 mem_00=001010 mem_01=111010 mem_10=x011 mem_11=xx00
+# [T20] o_pair=01 o_rd_data=0110 mem_00=001010 mem_01=111010 mem_10=x011 mem_11=x000
+# [T21] o_pair=01 o_rd_data=1110 mem_00=010100 mem_01=111010 mem_10=x011 mem_11=x000
+# [T22] o_pair=01 o_rd_data=1100 mem_00=010100 mem_01=111010 mem_10=0110 mem_11=x000
+# [T23] o_pair=01 o_rd_data=1000 mem_00=010100 mem_01=110100 mem_10=0110 mem_11=x000
+# [T24] o_pair=01 o_rd_data=0000 mem_00=010100 mem_01=110100 mem_10=0110 mem_11=0000
+# [T25] o_pair=01 o_rd_data=0000 mem_00=101000 mem_01=110100 mem_10=0110 mem_11=0000
+# [T26] o_pair=01 o_rd_data=0000 mem_00=101000 mem_01=110100 mem_10=0110 mem_11=0000
+# [T27] o_pair=01 o_rd_data=0100 mem_00=101000 mem_01=101001 mem_10=0110 mem_11=0000
+# [T28] o_pair=11 o_rd_data=0000 mem_00=101000 mem_01=101001 mem_10=0110 mem_11=0000
+# [T29] o_pair=11 o_rd_data=1000 mem_00=010001 mem_01=101001 mem_10=0110 mem_11=0000
+# [T30] o_pair=11 o_rd_data=0100 mem_00=010001 mem_01=101001 mem_10=0110 mem_11=0000
+# [T31] o_pair=11 o_rd_data=0000 mem_00=010001 mem_01=101001 mem_10=0110 mem_11=0000
+# [T32] o_pair=11 o_rd_data=0010 mem_00=010001 mem_01=101001 mem_10=0110 mem_11=0000
+# [T33] o_pair=11 o_rd_data=1110 mem_00=010001 mem_01=101001 mem_10=0110 mem_11=0000
+# [T34] o_pair=11 o_rd_data=0000 mem_00=010001 mem_01=101001 mem_10=0110 mem_11=0000
+# [T35] o_pair=11 o_rd_data=0000 mem_00=010001 mem_01=101001 mem_10=0110 mem_11=0000
+# [T36] o_pair=11 o_rd_data=0000 mem_00=010001 mem_01=101001 mem_10=0110 mem_11=0000
+# [T37] o_pair=11 o_rd_data=0000 mem_00=010001 mem_01=101001 mem_10=0110 mem_11=0000
+# [T38] o_pair=11 o_rd_data=0000 mem_00=010001 mem_01=101001 mem_10=0110 mem_11=0000
+# [Định thời] Khớp 41/41 mốc từ T-2 đến T38.
+# [TC05] Đã kiểm tra ưu tiên nhận khung, nạp cặp mã, chặn ghi và giữ dữ liệu.
+# [DUT] TC05 | 294 phép kiểm tra đúng
+# ** Note: $finish    : C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb/test_case/TC05_frame_bank.sv(215)
+#    Time: 228500 ps  Iteration: 0  Instance: /tb_frame_bank
+# Saving coverage database on exit...
+# End time: 21:40:15 on Dec 16,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0

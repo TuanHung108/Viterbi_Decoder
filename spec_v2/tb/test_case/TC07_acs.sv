@@ -109,10 +109,7 @@ module tb_acs;
             check_wave("pm_sum_b", dut.pm_sum_b, golden_pm_sum_b);
             check_wave("cmp_pm", dut.cmp_pm, golden_cmp_pm);
 
-            $display({"[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b",
-                      " bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b",
-                      " pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b",
-                      " cmp_pm=%b"},
+            $display("[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b",
                      wave_t, o_pm_min, o_dec, dut.u, dut.p, dut.err_g111, dut.err_g101,
                      dut.bm_one, dut.bm_a, dut.bm_b, dut.first_pair, dut.force_dec0,
                      dut.pm_a_init, dut.sum_a, dut.sum_b, dut.pm_sum_a, dut.pm_sum_b, dut.cmp_pm);

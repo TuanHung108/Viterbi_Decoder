@@ -1,0 +1,3 @@
+var g_data = {'dummy':null,
+'1':'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v',
+'2':'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/tb/test_case/TC06_metric_bank.sv'};

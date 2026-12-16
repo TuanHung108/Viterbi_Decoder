@@ -108,8 +108,7 @@ module tb_frame_bank;
             check_wave("mem_10", dut.mem_10, golden_mem_10);
             check_wave("mem_11", dut.mem_11, golden_mem_11);
 
-            $display({"[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b",
-                      " mem_11=%b"},
+            $display("[T%0d] o_pair=%b o_rd_data=%b mem_00=%b mem_01=%b mem_10=%b mem_11=%b",
                      wave_t, o_pair, o_rd_data, dut.mem_00, dut.mem_01, dut.mem_10, dut.mem_11);
         end
 

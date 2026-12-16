@@ -1,0 +1,31 @@
+Coverage Report by file with details
+
+=================================================================================
+=== File: C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v
+=================================================================================
+Condition Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Condition Terms              3         3         0    100.00
+
+================================Condition Details================================
+
+Condition Coverage for file C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v --
+
+----------------Focused Condition View-------------------
+Line       37 Item    1  (i_count < 6)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       39 Item    1  (i_count < 6)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       51 Item    1  (i_count == 0)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+
+
+
+Total Coverage By File (code coverage only, filtered view): 100.00%
+

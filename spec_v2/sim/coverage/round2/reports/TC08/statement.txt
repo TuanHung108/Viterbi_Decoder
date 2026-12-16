@@ -1,0 +1,63 @@
+Coverage Report by file with details
+
+=================================================================================
+=== File: C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v
+=================================================================================
+Statement Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                           14        14         0    100.00
+
+================================Statement Details================================
+
+Statement Coverage for file C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v --
+
+    1                                                // Truy vết từ trạng thái 00, đi từ bước 8 về bước 1.
+    2                                                // Hai bước đuôi chỉ cập nhật trạng thái, sáu bước sau mới dịch dữ liệu.
+    3                                                
+    4                                                module traceback_unit (
+    5                                                    input wire clk,
+    6                                                    input wire rstn,
+    7                                                    input wire [2:0] i_count,
+    8                                                    input wire i_init_trace,
+    9                                                    input wire i_trace_en,
+    10                                                   input wire [3:0] i_rd_data,
+    11                                                   output wire [7:0] o_data_out
+    12                                               );
+    13                                                   reg [1:0] cur;
+    14                                                   reg [5:0] sh;
+    15                                                   reg d;
+    16              1                         41         always @(*) begin
+    17                                                       case (cur)
+    18              1                          6                 2'b00: d = i_rd_data[3];
+    19              1                          9                 2'b01: d = i_rd_data[2];
+    20              1                          5                 2'b10: d = i_rd_data[1];
+    21              1                          6                 2'b11: d = i_rd_data[0];
+    22              1                         15                 default: d = 1'b0;
+    23                                                       endcase
+    24                                                   end
+    25                                               
+    26                                                   wire bit_in = cur[1];
+    27              1                         34         wire [1:0] next_node = {cur[0], d};
+    28                                               
+    29              1                         20         always @(posedge clk) begin
+    30                                                       if (i_init_trace)
+    31              1                          3                 cur <= 2'b00;
+    32                                                       else if (i_trace_en)
+    33              1                         14                 cur <= next_node;
+    34                                                   end
+    35                                               
+    36              1                         31         always @(posedge clk or negedge rstn) begin
+    37                                                       if (!rstn)
+    38              1                          6                 sh <= 6'b0;
+    39                                                       else if (i_trace_en && (i_count < 3'd6))
+    40              1                         10                 sh <= {bit_in, sh[5:1]};
+    41                                                   end
+    42                                               
+    43              1                         14         assign o_data_out = {sh, 2'b00};
+    44                                               endmodule
+
+
+
+Total Coverage By File (code coverage only, filtered view): 100.00%
+

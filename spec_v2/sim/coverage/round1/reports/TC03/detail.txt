@@ -1,0 +1,742 @@
+Coverage Report by file with details
+
+=================================================================================
+=== File: C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v
+=================================================================================
+Statement Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                           15        15         0    100.00
+
+================================Statement Details================================
+
+Statement Coverage for file C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v --
+
+    1                                                // Tính khoảng cách Hamming, cộng với PM nguồn rồi giới hạn tổng ở 3.
+    2                                                // Khi hai tổng bằng nhau, chọn nhánh A.
+    3                                                
+    4                                                module add_compare_select_unit (
+    5                                                    input wire [2:0] i_count,
+    6                                                    input wire [1:0] i_phase,
+    7                                                    input wire [1:0] i_pair,
+    8                                                    input wire [1:0] i_pm_a,
+    9                                                    input wire [1:0] i_pm_b,
+    10                                                   output wire [1:0] o_pm_min,
+    11                                                   output wire o_dec
+    12                                               );
+    13                                                   // Trạng thái đích là {u,p}. Hai trạng thái nguồn là {p,0} và {p,1}.
+    14                                                   wire u = i_phase[0];
+    15                                                   wire p = i_phase[1];
+    16              1                         31         wire err_g111 = i_pair[1] ^ u ^ p;
+    17              1                         31         wire err_g101 = i_pair[0] ^ u;
+    18                                               
+    19                                                   // BM_A và BM_B là khoảng cách Hamming, tổng bằng 2.
+    20              1                         27         wire bm_one = err_g111 ^ err_g101;
+    21              1                         38         wire [1:0] bm_a = {err_g111 & err_g101, bm_one};
+    22              1                         38         wire [1:0] bm_b = {~err_g111 & ~err_g101, bm_one};
+    23                                               
+    24              1                         16         wire first_pair = (i_count == 3'd0);
+    25              1                         16         wire force_dec0 = (i_count < 3'd2);
+    26              1                         12         wire [1:0] pm_a_init = first_pair ? 2'b00 : i_pm_a;
+    27                                               
+    28                                                   // Giữ đủ ba bit của tổng để phát hiện trường hợp vượt 3.
+    29              1                         37         wire [2:0] sum_a = {1'b0, pm_a_init} + {1'b0, bm_a};
+    30              1                         29         wire [2:0] sum_b = {1'b0, i_pm_b} + {1'b0, bm_b};
+    31              1                         35         wire [1:0] pm_sum_a = sum_a[2] ? 2'b11 : sum_a[1:0];
+    32              1                         25         wire [1:0] pm_sum_b = sum_b[2] ? 2'b11 : sum_b[1:0];
+    33                                               
+    34              1                         36         wire cmp_pm = pm_sum_a > pm_sum_b;
+    35              1                         16         assign o_dec = !force_dec0 & cmp_pm;
+    36              1                         44         assign o_pm_min = o_dec ? pm_sum_b : pm_sum_a;
+    37                                               endmodule
+
+Branch Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Branches                         8         8         0    100.00
+
+================================Branch Details================================
+
+Branch Coverage for file C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v --
+
+------------------------------------IF Branch------------------------------------
+    26                                        11     Count coming in to IF
+    26              1                          3         wire [1:0] pm_a_init = first_pair ? 2'b00 : i_pm_a;
+    26              2                          8         wire [1:0] pm_a_init = first_pair ? 2'b00 : i_pm_a;
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    31                                        34     Count coming in to IF
+    31              1                         10         wire [1:0] pm_sum_a = sum_a[2] ? 2'b11 : sum_a[1:0];
+    31              2                         24         wire [1:0] pm_sum_a = sum_a[2] ? 2'b11 : sum_a[1:0];
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    32                                        24     Count coming in to IF
+    32              1                          7         wire [1:0] pm_sum_b = sum_b[2] ? 2'b11 : sum_b[1:0];
+    32              2                         17         wire [1:0] pm_sum_b = sum_b[2] ? 2'b11 : sum_b[1:0];
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    36                                        43     Count coming in to IF
+    36              1                          9         assign o_pm_min = o_dec ? pm_sum_b : pm_sum_a;
+    36              2                         34         assign o_pm_min = o_dec ? pm_sum_b : pm_sum_a;
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Expression Terms            12        12         0    100.00
+
+================================Expression Details================================
+
+Expression Coverage for file C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v --
+
+-----------Focused Expression View (Bimodal)------------
+Line       16 Item    1  ((i_pair[1] ^ u) ^ p)
+Expression totals: 3 of 3 input terms covered = 100.00%
+
+-----------Focused Expression View (Bimodal)------------
+Line       17 Item    1  (i_pair[0] ^ u)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+-----------Focused Expression View (Bimodal)------------
+Line       20 Item    1  (err_g111 ^ err_g101)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       24 Item    1  (i_count == 0)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       25 Item    1  (i_count < 2)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       34 Item    1  (pm_sum_a > pm_sum_b)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       35 Item    1  (~force_dec0 & cmp_pm)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+
+
+=================================================================================
+=== File: C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v
+=================================================================================
+Statement Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                           20        20         0    100.00
+
+================================Statement Details================================
+
+Statement Coverage for file C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v --
+
+    1                                                // Dùng chung các thanh ghi để lưu cặp mã chưa xử lý và quyết định đã tính.
+    2                                                // Cặp mã tiếp theo phải được đọc trước khi các bit tương ứng bị ghi đè.
+    3                                                
+    4                                                module frame_survivor_bank (
+    5                                                    input  wire clk,
+    6                                                    input  wire i_accept,
+    7                                                    input  wire [15:0] i_frame_data,
+    8                                                    input  wire [2:0] i_count,
+    9                                                    input  wire i_load_pair,
+    10                                                   input  wire i_wr_enable,
+    11                                                   input  wire [1:0] i_phase,
+    12                                                   input  wire i_dec,
+    13                                                   output reg [1:0] o_pair,
+    14                                                   output reg [3:0] o_rd_data
+    15                                               );
+    16                                               
+    17                                                   reg [5:0] mem_00, mem_01;
+    18                                                   reg [3:0] mem_10, mem_11;
+    19                                               
+    20                                                   // Lưu 14 bit còn lại của khung vào các thanh ghi dùng chung.
+    21                                                   // Cặp đầu đi thẳng vào o_pair. Chưa cần ghi mem_10.
+    22                                                   // Các bit còn lại sẽ được ghi đủ trước khi truy vết.
+    23              1                         40         always @(posedge clk) begin
+    24                                                       if (i_accept) begin
+    25              1                          1                 mem_00 <= {i_frame_data[11], i_frame_data[9], i_frame_data[7],
+    26                                                                      i_frame_data[5], i_frame_data[3], i_frame_data[1]};
+    27                                               
+    28              1                          1                 mem_01 <= {i_frame_data[10], i_frame_data[8], i_frame_data[6],
+    29                                                                      i_frame_data[4], i_frame_data[2], i_frame_data[0]};
+    30                                                           
+    31              1                          1                 mem_11[3:2] <= i_frame_data[13:12];
+    32                                                       end else if (i_wr_enable) begin
+    33                                                           // Từ bước 3, lần lượt ghi theo thứ tự trạng thái 00, 10, 01, 11.
+    34                                                           case (i_phase)
+    35              1                          6                     2'd0: mem_00 <= {mem_00[4:0], i_dec};
+    36                                                               // Hai bước cuối không cần lưu quyết định của trạng thái 10 và 11.
+    37              1                          4                     2'd1: if (i_count < 3'd6) mem_10 <= {mem_10[2:0], i_dec};
+    38              1                          5                     2'd2: mem_01 <= {mem_01[4:0], i_dec};
+    39              1                          4                     2'd3: if (i_count < 3'd6) mem_11 <= {mem_11[2:0], i_dec};
+    40                                                           endcase
+    41                                                       end
+    42                                                   end
+    43                                               
+    44                                                   // Nhận cặp đầu khi i_accept lên 1. Nạp cặp tiếp theo ở pha 3.
+    45                                                   // Sau khi dịch ở pha 0 và 2, cặp kế tiếp nằm ở đầu mem_00 và mem_01.
+    46              1                         31         always @(posedge clk) begin
+    47                                                       if (i_accept) begin
+    48              1                          1                 o_pair <= i_frame_data[15:14];
+    49                                                       end else if (i_load_pair) begin
+    50                                                           // i_count vẫn chỉ bước hiện tại khi đọc cặp kế tiếp.
+    51                                                           if (i_count == 3'd0)
+    52              1                          1                     o_pair <= mem_11[3:2];
+    53                                                           else
+    54              1                          6                     o_pair <= {mem_00[5], mem_01[5]};
+    55                                                       end
+    56                                                   end
+    57                                               
+    58                                                   // Đọc đủ bốn quyết định ở bước 3–6, hai ở bước 7 và một ở bước 8.
+    59                                                   // mem_00 dịch 6 lần, mem_01 dịch 5 lần, mem_10/11 dịch 4 lần.
+    60                                                   // Vì vậy chỉ số đọc khác nhau giữa các dãy.
+    61              1                         31         always @(*) begin
+    62                                                       case (i_count)
+    63              1                          2                 3'd7: o_rd_data = {mem_00[0], 3'b000};
+    64              1                          4                 3'd6: o_rd_data = {mem_00[1], mem_01[0], 2'b00};
+    65              1                          5                 3'd5: o_rd_data = {mem_00[2], mem_01[1], mem_10[0], mem_11[0]};
+    66              1                          5                 3'd4: o_rd_data = {mem_00[3], mem_01[2], mem_10[1], mem_11[1]};
+    67              1                          5                 3'd3: o_rd_data = {mem_00[4], mem_01[3], mem_10[2], mem_11[2]};
+    68              1                          5                 3'd2: o_rd_data = {mem_00[5], mem_01[4], mem_10[3], mem_11[3]};
+    69              1                          5                 default: o_rd_data = 4'b0000; // Hai bước đầu luôn chọn nhánh A.
+    70                                                       endcase
+    71                                                   end
+    72                                               
+    73                                               endmodule
+
+Branch Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Branches                        24        23         1     95.83
+
+================================Branch Details================================
+
+Branch Coverage for file C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v --
+
+------------------------------------IF Branch------------------------------------
+    24                                        40     Count coming in to IF
+    24              1                          1             if (i_accept) begin
+    32              1                         21             end else if (i_wr_enable) begin
+                                              18     All False Count
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    34                                        21     Count coming in to CASE
+    35              1                          6                     2'd0: mem_00 <= {mem_00[4:0], i_dec};
+    37              1                          5                     2'd1: if (i_count < 3'd6) mem_10 <= {mem_10[2:0], i_dec};
+    38              1                          5                     2'd2: mem_01 <= {mem_01[4:0], i_dec};
+    39              1                          5                     2'd3: if (i_count < 3'd6) mem_11 <= {mem_11[2:0], i_dec};
+                                         ***0***     All False Count
+Branch totals: 4 hits of 5 branches = 80.00%
+
+------------------------------------IF Branch------------------------------------
+    37                                         5     Count coming in to IF
+    37              2                          4                     2'd1: if (i_count < 3'd6) mem_10 <= {mem_10[2:0], i_dec};
+                                               1     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    39                                         5     Count coming in to IF
+    39              2                          4                     2'd3: if (i_count < 3'd6) mem_11 <= {mem_11[2:0], i_dec};
+                                               1     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    47                                        31     Count coming in to IF
+    47              1                          1             if (i_accept) begin
+    49              1                          7             end else if (i_load_pair) begin
+                                              23     All False Count
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    51                                         7     Count coming in to IF
+    51              1                          1                 if (i_count == 3'd0)
+    53              1                          6                 else
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    62                                        31     Count coming in to CASE
+    63              1                          2                 3'd7: o_rd_data = {mem_00[0], 3'b000};
+    64              1                          4                 3'd6: o_rd_data = {mem_00[1], mem_01[0], 2'b00};
+    65              1                          5                 3'd5: o_rd_data = {mem_00[2], mem_01[1], mem_10[0], mem_11[0]};
+    66              1                          5                 3'd4: o_rd_data = {mem_00[3], mem_01[2], mem_10[1], mem_11[1]};
+    67              1                          5                 3'd3: o_rd_data = {mem_00[4], mem_01[3], mem_10[2], mem_11[2]};
+    68              1                          5                 3'd2: o_rd_data = {mem_00[5], mem_01[4], mem_10[3], mem_11[3]};
+    69              1                          5                 default: o_rd_data = 4'b0000; // Hai bước đầu luôn chọn nhánh A.
+Branch totals: 7 hits of 7 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Condition Terms              3         3         0    100.00
+
+================================Condition Details================================
+
+Condition Coverage for file C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v --
+
+----------------Focused Condition View-------------------
+Line       37 Item    1  (i_count < 6)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       39 Item    1  (i_count < 6)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       51 Item    1  (i_count == 0)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+
+
+=================================================================================
+=== File: C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v
+=================================================================================
+Statement Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                            8         8         0    100.00
+
+================================Statement Details================================
+
+Statement Coverage for file C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v --
+
+    1                                                // Luân chuyển PM qua bốn thanh ghi và một thanh ghi tạm.
+    2                                                // M là PM của bước trước, N là PM đang tính.
+    3                                                
+    4                                                module path_metric_bank (
+    5                                                    input wire clk,
+    6                                                    input wire i_update_pm,
+    7                                                    input wire [1:0] i_phase,
+    8                                                    input wire [1:0] i_pm_min,
+    9                                                    output reg [1:0] o_pm_a,
+    10                                                   output reg [1:0] o_pm_b
+    11                                               );
+    12                                               
+    13                                                   reg [1:0] pm_c;
+    14                                                   reg [1:0] pm_d;
+    15                                                   reg [1:0] pm_temp;
+    16                                               
+    17              1                         33         always @(posedge clk) begin
+    18                                                       if (i_update_pm) begin
+    19                                                           if (!i_phase[0]) begin
+    20                                                               // Ở pha 0 và 2, giữ tạm PM nhỏ nhất để dùng ở pha sau.
+    21              1                         15                     pm_temp <= i_pm_min;
+    22                                                           end else begin
+    23              1                         14                     o_pm_a <= pm_c;
+    24              1                         14                     pm_d <= i_pm_min;
+    25                                               
+    26                                                               if (i_phase[1]) begin
+    27                                                                   // Sau pha 3, A=N00, B=N01, C=N10, D=N11.
+    28              1                          7                         o_pm_b <= pm_temp;
+    29              1                          7                         pm_c <= pm_d;
+    30                                                               end else begin
+    31                                                                   // Sau pha 1, A=M10, B=M11, C=N00, D=N10.
+    32              1                          7                         o_pm_b <= pm_d;
+    33              1                          7                         pm_c <= pm_temp;
+    34                                                               end
+    35                                                           end
+    36                                                       end
+    37                                                   end
+    38                                               
+    39                                               endmodule
+
+Branch Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Branches                         6         6         0    100.00
+
+================================Branch Details================================
+
+Branch Coverage for file C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v --
+
+------------------------------------IF Branch------------------------------------
+    18                                        33     Count coming in to IF
+    18              1                         29             if (i_update_pm) begin
+                                               4     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    19                                        29     Count coming in to IF
+    19              1                         15                 if (!i_phase[0]) begin
+    22              1                         14                 end else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    26                                        14     Count coming in to IF
+    26              1                          7                     if (i_phase[1]) begin
+    30              1                          7                     end else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+
+=================================================================================
+=== File: C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v
+=================================================================================
+Statement Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                           14        14         0    100.00
+
+================================Statement Details================================
+
+Statement Coverage for file C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v --
+
+    1                                                // Truy vết từ trạng thái 00, đi từ bước 8 về bước 1.
+    2                                                // Hai bước đuôi chỉ cập nhật trạng thái, sáu bước sau mới dịch dữ liệu.
+    3                                                
+    4                                                module traceback_unit (
+    5                                                    input wire clk,
+    6                                                    input wire rstn,
+    7                                                    input wire [2:0] i_count,
+    8                                                    input wire i_init_trace,
+    9                                                    input wire i_trace_en,
+    10                                                   input wire [3:0] i_rd_data,
+    11                                                   output wire [7:0] o_data_out
+    12                                               );
+    13                                                   reg [1:0] cur;
+    14                                                   reg [5:0] sh;
+    15                                                   reg d;
+    16              1                         29         always @(*) begin
+    17                                                       case (cur)
+    18              1                          3                 2'b00: d = i_rd_data[3];
+    19              1                          4                 2'b01: d = i_rd_data[2];
+    20              1                          3                 2'b10: d = i_rd_data[1];
+    21              1                          4                 2'b11: d = i_rd_data[0];
+    22              1                         15                 default: d = 1'b0;
+    23                                                       endcase
+    24                                                   end
+    25                                               
+    26                                                   wire bit_in = cur[1];
+    27              1                         18         wire [1:0] next_node = {cur[0], d};
+    28                                               
+    29              1                         11         always @(posedge clk) begin
+    30                                                       if (i_init_trace)
+    31              1                          1                 cur <= 2'b00;
+    32                                                       else if (i_trace_en)
+    33              1                          8                 cur <= next_node;
+    34                                                   end
+    35                                               
+    36              1                         19         always @(posedge clk or negedge rstn) begin
+    37                                                       if (!rstn)
+    38              1                          2                 sh <= 6'b0;
+    39                                                       else if (i_trace_en && (i_count < 3'd6))
+    40              1                          6                 sh <= {bit_in, sh[5:1]};
+    41                                                   end
+    42                                               
+    43              1                          8         assign o_data_out = {sh, 2'b00};
+    44                                               endmodule
+
+Branch Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Branches                        11        11         0    100.00
+
+================================Branch Details================================
+
+Branch Coverage for file C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v --
+
+------------------------------------CASE Branch------------------------------------
+    17                                        29     Count coming in to CASE
+    18              1                          3                 2'b00: d = i_rd_data[3];
+    19              1                          4                 2'b01: d = i_rd_data[2];
+    20              1                          3                 2'b10: d = i_rd_data[1];
+    21              1                          4                 2'b11: d = i_rd_data[0];
+    22              1                         15                 default: d = 1'b0;
+Branch totals: 5 hits of 5 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    30                                        11     Count coming in to IF
+    30              1                          1             if (i_init_trace)
+    32              1                          8             else if (i_trace_en)
+                                               2     All False Count
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    37                                        19     Count coming in to IF
+    37              1                          2             if (!rstn)
+    39              1                          6             else if (i_trace_en && (i_count < 3'd6))
+                                              11     All False Count
+Branch totals: 3 hits of 3 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Condition Terms              2         2         0    100.00
+
+================================Condition Details================================
+
+Condition Coverage for file C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/traceback_unit.v --
+
+----------------Focused Condition View-------------------
+Line       39 Item    1  (i_trace_en && (i_count < 6))
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+
+
+=================================================================================
+=== File: C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v
+=================================================================================
+Statement Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                           24        23         1     95.83
+
+================================Statement Details================================
+
+Statement Coverage for file C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v --
+
+    1                                                // Khối điều khiển lần lượt tính PM trong 29 chu kỳ và truy vết trong 8 chu kỳ.
+    2                                                // Chỉ nhận khung ở IDLE. Tín hiệu o_output_done lên 1 trong một chu kỳ.
+    3                                                
+    4                                                module viterbi_controller (
+    5                                                    input wire clk,
+    6                                                    input wire rstn,
+    7                                                    input wire i_start_enable,
+    8                                                    output reg [2:0] o_count,
+    9                                                    output reg [1:0] o_phase,
+    10                                                   output wire o_accept,
+    11                                                   output wire o_load_pair,
+    12                                                   output wire o_update_pm,
+    13                                                   output wire o_wr_enable,
+    14                                                   output wire o_init_trace,
+    15                                                   output wire o_trace_en,
+    16                                                   output reg o_output_done
+    17                                               );
+    18                                                   localparam [1:0] IDLE      = 2'd0,
+    19                                                                    CAL_PM    = 2'd1,
+    20                                                                    TRACEBACK = 2'd2;
+    21                                                   reg [1:0] state;
+    22                                               
+    23                                                   // Bước 8 chỉ cần quyết định của trạng thái 00 ở pha 0.
+    24              1                         37         wire last_pm = (o_count == 3'd7) && (o_phase == 2'd0);
+    25              1                         14         assign o_accept = rstn && (state == IDLE) && i_start_enable;
+    26              1                         40         assign o_load_pair = (state == CAL_PM) && (o_phase == 2'd3) && (o_count != 3'd7);
+    27              1                          5         assign o_update_pm = (state == CAL_PM);
+    28              1                         19         assign o_wr_enable = (state == CAL_PM) && (o_count >= 3'd2);
+    29              1                          8         assign o_init_trace = (state == CAL_PM) && last_pm;
+    30              1                          5         assign o_trace_en = (state == TRACEBACK);
+    31                                               
+    32              1                         41         always @(posedge clk or negedge rstn) begin
+    33                                                       if (!rstn) begin
+    34              1                          2                 state <= IDLE;
+    35              1                          2                 o_count <= 3'd0;
+    36              1                          2                 o_phase <= 2'd0;
+    37              1                          2                 o_output_done <= 1'b0;
+    38                                                       end else begin
+    39              1                         39                 o_output_done <= 1'b0;
+    40                                                           case (state)
+    41                                                               IDLE: begin
+    42                                                                   if (i_start_enable) begin
+    43              1                          1                             o_count <= 3'd0;
+    44              1                          1                             o_phase <= 2'd0;
+    45              1                          1                             state <= CAL_PM;
+    46                                                                   end
+    47                                                               end
+    48                                                               CAL_PM: begin
+    49                                                                   if (last_pm) begin
+    50                                                                       // Ghi quyết định cuối và khởi tạo truy vết từ trạng thái 00.
+    51              1                          1                             state <= TRACEBACK;
+    52                                                                   end else if (o_phase == 2'd3) begin
+    53              1                          7                             o_phase <= 2'd0;
+    54              1                          7                             o_count <= o_count + 3'd1;
+    55                                                                   end else begin
+    56              1                         21                             o_phase <= o_phase + 2'd1;
+    57                                                                   end
+    58                                                               end
+    59                                                               TRACEBACK: begin
+    60                                                                   if (o_count == 3'd0) begin
+    61              1                          1                             o_output_done <= 1'b1;
+    62              1                          1                             state <= IDLE;
+    63                                                                   end else begin
+    64              1                          7                             o_count <= o_count - 3'd1;
+    65                                                                   end
+    66                                                               end
+    67              1                    ***0***                     default: state <= IDLE;
+    68                                                           endcase
+    69                                                       end
+    70                                                   end
+    71                                               endmodule
+
+Branch Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Branches                        13        12         1     92.30
+
+================================Branch Details================================
+
+Branch Coverage for file C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v --
+
+------------------------------------IF Branch------------------------------------
+    33                                        41     Count coming in to IF
+    33              1                          2             if (!rstn) begin
+    38              1                         39             end else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    40                                        39     Count coming in to CASE
+    41              1                          2                     IDLE: begin
+    48              1                         29                     CAL_PM: begin
+    59              1                          8                     TRACEBACK: begin
+    67              1                    ***0***                     default: state <= IDLE;
+Branch totals: 3 hits of 4 branches = 75.00%
+
+------------------------------------IF Branch------------------------------------
+    42                                         2     Count coming in to IF
+    42              1                          1                         if (i_start_enable) begin
+                                               1     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    49                                        29     Count coming in to IF
+    49              1                          1                         if (last_pm) begin
+    52              1                          7                         end else if (o_phase == 2'd3) begin
+    55              1                         21                         end else begin
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    60                                         8     Count coming in to IF
+    60              1                          1                         if (o_count == 3'd0) begin
+    63              1                          7                         end else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Condition Terms              2         2         0    100.00
+
+================================Condition Details================================
+
+Condition Coverage for file C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v --
+
+----------------Focused Condition View-------------------
+Line       52 Item    1  (o_phase == 3)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       60 Item    1  (o_count == 0)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Expression Terms            14        12         2     85.71
+
+================================Expression Details================================
+
+Expression Coverage for file C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v --
+
+----------------Focused Expression View-----------------
+Line       24 Item    1  ((o_count == 7) && (o_phase == 0))
+Expression totals: 1 of 2 input terms covered = 50.00%
+
+      Input Term   Covered  Reason for no coverage   Hint
+     -----------  --------  -----------------------  --------------
+  (o_count == 7)         Y
+  (o_phase == 0)         N  '_0' not hit             Hit '_0'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  (o_count == 7)_0      -                             
+  Row   2:          1  (o_count == 7)_1      (o_phase == 0)                
+  Row   3:    ***0***  (o_phase == 0)_0      (o_count == 7)                
+  Row   4:          1  (o_phase == 0)_1      (o_count == 7)                
+
+----------------Focused Expression View-----------------
+Line       25 Item    1  ((rstn && (state == 0)) && i_start_enable)
+Expression totals: 3 of 3 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       26 Item    1  (((state == 1) && (o_phase == 3)) && (o_count != 7))
+Expression totals: 2 of 3 input terms covered = 66.66%
+
+      Input Term   Covered  Reason for no coverage   Hint
+     -----------  --------  -----------------------  --------------
+    (state == 1)         Y
+  (o_phase == 3)         Y
+  (o_count != 7)         N  '_0' not hit             Hit '_0'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  (state == 1)_0        -                             
+  Row   2:          1  (state == 1)_1        ((o_count != 7) && (o_phase == 3))
+  Row   3:          1  (o_phase == 3)_0      (state == 1)                  
+  Row   4:          1  (o_phase == 3)_1      ((o_count != 7) && (state == 1))
+  Row   5:    ***0***  (o_count != 7)_0      ((state == 1) && (o_phase == 3))
+  Row   6:          1  (o_count != 7)_1      ((state == 1) && (o_phase == 3))
+
+----------------Focused Expression View-----------------
+Line       27 Item    1  (state == 1)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       28 Item    1  ((state == 1) && (o_count >= 2))
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       29 Item    1  ((state == 1) && last_pm)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       30 Item    1  (state == 2)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+
+FSM Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FSMs                                                       87.50
+        States                       3         3         0    100.00
+        Transitions                  4         3         1     75.00
+
+================================FSM Details================================
+
+FSM Coverage for file C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v --
+
+FSM_ID: state
+    Current State Object : state
+    ----------------------
+    State Value MapInfo :
+    ---------------------
+Line          State Name               Value
+----          ----------               -----
+  41                IDLE                   0
+  48              CAL_PM                   1
+  59           TRACEBACK                   2
+    Covered States :
+    ----------------
+                   State           Hit_count
+                   -----           ---------
+                    IDLE                   3
+                  CAL_PM                   1
+               TRACEBACK                   1
+    Covered Transitions :
+    ---------------------
+Line            Trans_ID           Hit_count          Transition          
+----            --------           ---------          ----------          
+  45                   0                   1          IDLE -> CAL_PM      
+  51                   1                   1          CAL_PM -> TRACEBACK 
+  62                   3                   1          TRACEBACK -> IDLE   
+    Uncovered Transitions :
+    -----------------------
+Line            Trans_ID          Transition          
+----            --------          ----------          
+  34                   2          CAL_PM -> IDLE      
+
+
+    Summary                     Active      Hits    Misses % Covered
+    -------                     ------      ----    ------ ---------
+        States                       3         3         0    100.00
+        Transitions                  4         3         1     75.00
+
+
+Total Coverage By File (code coverage only, filtered view): 95.06%
+

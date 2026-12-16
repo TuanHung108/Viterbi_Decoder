@@ -1,0 +1,14 @@
+Coverage Report Summary Data by file
+
+=================================================================================
+=== File: C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v
+=================================================================================
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                           20        20         0    100.00
+    Branches                        23        23         0    100.00
+    FEC Condition Terms              3         3         0    100.00
+
+
+Total Coverage By File (code coverage only, filtered view): 100.00%
+
