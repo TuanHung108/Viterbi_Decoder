@@ -32,13 +32,13 @@ module frame_survivor_bank (
         end else if (i_wr_enable) begin
             // Từ bước 3, lần lượt ghi theo thứ tự trạng thái 00, 10, 01, 11.
             
-            // coverage off -item b 1 -allfalse
+            // coverage off -item b 1 -allfals
             case (i_phase)
                 2'd0: mem_00 <= {mem_00[4:0], i_dec};
                 // Hai bước cuối không cần lưu quyết định của trạng thái 10 và 11.
                 2'd1: if (i_count < 3'd6) mem_10 <= {mem_10[2:0], i_dec};
                 2'd2: mem_01 <= {mem_01[4:0], i_dec};
-                2'd3: if (i_count < 3'd6) mem_11 <= {mem_11[2:0], i_dec};
+                default: if (i_count < 3'd6) mem_11 <= {mem_11[2:0], i_dec};
             endcase
         end
     end
