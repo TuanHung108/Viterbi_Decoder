@@ -1,0 +1,34 @@
+var g_data = {
+f7:{
+scopes:[{link:'z.htm?f=0&s=7',val:'work.viterbi_controller'}]
+,FSMs:[{dummy:0}
+,{anchor:'cvg50',items:[{c:'G',p:'100.00',z:'state'}
+,{cr:'c',s:'1',z:'IDLE',h:'1157',c:'g'}
+,{cr:'c',z:'IDLE -&gt; CAL_PM',h:'1106',c:'g'}
+,{cr:'c',s:'1',z:'CAL_PM',h:'1106',c:'g'}
+,{cr:'c',z:'CAL_PM -&gt; TRACEBACK',h:'1076',c:'g'}
+,{cr:'c',z:'CAL_PM -&gt; IDLE',h:'30',c:'g'}
+,{cr:'c',s:'1',z:'TRACEBACK',h:'1076',c:'g'}
+,{cr:'c',z:'TRACEBACK -&gt; IDLE',h:'1076',c:'g'}
+]}
+
+],
+},
+f26:{
+scopes:[{s:'11',b:'1',val:'dut'},{link:'z.htm?f=0&s=26',val:'u_controller'}]
+,FSMs:[{dummy:0}
+,{anchor:'cvg50',items:[{c:'G',p:'100.00',z:'state'}
+,{cr:'c',s:'1',z:'IDLE',h:'1157',c:'g'}
+,{cr:'c',z:'IDLE -&gt; CAL_PM',h:'1106',c:'g'}
+,{cr:'c',s:'1',z:'CAL_PM',h:'1106',c:'g'}
+,{cr:'c',z:'CAL_PM -&gt; TRACEBACK',h:'1076',c:'g'}
+,{cr:'c',z:'CAL_PM -&gt; IDLE',h:'30',c:'g'}
+,{cr:'c',s:'1',z:'TRACEBACK',h:'1076',c:'g'}
+,{cr:'c',z:'TRACEBACK -&gt; IDLE',h:'1076',c:'g'}
+]}
+
+],
+},
+dummyEnd:0
+};
+processFsmData(g_data);

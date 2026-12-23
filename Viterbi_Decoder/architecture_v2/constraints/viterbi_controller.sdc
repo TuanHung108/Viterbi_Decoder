@@ -1,0 +1,11 @@
+set_units -time ns -capacitance pF
+create_clock -name clk -period 5.0 [get_ports clk]
+set_clock_uncertainty -setup 0.15 [get_clocks clk]
+set_clock_uncertainty -hold  0.05 [get_clocks clk]
+set_clock_transition 0.15 [get_clocks clk]
+set_max_transition 1.0 [current_design]
+set_load 0.01 [all_outputs]
+set_driving_cell -lib_cell BUFX2 -pin Y [remove_from_collection [all_inputs] [get_ports clk]]
+set_driving_cell -lib_cell CLKBUFX8 -pin Y [get_ports clk]
+set_input_delay  0.50 -clock clk [get_ports {rstn i_start_enable}]
+set_output_delay 1.50 -clock clk [all_outputs]

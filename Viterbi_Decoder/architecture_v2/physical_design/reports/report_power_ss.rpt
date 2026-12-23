@@ -1,0 +1,102 @@
+*----------------------------------------------------------------------------------------
+*	Innovus 18.10-p002_1 (64bit) 05/29/2018 19:19 (Linux 2.6.18-194.el5)
+*	
+*
+* 	Date & Time:	2026-Dec-21 00:31:23 (2026-Dec-20 16:31:23 GMT)
+*
+*----------------------------------------------------------------------------------------
+*
+*	Design: viterbi_top
+*
+*	Liberty Libraries used: 
+*	        view_ss: /home/IC/Viterbi_Decoder-main/spec_v2/physical_design_macro_min/viterbi_top/viterbi_top.enc.dat/libs/mmmc/sky130_ss_1.62_125_nldm.lib
+*	        view_ss: /home/IC/Viterbi_Decoder-main/spec_v2/physical_design_macro_min/viterbi_top/viterbi_top.enc.dat/libs/mmmc/viterbi_controller_ss.lib
+*	        view_ss: /home/IC/Viterbi_Decoder-main/spec_v2/physical_design_macro_min/viterbi_top/viterbi_top.enc.dat/libs/mmmc/frame_survivor_bank_ss.lib
+*	        view_ss: /home/IC/Viterbi_Decoder-main/spec_v2/physical_design_macro_min/viterbi_top/viterbi_top.enc.dat/libs/mmmc/path_metric_bank_ss.lib
+*	        view_ss: /home/IC/Viterbi_Decoder-main/spec_v2/physical_design_macro_min/viterbi_top/viterbi_top.enc.dat/libs/mmmc/add_compare_select_unit_ss.lib
+*	        view_ss: /home/IC/Viterbi_Decoder-main/spec_v2/physical_design_macro_min/viterbi_top/viterbi_top.enc.dat/libs/mmmc/traceback_unit_ss.lib
+*
+*	Power Domain used: 
+*              Rail:        VDD      Voltage:       1.62 
+*
+*       Power View : view_ss
+*
+*       User-Defined Activity : N.A.
+*
+*       Activity File: N.A.
+*
+*       Hierarchical Global Activity: N.A.
+*
+*       Global Activity: N.A.
+*
+*       Sequential Element Activity: 0.200000
+*
+*       Primary Input Activity: 0.200000
+*
+*       Default icg ratio: N.A.
+*
+*       Global Comb ClockGate Ratio: N.A.
+*
+*	Power Units = 1mW
+*
+*	Time Units = 1e-09 secs 
+*
+*       report_power -outfile /home/IC/Viterbi_Decoder-main/spec_v2/physical_design_macro_min/viterbi_top/reports/report_power_ss.rpt -view view_ss
+*
+-----------------------------------------------------------------------------------------
+
+
+Total Power 
+-----------------------------------------------------------------------------------------
+Total Internal Power:        0.43593060 	   62.3274%
+Total Switching Power:       0.26302908 	   37.6067%
+Total Leakage Power:         0.00046039 	    0.0658%
+Total Power:                 0.69942008 
+-----------------------------------------------------------------------------------------
+
+
+Group                           Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+Sequential                             0           0           0           0           0 
+Macro                             0.3291      0.1495   0.0003777       0.479       68.48 
+IO                                     0           0           0           0           0 
+Combinational                    0.06773      0.0212   7.778e-05     0.08901       12.73 
+Clock (Combinational)            0.03913     0.09232   4.862e-06      0.1315       18.79 
+Clock (Sequential)                     0           0           0           0           0 
+-----------------------------------------------------------------------------------------
+Total                             0.4359       0.263   0.0004604      0.6994         100 
+-----------------------------------------------------------------------------------------
+
+
+Rail                  Voltage   Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+VDD                      1.62     0.4359       0.263   0.0004604      0.6994         100 
+
+
+Clock                           Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+clk                              0.03913     0.09232   4.862e-06      0.1315       18.79 
+-----------------------------------------------------------------------------------------
+Total (excluding duplicates)     0.03913     0.09232   4.862e-06      0.1315       18.79 
+-----------------------------------------------------------------------------------------
+Clock: clk
+Clock Period: 0.005000 usec 
+Clock Toggle Rate:   400.0000 Mhz 
+Clock Static Probability:  0.5000
+
+
+
+-----------------------------------------------------------------------------------------
+*	Power Distribution Summary: 
+*                Highest Average Power:              u_controller (viterbi_controller):            0.185 
+*                Highest Leakage Power:     u_frame_survivor_bank (frame_survivor_bank):        0.0001863 
+*          Total Cap:      1.02291e-12 F
+*          Total instances in design:     7
+*          Total instances in design with no power:     0
+*          Total instances in design with no activity:     0
+*          Total Fillers and Decap:     0
+-----------------------------------------------------------------------------------------
+

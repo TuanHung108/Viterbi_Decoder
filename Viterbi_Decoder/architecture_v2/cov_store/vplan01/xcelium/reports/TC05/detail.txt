@@ -1,0 +1,193 @@
+<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+<> User: tdung_k68
+
+Host: edabk
+
+Report date: Wed 16 Dec 2026 16:44:41 +07
+
+Report options: -detail -metrics all -out /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/reports/TC05/.tmp.Y2Q3ZO9V/detail.txt -inst *... -all
+
+Coverage database path: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/unit/TC05/scope/TC05
+
+Coverage model files: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/unit/TC05/scope/icc_4fc86b9a_00000000.ucm
+
+Coverage data files: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/unit/TC05/scope/TC05/icc_4fc86b9a_00000000.ucd
+
+CCF files:  /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/scripts/coverage.ccf
+    // Giữ các nhánh mặc định và nhánh ngầm trong phép đo.
+    set_branch_scoring
+    set_statement_scoring
+    set_assign_scoring
+    set_expr_coverable_operators -all -event_or
+    set_expr_coverable_statements -all
+    set_fsm_scoring -hold_transition on
+    set_fsm_reset_scoring
+    set_fsm_arc_scoring
+
+
+Coverage database date: Wed 16 Dec 2026 16:44:35 +07
+
+*** There were no refinement files applied ***
+
+ <>
+<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+
+Coverage Table Legend
+---------------------
+  EXCL       excluded using refinement rule
+  P-EXCL     excluded from parent
+  U-EXCL     excluded and unreachable by IEV
+  T-EXCL     excluded from type
+  S-EXCL     smart excluded using refinement rule
+  EXCL(S)    smart indirect excluded
+  EMPTY      all children are excluded
+  CONST      marked constant during simulation
+  IGN        marked ignored during simulation
+  UNG        marked ungradeable during simulation
+  DES        marked deselected during simulation
+  UNR        marked unreachable by IEV
+  UNG-Expr   expression marked ungradeable during simulation
+  UNG-Toggle toggle marked ungradeable during simulation
+
+
+Covered+Uncovered+Excluded+UNR Block Detail Report, Instance Based
+==================================================================
+
+Instance name: frame_survivor_bank
+Type name: frame_survivor_bank
+File name: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/frame_survivor_bank.v
+Number of covered blocks: 28 of 29
+Number of uncovered blocks: 1 of 29
+Number of excluded blocks: 0
+Number of unreachable blocks: 0
+Number of covered branches: 25 of 26
+Number of uncovered branches: 1 of 26
+Number of excluded branches: 0
+Number of unreachable branches: 0
+Number of covered statements: 26 of 26
+Number of uncovered statements: 0 of 26
+Number of excluded statements: 0
+Number of unreachable statements: 0
+
+Count  Block #Stmt Line  Kind                 Origin Source Code                    
+------------------------------------------------------------------------------------
+1      1     1     23    code block           23     always @(posedge clk) begin    
+1      2     3     24    true part of    *    24     if (i_accept) begin            
+1      3     1     32    false part of   *    24     end else if (i_wr_enable) begin 
+1      4     1     32    true part of    *    32     end else if (i_wr_enable) begin 
+1      5     1     35    a case item of  *    34     2'd0: mem_00 <= {mem_00[4:0], i_dec}; 
+1      6     1     37    a case item of  *    34     2'd1: if (i_count < 3'd6) mem_10 <= {mem_10[2:0], i_dec}; 
+1      7     1     37    true part of    *    37     2'd1: if (i_count < 3'd6) mem_10 <= {mem_10[2:0], i_dec}; 
+1      8     0     37    implicit else   *    37     2'd1: if (i_count < 3'd6) mem_10 <= {mem_10[2:0], i_dec}; 
+1      9     1     38    a case item of  *    34     2'd2: mem_01 <= {mem_01[4:0], i_dec}; 
+1      10    1     39    a case item of  *    34     2'd3: if (i_count < 3'd6) mem_11 <= {mem_11[2:0], i_dec}; 
+1      11    1     39    true part of    *    39     2'd3: if (i_count < 3'd6) mem_11 <= {mem_11[2:0], i_dec}; 
+1      12    0     39    implicit else   *    39     2'd3: if (i_count < 3'd6) mem_11 <= {mem_11[2:0], i_dec}; 
+0      13    0     34    implicit default*    34     case (i_phase)                 
+1      14    0     32    implicit else   *    32     end else if (i_wr_enable) begin 
+1      15    1     46    code block           46     always @(posedge clk) begin    
+1      16    1     47    true part of    *    47     if (i_accept) begin            
+1      17    1     49    false part of   *    47     end else if (i_load_pair) begin 
+1      18    1     49    true part of    *    49     end else if (i_load_pair) begin 
+1      19    1     52    true part of    *    51     o_pair <= mem_11[3:2];         
+1      20    1     54    false part of   *    51     o_pair <= {mem_00[5], mem_01[5]}; 
+1      21    0     49    implicit else   *    49     end else if (i_load_pair) begin 
+1      22    1     61    code block           61     always @(*) begin              
+1      23    1     63    a case item of  *    62     3'd7: o_rd_data = {mem_00[0], 3'b000}; 
+1      24    1     64    a case item of  *    62     3'd6: o_rd_data = {mem_00[1], mem_01[0], 2'b00}; 
+1      25    1     65    a case item of  *    62     3'd5: o_rd_data = {mem_00[2], mem_01[1], mem_10[0], mem_11[0]}; 
+1      26    1     66    a case item of  *    62     3'd4: o_rd_data = {mem_00[3], mem_01[2], mem_10[1], mem_11[1]}; 
+1      27    1     67    a case item of  *    62     3'd3: o_rd_data = {mem_00[4], mem_01[3], mem_10[2], mem_11[2]}; 
+1      28    1     68    a case item of  *    62     3'd2: o_rd_data = {mem_00[5], mem_01[4], mem_10[3], mem_11[3]}; 
+1      29    1     69    a case item of  *    62     default: o_rd_data = 4'b0000; // Hai b�.ớc đầu luôn chọn nhánh A. 
+
+(*) indicates a branch
+
+Covered+Uncovered+Excluded+UNR Expression Detail Report, Instance Based
+=======================================================================
+
+Expression coverage Table Legend
+---------------------
+  -      don't care
+  e      event for event-or expressions
+  O (odd), E (even), B (both), X (not scored),
+         I (marked ignore) for parity trees
+  Y (covered), N (not covered), C (constant), 
+  P (one or more inputs for this bit have been padded) for vector scoring, 
+  d=== , b=== shows which bit differs in vector scoring 
+  rval   Resulting value of the expression for coverage purposes given
+         the input values
+  <-n->  Shows the n-th term composition
+
+
+Instance name: frame_survivor_bank
+Type name: frame_survivor_bank
+File name: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/frame_survivor_bank.v
+Number of covered expressions: 11 of 11
+Number of uncovered expressions: 0 of 11
+Number of excluded expressions: 0
+Number of unreachable expressions: 0
+
+index  | grade         | line   | expression                                         
+-------------------------------------------------------------------------------------
+1.1    | 100.00% (2/2) | 37     | i_count < 3'd6                                     
+2.1    | 100.00% (2/2) | 39     | i_count < 3'd6                                     
+3.1    | 100.00% (2/2) | 51     | i_count == 3'd0                                    
+4.1    | 100.00% (5/5) | 61     | i_count or mem_00 or mem_01 or mem_10 or mem_11    
+
+index: 1.1 grade: 100.00% (2/2) line: 37 source: 2'd1: if (i_count < 3'd6) mem_10 <= {mem_10[2:0], i_dec};
+
+i_count < 3'd6
+<--1-->   <2->
+
+index     | hit   | <1>   <2>   
+-------------------------------- '<'
+1.1.1     | 1     | lhs < rhs   
+1.1.2     | 1     | lhs >= rhs  
+
+index: 2.1 grade: 100.00% (2/2) line: 39 source: 2'd3: if (i_count < 3'd6) mem_11 <= {mem_11[2:0], i_dec};
+
+i_count < 3'd6
+<--1-->   <2->
+
+index     | hit   | <1>   <2>   
+-------------------------------- '<'
+2.1.1     | 1     | lhs < rhs   
+2.1.2     | 1     | lhs >= rhs  
+
+index: 3.1 grade: 100.00% (2/2) line: 51 source: if (i_count == 3'd0)
+
+i_count == 3'd0
+<--1-->    <2->
+
+index     | hit   | <1>   <2>   
+-------------------------------- '=='
+3.1.1     | 1     | lhs == rhs  
+3.1.2     | 1     | lhs != rhs  
+
+index: 4.1 grade: 100.00% (5/5) line: 61 source: always @(*) begin
+
+i_count or mem_00 or mem_01 or mem_10 or mem_11
+<--1-->    <-2-->    <-3-->    <-4-->    <-5-->
+
+index     | hit   | <1> <2> <3> <4> <5> 
+---------------------------------------- 'or'
+4.1.1     | 1     | e   -   -   -   -   
+4.1.2     | 1     | -   e   -   -   -   
+4.1.3     | 1     | -   -   e   -   -   
+4.1.4     | 1     | -   -   -   e   -   
+4.1.5     | 1     | -   -   -   -   e   
+
+
+Covered+Uncovered+Excluded+UNR Toggle Detail Report, Instance Based
+===================================================================
+
+Covered+Uncovered+Excluded+UNR Fsm Detail Report, Instance Based
+================================================================
+
+Covered+Uncovered+Excluded+UNR Assertion Detail Report, Instance Based
+======================================================================
+
+Covered+Uncovered+Excluded+UNR CoverGroup Detail Report, Instance Based
+=======================================================================
+

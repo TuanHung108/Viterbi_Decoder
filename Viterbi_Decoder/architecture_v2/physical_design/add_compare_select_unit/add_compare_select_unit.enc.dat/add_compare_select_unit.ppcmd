@@ -1,0 +1,62 @@
+# PPCMD 1 
+# sroute -connect corePin -nets {VDD VSS} -corePinTarget {ring stripe} -layerChangeRange {met1 met4} -allowLayerChange 1
+# 3 
+# 16 
+# 0 
+# 0 
+# 0 
+# 0 
+# BOX_LIST 
+# END_BOX_LIST 
+# NET_INFO_LIST 
+# END_NET_INFO_LIST 
+# END_PPCMD 1 
+
+# PPCMD 2 
+# addStripe -nets {VDD VSS} -layer met4 -direction vertical -width 1.20 -spacing 0.50 -number_of_sets 1 -start_from left -start_offset 5.22
+# 2 
+# 2 
+# 1 
+# 0 
+# 0 
+# 2 
+# BOX_LIST 
+# 200 200 15550 31190 0 
+# 850 850 14900 30540 0 
+# END_BOX_LIST 
+# NET_INFO_LIST 
+# VSS 1200 4 0 8300 15320 0 0 0 
+# VDD 1200 4 0 6600 15320 0 0 0 
+# END_NET_INFO_LIST 
+# END_PPCMD 2 
+
+# PPCMD 3 
+# addRing -nets {VDD VSS} -type core_rings -follow core -layer {top met3 bottom met3 left met4 right met4} -width 0.35 -spacing 0.30 -offset 0.18
+# 1 
+# 32 
+# 1 
+# 0 
+# 0 
+# 0 
+# BOX_LIST 
+# END_BOX_LIST 
+# NET_INFO_LIST 
+# VSS 350 3 1 0 0 0 0 0 
+# RING_PT_INFO_LIST 
+# 8050 375 8050 31365 
+# END_RING_PT_INFO_LIST 
+# VSS 350 4 1 0 0 0 0 0 
+# RING_PT_INFO_LIST 
+# 375 15870 15725 15870 
+# END_RING_PT_INFO_LIST 
+# VDD 350 3 1 0 0 0 0 0 
+# RING_PT_INFO_LIST 
+# 8050 1025 8050 30715 
+# END_RING_PT_INFO_LIST 
+# VDD 350 4 1 0 0 0 0 0 
+# RING_PT_INFO_LIST 
+# 1025 15870 15075 15870 
+# END_RING_PT_INFO_LIST 
+# END_NET_INFO_LIST 
+# END_PPCMD 3 
+

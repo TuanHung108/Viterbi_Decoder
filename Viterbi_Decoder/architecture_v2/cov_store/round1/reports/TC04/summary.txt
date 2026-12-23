@@ -1,0 +1,18 @@
+Coverage Report Summary Data by file
+
+=================================================================================
+=== File: C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v
+=================================================================================
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                           24        23         1     95.83
+    Branches                        13        12         1     92.30
+    FEC Condition Terms              2         2         0    100.00
+    FEC Expression Terms            14        12         2     85.71
+    FSMs                                                       87.50
+        States                       3         3         0    100.00
+        Transitions                  4         3         1     75.00
+
+
+Total Coverage By File (code coverage only, filtered view): 92.27%
+

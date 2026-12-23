@@ -1,0 +1,23 @@
+# End time: 19:11:30 on Dec 08,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# vsim -c -voptargs="+acc" work.tb_top "+CASE=TC_11_enable_while_busy" "+INPUT=../data/input.txt" "+OUTPUT=../data/output.txt" 
+# Start time: 19:11:30 on Dec 08,2026
+# ** Note: (vsim-8009) Loading existing optimized design _opt
+# Loading sv_std.std
+# Loading work.tb_top(fast)
+# Loading work.viterbi_tb_if(fast)
+# Loading work.viterbi_top(fast)
+# Loading work.extractor_unit(fast)
+# Loading work.branch_metric_unit(fast)
+# Loading work.add_compare_select_unit(fast)
+# Loading work.survivor_memory_unit(fast)
+# Loading work.traceback_unit(fast)
+# Loading work.extractor_unit(fast__1)
+# Loading work.survivor_memory_unit(fast__1)
+# Loading work.traceback_unit(fast__1)
+# TC_11_enable_while_busy: KET QUA: PASSED
+# TC_11_enable_while_busy PASSED
+# ** Note: $finish    : ../tb/tb_top.sv(357)
+#    Time: 446 ns  Iteration: 0  Instance: /tb_top
+# Break in Module tb_top at ../tb/tb_top.sv line 357
+# Stopped at ../tb/tb_top.sv line 357

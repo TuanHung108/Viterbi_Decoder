@@ -1,0 +1,30 @@
+var g_data = {
+b2:[{dummy:0},
+{anchor:'cvg4',items:[{z:'        if (i_update_pm) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v',l:'18',c:'G',p:'100.00'}
+,{cr:'c',t:'I',z:'        if (i_update_pm) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v',l:'18',h:'33',c:'g'}
+,{cr:'c',t:'A',z:'        if (i_update_pm) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v',l:'18',h:'8',c:'g'}
+]},
+{anchor:'cvg5',items:[{z:'            if (!i_phase[0]) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v',l:'19',c:'G',p:'100.00'}
+,{cr:'c',t:'I',z:'            if (!i_phase[0]) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v',l:'19',h:'17',c:'g'}
+,{cr:'c',t:'E',z:'            end else begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v',l:'22',h:'16',c:'g'}
+]},
+{anchor:'cvg6',items:[{z:'                if (i_phase[1]) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v',l:'26',c:'G',p:'100.00'}
+,{cr:'c',t:'I',z:'                if (i_phase[1]) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v',l:'26',h:'8',c:'g'}
+,{cr:'c',t:'E',z:'                end else begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v',l:'30',h:'8',c:'g'}
+]}],
+b3:[{dummy:0},
+{anchor:'cvg4',items:[{z:'        if (i_update_pm) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v',l:'18',c:'G',p:'100.00'}
+,{cr:'c',t:'I',z:'        if (i_update_pm) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v',l:'18',h:'33',c:'g'}
+,{cr:'c',t:'A',z:'        if (i_update_pm) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v',l:'18',h:'8',c:'g'}
+]},
+{anchor:'cvg5',items:[{z:'            if (!i_phase[0]) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v',l:'19',c:'G',p:'100.00'}
+,{cr:'c',t:'I',z:'            if (!i_phase[0]) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v',l:'19',h:'17',c:'g'}
+,{cr:'c',t:'E',z:'            end else begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v',l:'22',h:'16',c:'g'}
+]},
+{anchor:'cvg6',items:[{z:'                if (i_phase[1]) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v',l:'26',c:'G',p:'100.00'}
+,{cr:'c',t:'I',z:'                if (i_phase[1]) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v',l:'26',h:'8',c:'g'}
+,{cr:'c',t:'E',z:'                end else begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/path_metric_bank.v',l:'30',h:'8',c:'g'}
+]}],
+dummyEnd:0
+};
+processBranchesData(g_data);

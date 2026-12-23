@@ -1,0 +1,83 @@
+*----------------------------------------------------------------------------------------
+*	Innovus 18.10-p002_1 (64bit) 05/29/2018 19:19 (Linux 2.6.18-194.el5)
+*	
+*
+* 	Date & Time:	2026-Dec-20 15:57:07 (2026-Dec-20 07:57:07 GMT)
+*
+*----------------------------------------------------------------------------------------
+*
+*	Design: path_metric_bank
+*
+*	Liberty Libraries used: 
+*	        view_tt: /home/IC/PDK/pdk130/lib/sky130_tt_1.8_25_nldm.lib
+*
+*	Power Domain used: 
+*              Rail:        VDD      Voltage:        1.8 
+*
+*       Power View : view_tt
+*
+*       User-Defined Activity : N.A.
+*
+*       Activity File: N.A.
+*
+*       Hierarchical Global Activity: N.A.
+*
+*       Global Activity: N.A.
+*
+*       Sequential Element Activity: 0.200000
+*
+*       Primary Input Activity: 0.200000
+*
+*       Default icg ratio: N.A.
+*
+*       Global Comb ClockGate Ratio: N.A.
+*
+*	Power Units = 1mW
+*
+*	Time Units = 1e-09 secs 
+*
+*       report_power -outfile /home/IC/Viterbi_Decoder-main/spec_v2/physical_design_macro_min/path_metric_bank/reports/report_power.rpt
+*
+-----------------------------------------------------------------------------------------
+
+
+Total Power 
+-----------------------------------------------------------------------------------------
+Total Internal Power:        0.10480180 	   85.4517%
+Total Switching Power:       0.01781622 	   14.5267%
+Total Leakage Power:         0.00002644 	    0.0216%
+Total Power:                 0.12264445 
+-----------------------------------------------------------------------------------------
+
+
+Group                           Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+Sequential                       0.09616    0.008438   1.975e-05      0.1046        85.3 
+Macro                                  0           0           0           0           0 
+IO                                     0           0           0           0           0 
+Combinational                   0.008643    0.009378   6.683e-06     0.01803        14.7 
+Clock (Combinational)                  0           0           0           0           0 
+Clock (Sequential)                     0           0           0           0           0 
+-----------------------------------------------------------------------------------------
+Total                             0.1048     0.01782   2.644e-05      0.1226         100 
+-----------------------------------------------------------------------------------------
+
+
+Rail                  Voltage   Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+VDD                       1.8     0.1048     0.01782   2.644e-05      0.1226         100 
+
+
+-----------------------------------------------------------------------------------------
+*	Power Distribution Summary: 
+*                Highest Average Power:             o_pm_b_reg[1] (DFFX1):          0.01078 
+*                Highest Leakage Power:             o_pm_b_reg[0] (DFFX1):        1.979e-06 
+*          Total Cap:      2.71899e-13 F
+*          Total instances in design:    30
+*          Total instances in design with no power:     0
+*          Total instances in design with no activity:     0
+*          Total Fillers and Decap:     0
+-----------------------------------------------------------------------------------------
+

@@ -1,0 +1,143 @@
+[Bắt đầu] TC07 | RUN=vplan01 | DUT=add_compare_select_unit | WAVE=1 | DETAIL=1
+[Thư mục] /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/work/vplan01/TC07
+TOOL:	xrun(64)	24.09-s013: Started on Dec 16, 2026 at 16:44:49 +07
+xrun(64): 24.09-s013: (c) Copyright 1995-2025 Cadence Design Systems, Inc.
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/viterbi_top.v
+	module worklib.viterbi_top:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/frame_survivor_bank.v
+	module worklib.frame_survivor_bank:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/viterbi_controller.v
+	module worklib.viterbi_controller:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/path_metric_bank.v
+	module worklib.path_metric_bank:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/add_compare_select_unit.v
+	module worklib.add_compare_select_unit:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/traceback_unit.v
+	module worklib.traceback_unit:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb/viterbi_tb_if.sv
+	interface worklib.viterbi_tb_if:sv
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb/test_case/TC07_acs.sv
+	module worklib.tb_acs:sv
+		errors: 0, warnings: 0
+xmvlog: *W,SPDUSD: Include directory /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb/test_case given but not used.
+	Total errors/warnings found outside modules and primitives:
+		errors: 0, warnings: 1
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		tb_acs
+
+	Extracting FSMs for coverage:
+		worklib.add_compare_select_unit
+	Total FSMs extracted = 0
+	Building instance overlay tables: .................... Done
+	Enabling instrumentation for coverage types: block expression FSM
+	Generating native compiled code:
+		worklib.tb_acs:sv <0x62031b3f>
+			streams:  20, words: 36586
+		worklib.add_compare_select_unit:v <0x6146ab08>
+			streams:  14, words:  8049
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 2       2
+		Registers:              95      95
+		Scalar wires:            9       -
+		Vectored wires:         13       -
+		Initial blocks:          3       3
+		Cont. assignments:      14      17
+		Pseudo assignments:      5       -
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_acs:sv
+Loading snapshot worklib.tb_acs:sv .................... Done
+xcelium> source /Cadence/XCELIUM2409/tools/xcelium/files/xmsimrc
+xcelium> # Ghi tín hiệu testbench và các cấp bên dưới vào cơ sở dữ liệu SHM.
+xcelium> database -open waves -into $::env(VITERBI_WAVE_DB) -default
+Created default SHM database waves
+xcelium> probe -create $::env(VITERBI_TB_TOP) -depth all -all -database waves
+Created probe 1
+xcelium> run
+[Định thời] add_compare_select_unit, đối chiếu 41 mốc từ T-2 đến T38.
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b         -2x000xxxxx110xxxxx
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b         -1x000xxxxx110xxxxx
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b          00000000021100x0xx
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b          12010110201102x2xx
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b          21001101111101x1xx
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b          31011011111101x1xx
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b          420001102001021211
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b          500100000201003030
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b          630010111101232321
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b          730111011101232321
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b          820000000200225230
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b          930101102000243330
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b         1010011011100014130
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b         1110110111100014130
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b         1221000111100232321
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b         1321101011100232321
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b         1411011102000351311
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b         1530110000200333330
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b         1620000000200223230
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b         1711101102000241311
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b         1830011011100234330
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b         1930110111100234330
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b         2030000111100234330
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b         2130101011100234330
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b         2230011102000133330
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b         2310110000200115130
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b         2430000111100344330
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b         2530101011100344330
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b         2611011102000351311
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b         2730110000200333330
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b         2811001102000351311
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b         2911001102000351311
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b         3011001102000351311
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b         3111001102000351311
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b         3211001102000351311
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b         3311001102000351311
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b         3411001102000351311
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b         3530001102001351311
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b         3620001102011021211
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b         3720001102011021211
+[T%0d] o_pm_min=%b o_dec=%b u=%b p=%b err_g111=%b err_g101=%b bm_one=%b bm_a=%b bm_b=%b first_pair=%b force_dec0=%b pm_a_init=%b sum_a=%b sum_b=%b pm_sum_a=%b pm_sum_b=%b cmp_pm=%b         3820001102011021211
+[Định thời] Khớp 41/41 mốc từ T-2 đến T38.
+[TC07] Đúng 2048/2048 tổ hợp đầu vào của ACS.
+[DUT] TC07 | 10980 phép kiểm tra đúng
+Simulation complete via $finish(1) at time 2253 NS + 0
+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb/test_case/TC07_acs.sv:200         $finish;
+xcelium> exit
+
+coverage setup:
+  workdir  :  /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/unit/TC07
+  dutinst  :  tb_acs.dut(add_compare_select_unit)
+  scope    :  scope
+  testname :  TC07
+
+coverage files:
+  model(design data) :  /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/unit/TC07/scope/icc_7fdfdfc2_00000000.ucm
+  data               :  /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/unit/TC07/scope/TC07/icc_7fdfdfc2_00000000.ucd
+TOOL:	xrun(64)	24.09-s013: Exiting on Dec 16, 2026 at 16:44:50 +07  (total: 00:00:01)
+[Xcelium] Đã kết thúc mô phỏng.
+[Dạng sóng] /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/wave/vplan01/TC07.shm
+[Coverage] /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/unit/TC07/scope/TC07
+*I,imc.tool.cov.version.diff: "There is a difference between the IMC tool version 23.09 and the coverage version 24.09-s013"
+IMC(64): 23.09-s002: (c) Copyright 1995-2024 Cadence Design Systems Inc - Simulator version: command - Coverage engine version: 24.09-s013
+Starting batch mode
+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/unit/TC07/scope/TC07
+report
+*I,RUNLD: Successfully loaded run /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/unit/TC07/scope/TC07.
+*W,REPDEP: This is a legacy report and no future enhancement is planned for this report. It is recommended that you use the 'report_metrics' command and generate a dynamic report.
+*W,REPDEP: This is a legacy report and no future enhancement is planned for this report. It is recommended that you use the 'report_metrics' command and generate a dynamic report.
+VITERBI_IMC_REPORTS_OK
+[IMC] Đã ghi đủ hai báo cáo.
+[Tổng hợp] /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/reports/TC07/summary.txt
+[Chi tiết] /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/reports/TC07/detail.txt
+[Nhật ký] /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/log/vplan01/TC07.log
+[PASS] TC07 | RUN=vplan01 | Đã kiểm tra DUT và có dữ liệu coverage.

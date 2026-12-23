@@ -1,0 +1,89 @@
+Coverage Report by file with details
+
+=================================================================================
+=== File: C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v
+=================================================================================
+Expression Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Expression Terms            12        12         0    100.00
+
+================================Expression Details================================
+
+Expression Coverage for file C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v --
+
+-----------Focused Expression View (Bimodal)------------
+Line       16 Item    1  ((i_pair[1] ^ u) ^ p)
+Expression totals: 3 of 3 input terms covered = 100.00%
+
+-----------Focused Expression View (Bimodal)------------
+Line       17 Item    1  (i_pair[0] ^ u)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+-----------Focused Expression View (Bimodal)------------
+Line       20 Item    1  (err_g111 ^ err_g101)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       24 Item    1  (i_count == 0)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       25 Item    1  (i_count < 2)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       34 Item    1  (pm_sum_a > pm_sum_b)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       35 Item    1  (~force_dec0 & cmp_pm)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+
+
+=================================================================================
+=== File: C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v
+=================================================================================
+Expression Coverage:
+    Enabled Coverage            Active   Covered    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    FEC Expression Terms            14        14         0    100.00
+
+================================Expression Details================================
+
+Expression Coverage for file C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v --
+
+----------------Focused Expression View-----------------
+Line       26 Item    1  ((o_count == 7) && (o_phase == 0))
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       28 Item    1  ((rstn && (state == 0)) && i_start_enable)
+Expression totals: 3 of 3 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       31 Item    1  (((state == 1) && (o_phase == 3)) && (o_count != 7))
+Expression totals: 3 of 3 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       33 Item    1  (state == 1)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       34 Item    1  ((state == 1) && (o_count >= 2))
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       35 Item    1  ((state == 1) && last_pm)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       36 Item    1  (state == 2)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+
+
+
+Total Coverage By File (code coverage only, filtered view): 100.00%
+

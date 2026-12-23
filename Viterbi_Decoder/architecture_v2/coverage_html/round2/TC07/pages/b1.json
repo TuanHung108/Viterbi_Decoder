@@ -1,0 +1,38 @@
+var g_data = {
+b2:[{dummy:0},
+{anchor:'cvg4',items:[{z:'    wire [1:0] pm_a_init = first_pair ? 2\'b00 : i_pm_a;',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v',l:'26',c:'G',p:'100.00'}
+,{cr:'c',t:'I',z:'    wire [1:0] pm_a_init = first_pair ? 2\'b00 : i_pm_a;',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v',l:'26',h:'68',c:'g'}
+,{cr:'c',t:'E',z:'    wire [1:0] pm_a_init = first_pair ? 2\'b00 : i_pm_a;',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v',l:'26',h:'456',c:'g'}
+]},
+{anchor:'cvg5',items:[{z:'    wire [1:0] pm_sum_a = sum_a[2] ? 2\'b11 : sum_a[1:0];',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v',l:'31',c:'G',p:'100.00'}
+,{cr:'c',t:'I',z:'    wire [1:0] pm_sum_a = sum_a[2] ? 2\'b11 : sum_a[1:0];',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v',l:'31',h:'122',c:'g'}
+,{cr:'c',t:'E',z:'    wire [1:0] pm_sum_a = sum_a[2] ? 2\'b11 : sum_a[1:0];',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v',l:'31',h:'487',c:'g'}
+]},
+{anchor:'cvg6',items:[{z:'    wire [1:0] pm_sum_b = sum_b[2] ? 2\'b11 : sum_b[1:0];',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v',l:'32',c:'G',p:'100.00'}
+,{cr:'c',t:'I',z:'    wire [1:0] pm_sum_b = sum_b[2] ? 2\'b11 : sum_b[1:0];',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v',l:'32',h:'519',c:'g'}
+,{cr:'c',t:'E',z:'    wire [1:0] pm_sum_b = sum_b[2] ? 2\'b11 : sum_b[1:0];',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v',l:'32',h:'1696',c:'g'}
+]},
+{anchor:'cvg7',items:[{z:'    assign o_pm_min = o_dec ? pm_sum_b : pm_sum_a;',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v',l:'36',c:'G',p:'100.00'}
+,{cr:'c',t:'I',z:'    assign o_pm_min = o_dec ? pm_sum_b : pm_sum_a;',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v',l:'36',h:'904',c:'g'}
+,{cr:'c',t:'E',z:'    assign o_pm_min = o_dec ? pm_sum_b : pm_sum_a;',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v',l:'36',h:'1774',c:'g'}
+]}],
+b3:[{dummy:0},
+{anchor:'cvg4',items:[{z:'    wire [1:0] pm_a_init = first_pair ? 2\'b00 : i_pm_a;',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v',l:'26',c:'G',p:'100.00'}
+,{cr:'c',t:'I',z:'    wire [1:0] pm_a_init = first_pair ? 2\'b00 : i_pm_a;',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v',l:'26',h:'68',c:'g'}
+,{cr:'c',t:'E',z:'    wire [1:0] pm_a_init = first_pair ? 2\'b00 : i_pm_a;',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v',l:'26',h:'456',c:'g'}
+]},
+{anchor:'cvg5',items:[{z:'    wire [1:0] pm_sum_a = sum_a[2] ? 2\'b11 : sum_a[1:0];',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v',l:'31',c:'G',p:'100.00'}
+,{cr:'c',t:'I',z:'    wire [1:0] pm_sum_a = sum_a[2] ? 2\'b11 : sum_a[1:0];',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v',l:'31',h:'122',c:'g'}
+,{cr:'c',t:'E',z:'    wire [1:0] pm_sum_a = sum_a[2] ? 2\'b11 : sum_a[1:0];',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v',l:'31',h:'487',c:'g'}
+]},
+{anchor:'cvg6',items:[{z:'    wire [1:0] pm_sum_b = sum_b[2] ? 2\'b11 : sum_b[1:0];',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v',l:'32',c:'G',p:'100.00'}
+,{cr:'c',t:'I',z:'    wire [1:0] pm_sum_b = sum_b[2] ? 2\'b11 : sum_b[1:0];',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v',l:'32',h:'519',c:'g'}
+,{cr:'c',t:'E',z:'    wire [1:0] pm_sum_b = sum_b[2] ? 2\'b11 : sum_b[1:0];',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v',l:'32',h:'1696',c:'g'}
+]},
+{anchor:'cvg7',items:[{z:'    assign o_pm_min = o_dec ? pm_sum_b : pm_sum_a;',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v',l:'36',c:'G',p:'100.00'}
+,{cr:'c',t:'I',z:'    assign o_pm_min = o_dec ? pm_sum_b : pm_sum_a;',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v',l:'36',h:'904',c:'g'}
+,{cr:'c',t:'E',z:'    assign o_pm_min = o_dec ? pm_sum_b : pm_sum_a;',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v',l:'36',h:'1774',c:'g'}
+]}],
+dummyEnd:0
+};
+processBranchesData(g_data);

@@ -1,0 +1,43 @@
+Coverage Report by file with details
+
+=================================================================================
+=== File: C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v
+=================================================================================
+Branch Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Branches                         8         8         0    100.00
+
+================================Branch Details================================
+
+Branch Coverage for file C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/add_compare_select_unit.v --
+
+------------------------------------IF Branch------------------------------------
+    26                                       524     Count coming in to IF
+    26              1                         68         wire [1:0] pm_a_init = first_pair ? 2'b00 : i_pm_a;
+    26              2                        456         wire [1:0] pm_a_init = first_pair ? 2'b00 : i_pm_a;
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    31                                       609     Count coming in to IF
+    31              1                        122         wire [1:0] pm_sum_a = sum_a[2] ? 2'b11 : sum_a[1:0];
+    31              2                        487         wire [1:0] pm_sum_a = sum_a[2] ? 2'b11 : sum_a[1:0];
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    32                                      2215     Count coming in to IF
+    32              1                        519         wire [1:0] pm_sum_b = sum_b[2] ? 2'b11 : sum_b[1:0];
+    32              2                       1696         wire [1:0] pm_sum_b = sum_b[2] ? 2'b11 : sum_b[1:0];
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    36                                      2678     Count coming in to IF
+    36              1                        904         assign o_pm_min = o_dec ? pm_sum_b : pm_sum_a;
+    36              2                       1774         assign o_pm_min = o_dec ? pm_sum_b : pm_sum_a;
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+
+
+Total Coverage By File (code coverage only, filtered view): 100.00%
+

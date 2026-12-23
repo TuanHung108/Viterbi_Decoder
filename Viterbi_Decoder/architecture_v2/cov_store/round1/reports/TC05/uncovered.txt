@@ -1,0 +1,23 @@
+Coverage Report by file with details
+
+=================================================================================
+=== File: C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v
+=================================================================================
+Branch Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Branches                        24        23         1     95.83
+
+================================Branch Details================================
+
+Branch Coverage for file C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v --
+
+------------------------------------CASE Branch------------------------------------
+                                         ***0***     All False Count
+Branch totals: 4 hits of 5 branches = 80.00%
+
+
+
+
+Total Coverage By File (code coverage only, filtered view): 95.83%
+

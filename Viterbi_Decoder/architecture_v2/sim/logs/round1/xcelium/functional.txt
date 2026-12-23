@@ -1,0 +1,18 @@
+KIỂM THỬ CHỨC NĂNG TRÊN XCELIUM  |  Thư mục round1  |  RUN gốc vplan01
+
+ID     Kết quả Số check     Khung    Mốc   Phạm vi
+TC01   PASS           1025      1025        -   Giải mã dữ liệu từ file
+TC02   PASS          38012        41        -   Giao tiếp và reset
+TC03   PASS            740         1    41/41   Định thời Top
+TC04   PASS            494         -    41/41   Bộ điều khiển
+TC05   PASS            294         -    41/41   Bộ nhớ khung và quyết định
+TC06   PASS            256         -    41/41   Các thanh ghi path metric
+TC07   PASS          10980         -    41/41   Khối ACS
+TC08   PASS            300         -    41/41   Khối truy vết
+TC09   PASS            736         1        -   Nhánh mặc định (có force)
+
+TC01–TC08 đạt 8/8 bài. TC09 là bài bổ sung, kết quả PASS.
+Có 9/9 log. Tổng số phép kiểm tra của các bài PASS, kể cả TC09 nếu đạt, là 52837.
+Dấu - ở cột Khung hoặc Mốc nghĩa là bài này không báo số đếm tương ứng.
+Mỗi kết quả lấy từ file TCxx.log cùng thư mục. TC09 dùng force để thử nhánh mặc định.
+Một số log cũ còn chuỗi định dạng [T%0d]. Xem SHM khi cần đọc từng chu kỳ.

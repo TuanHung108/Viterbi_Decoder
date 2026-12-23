@@ -1,0 +1,17 @@
+QuestaSim | with_defaults | +cover=bcefs
+
+statement
+Đối chiếu statement.txt và HTML.
+
+branch
+Đối chiếu branch.txt và HTML.
+
+fsm
+Đối chiếu fsm.txt và HTML.
+
+condition
+Đối chiếu condition.txt và HTML.
+
+expression
+Đối chiếu expression.txt và HTML.
+

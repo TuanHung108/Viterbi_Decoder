@@ -1,0 +1,144 @@
+[Bắt đầu] TC06 | RUN=vplan01 | DUT=path_metric_bank | WAVE=1 | DETAIL=1
+[Thư mục] /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/work/vplan01/TC06
+TOOL:	xrun(64)	24.09-s013: Started on Dec 16, 2026 at 16:44:41 +07
+xrun(64): 24.09-s013: (c) Copyright 1995-2025 Cadence Design Systems, Inc.
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/viterbi_top.v
+	module worklib.viterbi_top:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/frame_survivor_bank.v
+	module worklib.frame_survivor_bank:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/viterbi_controller.v
+	module worklib.viterbi_controller:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/path_metric_bank.v
+	module worklib.path_metric_bank:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/add_compare_select_unit.v
+	module worklib.add_compare_select_unit:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/traceback_unit.v
+	module worklib.traceback_unit:v
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb/viterbi_tb_if.sv
+	interface worklib.viterbi_tb_if:sv
+		errors: 0, warnings: 0
+file: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb/test_case/TC06_metric_bank.sv
+	module worklib.tb_metric_bank:sv
+		errors: 0, warnings: 0
+xmvlog: *W,SPDUSD: Include directory /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb/test_case given but not used.
+	Total errors/warnings found outside modules and primitives:
+		errors: 0, warnings: 1
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		tb_metric_bank
+
+	Extracting FSMs for coverage:
+		worklib.path_metric_bank
+	Total FSMs extracted = 0
+	Building instance overlay tables: .................... Done
+	Enabling instrumentation for coverage types: block expression FSM
+	Generating native compiled code:
+		worklib.tb_metric_bank:sv <0x77fe3789>
+			streams:  14, words: 22646
+		worklib.path_metric_bank:v <0x507db87a>
+			streams:   5, words:  1964
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                 Instances  Unique
+		Modules:                 2       2
+		Registers:              44      44
+		Scalar wires:            2       -
+		Vectored wires:          4       -
+		Always blocks:           2       2
+		Initial blocks:          3       3
+		Pseudo assignments:      4       -
+		Process Clocks:          1       1
+		Simulation timescale:  1ps
+	Writing initial simulation snapshot: worklib.tb_metric_bank:sv
+Loading snapshot worklib.tb_metric_bank:sv .................... Done
+xcelium> source /Cadence/XCELIUM2409/tools/xcelium/files/xmsimrc
+xcelium> # Ghi tín hiệu testbench và các cấp bên dưới vào cơ sở dữ liệu SHM.
+xcelium> database -open waves -into $::env(VITERBI_WAVE_DB) -default
+Created default SHM database waves
+xcelium> probe -create $::env(VITERBI_TB_TOP) -depth all -all -database waves
+Created probe 1
+xcelium> run
+[Định thời] path_metric_bank, đối chiếu 41 mốc từ T-2 đến T38.
+[T-2] o_pm_a=xx o_pm_b=xx pm_c=xx pm_d=xx pm_temp=xx
+[T-1] o_pm_a=xx o_pm_b=xx pm_c=xx pm_d=xx pm_temp=xx
+[T0] o_pm_a=xx o_pm_b=xx pm_c=xx pm_d=xx pm_temp=xx
+[T1] o_pm_a=xx o_pm_b=xx pm_c=xx pm_d=xx pm_temp=00
+[T2] o_pm_a=xx o_pm_b=xx pm_c=00 pm_d=10 pm_temp=00
+[T3] o_pm_a=xx o_pm_b=xx pm_c=00 pm_d=10 pm_temp=01
+[T4] o_pm_a=00 o_pm_b=01 pm_c=10 pm_d=01 pm_temp=01
+[T5] o_pm_a=00 o_pm_b=01 pm_c=10 pm_d=01 pm_temp=10
+[T6] o_pm_a=10 o_pm_b=01 pm_c=10 pm_d=00 pm_temp=10
+[T7] o_pm_a=10 o_pm_b=01 pm_c=10 pm_d=00 pm_temp=11
+[T8] o_pm_a=10 o_pm_b=11 pm_c=00 pm_d=11 pm_temp=11
+[T9] o_pm_a=10 o_pm_b=11 pm_c=00 pm_d=11 pm_temp=10
+[T10] o_pm_a=00 o_pm_b=11 pm_c=10 pm_d=11 pm_temp=10
+[T11] o_pm_a=00 o_pm_b=11 pm_c=10 pm_d=11 pm_temp=01
+[T12] o_pm_a=10 o_pm_b=01 pm_c=11 pm_d=01 pm_temp=01
+[T13] o_pm_a=10 o_pm_b=01 pm_c=11 pm_d=01 pm_temp=10
+[T14] o_pm_a=11 o_pm_b=01 pm_c=10 pm_d=10 pm_temp=10
+[T15] o_pm_a=11 o_pm_b=01 pm_c=10 pm_d=10 pm_temp=01
+[T16] o_pm_a=10 o_pm_b=01 pm_c=10 pm_d=11 pm_temp=01
+[T17] o_pm_a=10 o_pm_b=01 pm_c=10 pm_d=11 pm_temp=10
+[T18] o_pm_a=10 o_pm_b=11 pm_c=10 pm_d=01 pm_temp=10
+[T19] o_pm_a=10 o_pm_b=11 pm_c=10 pm_d=01 pm_temp=11
+[T20] o_pm_a=10 o_pm_b=11 pm_c=01 pm_d=11 pm_temp=11
+[T21] o_pm_a=10 o_pm_b=11 pm_c=01 pm_d=11 pm_temp=11
+[T22] o_pm_a=01 o_pm_b=11 pm_c=11 pm_d=11 pm_temp=11
+[T23] o_pm_a=01 o_pm_b=11 pm_c=11 pm_d=11 pm_temp=11
+[T24] o_pm_a=11 o_pm_b=11 pm_c=11 pm_d=01 pm_temp=11
+[T25] o_pm_a=11 o_pm_b=11 pm_c=11 pm_d=01 pm_temp=11
+[T26] o_pm_a=11 o_pm_b=01 pm_c=11 pm_d=11 pm_temp=11
+[T27] o_pm_a=11 o_pm_b=01 pm_c=11 pm_d=11 pm_temp=01
+[T28] o_pm_a=11 o_pm_b=01 pm_c=11 pm_d=11 pm_temp=01
+[T29] o_pm_a=11 o_pm_b=01 pm_c=11 pm_d=11 pm_temp=01
+[T30] o_pm_a=11 o_pm_b=01 pm_c=11 pm_d=11 pm_temp=01
+[T31] o_pm_a=11 o_pm_b=01 pm_c=11 pm_d=11 pm_temp=01
+[T32] o_pm_a=11 o_pm_b=01 pm_c=11 pm_d=11 pm_temp=01
+[T33] o_pm_a=11 o_pm_b=01 pm_c=11 pm_d=11 pm_temp=01
+[T34] o_pm_a=11 o_pm_b=01 pm_c=11 pm_d=11 pm_temp=01
+[T35] o_pm_a=11 o_pm_b=01 pm_c=11 pm_d=11 pm_temp=01
+[T36] o_pm_a=11 o_pm_b=01 pm_c=11 pm_d=11 pm_temp=01
+[T37] o_pm_a=11 o_pm_b=01 pm_c=11 pm_d=11 pm_temp=01
+[T38] o_pm_a=11 o_pm_b=01 pm_c=11 pm_d=11 pm_temp=01
+[Định thời] Khớp 41/41 mốc từ T-2 đến T38.
+[TC06] Đã kiểm tra cả bốn pha khi giữ và khi cập nhật PM.
+[DUT] TC06 | 256 phép kiểm tra đúng
+Simulation complete via $finish(1) at time 243500 PS + 0
+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/tb/test_case/TC06_metric_bank.sv:155         $finish;
+xcelium> exit
+
+coverage setup:
+  workdir  :  /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/unit/TC06
+  dutinst  :  tb_metric_bank.dut(path_metric_bank)
+  scope    :  scope
+  testname :  TC06
+
+coverage files:
+  model(design data) :  /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/unit/TC06/scope/icc_6d5b5273_00000000.ucm
+  data               :  /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/unit/TC06/scope/TC06/icc_6d5b5273_00000000.ucd
+TOOL:	xrun(64)	24.09-s013: Exiting on Dec 16, 2026 at 16:44:42 +07  (total: 00:00:01)
+[Xcelium] Đã kết thúc mô phỏng.
+[Dạng sóng] /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/wave/vplan01/TC06.shm
+[Coverage] /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/unit/TC06/scope/TC06
+*I,imc.tool.cov.version.diff: "There is a difference between the IMC tool version 23.09 and the coverage version 24.09-s013"
+IMC(64): 23.09-s002: (c) Copyright 1995-2024 Cadence Design Systems Inc - Simulator version: command - Coverage engine version: 24.09-s013
+Starting batch mode
+/home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/unit/TC06/scope/TC06
+report
+*I,RUNLD: Successfully loaded run /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/unit/TC06/scope/TC06.
+*W,REPDEP: This is a legacy report and no future enhancement is planned for this report. It is recommended that you use the 'report_metrics' command and generate a dynamic report.
+*W,REPDEP: This is a legacy report and no future enhancement is planned for this report. It is recommended that you use the 'report_metrics' command and generate a dynamic report.
+VITERBI_IMC_REPORTS_OK
+[IMC] Đã ghi đủ hai báo cáo.
+[Tổng hợp] /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/reports/TC06/summary.txt
+[Chi tiết] /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/reports/TC06/detail.txt
+[Nhật ký] /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/log/vplan01/TC06.log
+[PASS] TC06 | RUN=vplan01 | Đã kiểm tra DUT và có dữ liệu coverage.

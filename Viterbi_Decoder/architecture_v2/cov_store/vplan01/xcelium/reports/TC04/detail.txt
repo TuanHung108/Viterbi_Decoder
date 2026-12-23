@@ -1,0 +1,418 @@
+<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+<> User: tdung_k68
+
+Host: edabk
+
+Report date: Wed 16 Dec 2026 16:44:33 +07
+
+Report options: -detail -metrics all -out /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/reports/TC04/.tmp.3KoGAjsm/detail.txt -inst *... -all
+
+Coverage database path: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/unit/TC04/scope/TC04
+
+Coverage model files: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/unit/TC04/scope/icc_3d971bd0_00000000.ucm
+
+Coverage data files: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/coverage/vplan01/unit/TC04/scope/TC04/icc_3d971bd0_00000000.ucd
+
+CCF files:  /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/sim/scripts/coverage.ccf
+    // Giữ các nhánh mặc định và nhánh ngầm trong phép đo.
+    set_branch_scoring
+    set_statement_scoring
+    set_assign_scoring
+    set_expr_coverable_operators -all -event_or
+    set_expr_coverable_statements -all
+    set_fsm_scoring -hold_transition on
+    set_fsm_reset_scoring
+    set_fsm_arc_scoring
+
+
+Coverage database date: Wed 16 Dec 2026 16:44:27 +07
+
+*** There were no refinement files applied ***
+
+ <>
+<><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+
+Coverage Table Legend
+---------------------
+  EXCL       excluded using refinement rule
+  P-EXCL     excluded from parent
+  U-EXCL     excluded and unreachable by IEV
+  T-EXCL     excluded from type
+  S-EXCL     smart excluded using refinement rule
+  EXCL(S)    smart indirect excluded
+  EMPTY      all children are excluded
+  CONST      marked constant during simulation
+  IGN        marked ignored during simulation
+  UNG        marked ungradeable during simulation
+  DES        marked deselected during simulation
+  UNR        marked unreachable by IEV
+  UNG-Expr   expression marked ungradeable during simulation
+  UNG-Toggle toggle marked ungradeable during simulation
+
+
+Covered+Uncovered+Excluded+UNR Block Detail Report, Instance Based
+==================================================================
+
+Instance name: viterbi_controller
+Type name: viterbi_controller
+File name: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/viterbi_controller.v
+Number of covered blocks: 21 of 22
+Number of uncovered blocks: 1 of 22
+Number of excluded blocks: 0
+Number of unreachable blocks: 0
+Number of covered branches: 13 of 14
+Number of uncovered branches: 1 of 14
+Number of excluded branches: 0
+Number of unreachable branches: 0
+Number of covered statements: 28 of 29
+Number of uncovered statements: 1 of 29
+Number of excluded statements: 0
+Number of unreachable statements: 0
+
+Count  Block #Stmt Line  Kind                 Origin Source Code                    
+------------------------------------------------------------------------------------
+1      1     1     24    code block           24     wire last_pm = (o_count == 3'd7) && (o_phase == 2'd0); 
+1      2     1     25    code block           25     assign o_accept = rstn && (state == IDLE) && i_start_enable; 
+1      3     1     26    code block           26     assign o_load_pair = (state == CAL_PM) && (o_phase == 2'd3) && (o_count != 3'd7); 
+1      4     1     27    code block           27     assign o_update_pm = (state == CAL_PM); 
+1      5     1     28    code block           28     assign o_wr_enable = (state == CAL_PM) && (o_count >= 3'd2); 
+1      6     1     29    code block           29     assign o_init_trace = (state == CAL_PM) && last_pm; 
+1      7     1     30    code block           30     assign o_trace_en = (state == TRACEBACK); 
+1      8     1     32    code block           32     always @(posedge clk or negedge rstn) begin 
+1      9     4     33    true part of    *    33     if (!rstn) begin               
+1      10    2     38    false part of   *    33     end else begin                 
+1      11    1     41    a case item of  *    40     IDLE: begin                    
+1      12    3     42    true part of    *    42     if (i_start_enable) begin      
+1      13    0     42    implicit else   *    42     if (i_start_enable) begin      
+1      14    1     48    a case item of  *    40     CAL_PM: begin                  
+1      15    1     49    true part of    *    49     if (last_pm) begin             
+1      16    1     52    false part of   *    49     end else if (o_phase == 2'd3) begin 
+1      17    2     52    true part of    *    52     end else if (o_phase == 2'd3) begin 
+1      18    1     55    false part of   *    52     end else begin                 
+1      19    1     59    a case item of  *    40     TRACEBACK: begin               
+1      20    2     60    true part of    *    60     if (o_count == 3'd0) begin     
+1      21    1     63    false part of   *    60     end else begin                 
+0      22    1     67    a case item of  *    40     default: state <= IDLE;        
+
+(*) indicates a branch
+
+Covered+Uncovered+Excluded+UNR Expression Detail Report, Instance Based
+=======================================================================
+
+Expression coverage Table Legend
+---------------------
+  -      don't care
+  e      event for event-or expressions
+  O (odd), E (even), B (both), X (not scored),
+         I (marked ignore) for parity trees
+  Y (covered), N (not covered), C (constant), 
+  P (one or more inputs for this bit have been padded) for vector scoring, 
+  d=== , b=== shows which bit differs in vector scoring 
+  rval   Resulting value of the expression for coverage purposes given
+         the input values
+  <-n->  Shows the n-th term composition
+
+
+Instance name: viterbi_controller
+Type name: viterbi_controller
+File name: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/viterbi_controller.v
+Number of covered expressions: 45 of 45
+Number of uncovered expressions: 0 of 45
+Number of excluded expressions: 0
+Number of unreachable expressions: 0
+
+index  | grade         | line   | expression                                         
+-------------------------------------------------------------------------------------
+1.1    | 100.00% (3/3) | 24     | (o_count == 3'd7) && (o_phase == 2'd0)             
+1.2    | 100.00% (2/2) | 24     | (o_count == 3'd7)                                  
+2.1    | 100.00% (4/4) | 25     | (rstn && (state == IDLE)) && i_start_enable        
+2.2    | 100.00% (2/2) | 25     | (state == IDLE)                                    
+3.1    | 100.00% (4/4) | 26     | ((state == CAL_PM) && (o_phase == 2'd3)) && (o_count != 3'd7) 
+3.2    | 100.00% (2/2) | 26     | (state == CAL_PM)                                  
+3.3    | 100.00% (2/2) | 26     | (o_phase == 2'd3)                                  
+3.4    | 100.00% (2/2) | 26     | (o_count != 3'd7)                                  
+4.1    | 100.00% (2/2) | 27     | state == CAL_PM                                    
+5.1    | 100.00% (3/3) | 28     | (state == CAL_PM) && (o_count >= 3'd2)             
+5.2    | 100.00% (2/2) | 28     | (state == CAL_PM)                                  
+5.3    | 100.00% (2/2) | 28     | (o_count >= 3'd2)                                  
+6.1    | 100.00% (3/3) | 29     | (state == CAL_PM) && last_pm                       
+6.2    | 100.00% (2/2) | 29     | (state == CAL_PM)                                  
+7.1    | 100.00% (2/2) | 30     | state == TRACEBACK                                 
+8.1    | 100.00% (2/2) | 32     | posedge clk or negedge rstn                        
+9.1    | 100.00% (2/2) | 33     | ! rstn                                             
+10.1   | 100.00% (2/2) | 52     | o_phase == 2'd3                                    
+11.1   | 100.00% (2/2) | 60     | o_count == 3'd0                                    
+
+index: 1.1 grade: 100.00% (3/3) line: 24 source: wire last_pm = (o_count == 3'd7) && (o_phase == 2'd0);
+
+(o_count == 3'd7) && (o_phase == 2'd0)
+<-------1------->     <--2-->
+
+index     | hit   | rval | <1> <2> 
+-----------------------------------
+1.1.1     | 1     | 1    | 1   0   
+1.1.2     | 1     | 0    | -   1   
+1.1.3     | 1     | 0    | 0   -   
+
+index: 1.2 grade: 100.00% (2/2) line: 24 source: wire last_pm = (o_count == 3'd7) && (o_phase == 2'd0);
+
+(o_count == 3'd7)
+ <--4-->    <5->
+
+index     | hit   | <4>   <5>   
+-------------------------------- '=='
+1.2.1     | 1     | lhs == rhs  
+1.2.2     | 1     | lhs != rhs  
+
+index: 2.1 grade: 100.00% (4/4) line: 25 source: assign o_accept = rstn && (state == IDLE) && i_start_enable;
+
+(rstn && (state == IDLE)) && i_start_enable
+ <1->    <------2------>     <-----3------>
+
+index     | hit   | <1> <2> <3> 
+-------------------------------- '&&'
+2.1.1     | 1     | 0   -   -   
+2.1.2     | 1     | -   0   -   
+2.1.3     | 1     | -   -   0   
+2.1.4     | 1     | 1   1   1   
+
+index: 2.2 grade: 100.00% (2/2) line: 25 source: assign o_accept = rstn && (state == IDLE) && i_start_enable;
+
+(state == IDLE)
+ <-4->    <5->
+
+index     | hit   | <4>   <5>   
+-------------------------------- '=='
+2.2.1     | 1     | lhs == rhs  
+2.2.2     | 1     | lhs != rhs  
+
+index: 3.1 grade: 100.00% (4/4) line: 26 source: assign o_load_pair = (state == CAL_PM) && (o_phase == 2'd3) && (o_count != 3'd7);
+
+((state == CAL_PM) && (o_phase == 2'd3)) && (o_count != 3'd7)
+ <-------1------->    <-------2------->     <-------3------->
+
+index     | hit   | <1> <2> <3> 
+-------------------------------- '&&'
+3.1.1     | 1     | 0   -   -   
+3.1.2     | 1     | -   0   -   
+3.1.3     | 1     | -   -   0   
+3.1.4     | 1     | 1   1   1   
+
+index: 3.2 grade: 100.00% (2/2) line: 26 source: assign o_load_pair = (state == CAL_PM) && (o_phase == 2'd3) && (o_count != 3'd7);
+
+(state == CAL_PM)
+ <-4->    <-5-->
+
+index     | hit   | <4>   <5>   
+-------------------------------- '=='
+3.2.1     | 1     | lhs == rhs  
+3.2.2     | 1     | lhs != rhs  
+
+index: 3.3 grade: 100.00% (2/2) line: 26 source: assign o_load_pair = (state == CAL_PM) && (o_phase == 2'd3) && (o_count != 3'd7);
+
+(o_phase == 2'd3)
+ <--6-->    <7->
+
+index     | hit   | <6>   <7>   
+-------------------------------- '=='
+3.3.1     | 1     | lhs == rhs  
+3.3.2     | 1     | lhs != rhs  
+
+index: 3.4 grade: 100.00% (2/2) line: 26 source: assign o_load_pair = (state == CAL_PM) && (o_phase == 2'd3) && (o_count != 3'd7);
+
+(o_count != 3'd7)
+ <--8-->    <9->
+
+index     | hit   | <8>   <9>   
+-------------------------------- '!='
+3.4.1     | 1     | lhs == rhs  
+3.4.2     | 1     | lhs != rhs  
+
+index: 4.1 grade: 100.00% (2/2) line: 27 source: assign o_update_pm = (state == CAL_PM);
+
+state == CAL_PM
+<-1->    <-2-->
+
+index     | hit   | <1>   <2>   
+-------------------------------- '=='
+4.1.1     | 1     | lhs == rhs  
+4.1.2     | 1     | lhs != rhs  
+
+index: 5.1 grade: 100.00% (3/3) line: 28 source: assign o_wr_enable = (state == CAL_PM) && (o_count >= 3'd2);
+
+(state == CAL_PM) && (o_count >= 3'd2)
+<-------1------->    <-------2------->
+
+index     | hit   | <1> <2> 
+---------------------------- '&&'
+5.1.1     | 1     | 0   -   
+5.1.2     | 1     | -   0   
+5.1.3     | 1     | 1   1   
+
+index: 5.2 grade: 100.00% (2/2) line: 28 source: assign o_wr_enable = (state == CAL_PM) && (o_count >= 3'd2);
+
+(state == CAL_PM)
+ <-3->    <-4-->
+
+index     | hit   | <3>   <4>   
+-------------------------------- '=='
+5.2.1     | 1     | lhs == rhs  
+5.2.2     | 1     | lhs != rhs  
+
+index: 5.3 grade: 100.00% (2/2) line: 28 source: assign o_wr_enable = (state == CAL_PM) && (o_count >= 3'd2);
+
+(o_count >= 3'd2)
+ <--5-->    <6->
+
+index     | hit   | <5>   <6>   
+-------------------------------- '>='
+5.3.1     | 1     | lhs < rhs   
+5.3.2     | 1     | lhs >= rhs  
+
+index: 6.1 grade: 100.00% (3/3) line: 29 source: assign o_init_trace = (state == CAL_PM) && last_pm;
+
+(state == CAL_PM) && last_pm
+<-------1------->    <--2-->
+
+index     | hit   | <1> <2> 
+---------------------------- '&&'
+6.1.1     | 1     | 0   -   
+6.1.2     | 1     | -   0   
+6.1.3     | 1     | 1   1   
+
+index: 6.2 grade: 100.00% (2/2) line: 29 source: assign o_init_trace = (state == CAL_PM) && last_pm;
+
+(state == CAL_PM)
+ <-3->    <-4-->
+
+index     | hit   | <3>   <4>   
+-------------------------------- '=='
+6.2.1     | 1     | lhs == rhs  
+6.2.2     | 1     | lhs != rhs  
+
+index: 7.1 grade: 100.00% (2/2) line: 30 source: assign o_trace_en = (state == TRACEBACK);
+
+state == TRACEBACK
+<-1->    <---2--->
+
+index     | hit   | <1>   <2>   
+-------------------------------- '=='
+7.1.1     | 1     | lhs == rhs  
+7.1.2     | 1     | lhs != rhs  
+
+index: 8.1 grade: 100.00% (2/2) line: 32 source: always @(posedge clk or negedge rstn) begin
+
+posedge clk or negedge rstn
+<----1---->    <----2----->
+
+index     | hit   | <1> <2> 
+---------------------------- 'or'
+8.1.1     | 1     | e   -   
+8.1.2     | 1     | -   e   
+
+index: 9.1 grade: 100.00% (2/2) line: 33 source: if (!rstn) begin
+
+! rstn
+  <1->
+
+index     | hit   | <1> 
+------------------------ '!'
+9.1.1     | 1     | 1   
+9.1.2     | 1     | 0   
+
+index: 10.1 grade: 100.00% (2/2) line: 52 source: end else if (o_phase == 2'd3) begin
+
+o_phase == 2'd3
+<--1-->    <2->
+
+index     | hit   | <1>   <2>   
+-------------------------------- '=='
+10.1.1    | 1     | lhs == rhs  
+10.1.2    | 1     | lhs != rhs  
+
+index: 11.1 grade: 100.00% (2/2) line: 60 source: if (o_count == 3'd0) begin
+
+o_count == 3'd0
+<--1-->    <2->
+
+index     | hit   | <1>   <2>   
+-------------------------------- '=='
+11.1.1    | 1     | lhs == rhs  
+11.1.2    | 1     | lhs != rhs  
+
+
+Covered+Uncovered+Excluded+UNR Toggle Detail Report, Instance Based
+===================================================================
+
+Covered+Uncovered+Excluded+UNR Fsm Detail Report, Instance Based
+================================================================
+
+Instance name: viterbi_controller
+Type name: viterbi_controller
+File name: /home/tdung_k68/Desktop/tuan_hung/Viterbi_Verification_Rev3/rtl/viterbi_controller.v
+State register: state
+Number of covered states: 4 of 4
+Number of uncovered states: 0 of 4
+Number of excluded states: 0
+Number of covered transitions: 6 of 9
+Number of uncovered transitions: 3 of 9
+Number of excluded transitions: 0
+Number of covered arcs: 8 of 11
+Number of uncovered arcs: 3 of 11
+Number of excluded arcs: 0
+
+State Coverage:
+===============
+State                Encoding             Visits 
+-------------------------------------------------
+IDLE                 00                   2      
+CAL_PM               01                   29     
+TRACEBACK            10                   8      
+
+Reset States:
+=============
+Reset State          Visits 
+----------------------------
+IDLE                 1      
+
+Transition Coverage:
+====================
+P-State              N-State              Visits 
+-------------------------------------------------
+IDLE                 CAL_PM               1      
+                     IDLE                 1      
+CAL_PM               TRACEBACK            1      
+                     CAL_PM               28     
+TRACEBACK            IDLE                 1      
+                     TRACEBACK            12     
+
+Arc Coverage:
+=============
+Inputs = ( i_start_enable, last_pm, o_count[2], o_count[1], o_count[0] )
+
+P-State              N-State              Inputs               Visits 
+----------------------------------------------------------------------
+IDLE                 CAL_PM               1----                1      
+                     IDLE                 0----                1      
+CAL_PM               TRACEBACK            -1---                1      
+                     CAL_PM               -0---                28     
+TRACEBACK            IDLE                 --000                1      
+                     TRACEBACK            ----1                4      
+                                          ---1-                4      
+                                          --1--                4      
+
+Reset Transitions:
+==================
+P-State              Reset State          Visits 
+-------------------------------------------------
+IDLE                 IDLE                 0      
+CAL_PM               IDLE                 0      
+TRACEBACK            IDLE                 0      
+
+
+Covered+Uncovered+Excluded+UNR Assertion Detail Report, Instance Based
+======================================================================
+
+Covered+Uncovered+Excluded+UNR CoverGroup Detail Report, Instance Based
+=======================================================================
+

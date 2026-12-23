@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<content>
+    <usage version="1.0.0">
+        <desc>Miscellaneous information</desc>
+    </usage>
+    <tool>
+        <name>Innovus</name>
+        <version>18.10-p002_1</version>
+    </tool>
+    <design>
+        <name>frame_survivor_bank</name>
+        <timestamp>Sun Dec 20 16:09:24 2026</timestamp>
+    </design>
+    <os>
+        <name>Linux</name>
+        <arch>x86_64</arch>
+        <host>IC</host>
+        <user>IC</user>
+    </os>
+</content>

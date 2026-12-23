@@ -1,0 +1,92 @@
+Coverage Report by file with details
+
+=================================================================================
+=== File: C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v
+=================================================================================
+Statement Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Stmts                           20        20         0    100.00
+
+================================Statement Details================================
+
+Statement Coverage for file C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/frame_survivor_bank.v --
+
+    1                                                // Dùng chung các thanh ghi để lưu cặp mã chưa xử lý và quyết định đã tính.
+    2                                                // Cặp mã tiếp theo phải được đọc trước khi các bit tương ứng bị ghi đè.
+    3                                                
+    4                                                module frame_survivor_bank (
+    5                                                    input  wire clk,
+    6                                                    input  wire i_accept,
+    7                                                    input  wire [15:0] i_frame_data,
+    8                                                    input  wire [2:0] i_count,
+    9                                                    input  wire i_load_pair,
+    10                                                   input  wire i_wr_enable,
+    11                                                   input  wire [1:0] i_phase,
+    12                                                   input  wire i_dec,
+    13                                                   output reg [1:0] o_pair,
+    14                                                   output reg [3:0] o_rd_data
+    15                                               );
+    16                                               
+    17                                                   reg [5:0] mem_00, mem_01;
+    18                                                   reg [3:0] mem_10, mem_11;
+    19                                               
+    20                                                   // Lưu 14 bit còn lại của khung vào các thanh ghi dùng chung.
+    21                                                   // Cặp đầu đi thẳng vào o_pair. Chưa cần ghi mem_10.
+    22                                                   // Các bit còn lại sẽ được ghi đủ trước khi truy vết.
+    23              1                         44         always @(posedge clk) begin
+    24                                                       if (i_accept) begin
+    25              1                          2                 mem_00 <= {i_frame_data[11], i_frame_data[9], i_frame_data[7],
+    26                                                                      i_frame_data[5], i_frame_data[3], i_frame_data[1]};
+    27                                               
+    28              1                          2                 mem_01 <= {i_frame_data[10], i_frame_data[8], i_frame_data[6],
+    29                                                                      i_frame_data[4], i_frame_data[2], i_frame_data[0]};
+    30                                                           
+    31              1                          2                 mem_11[3:2] <= i_frame_data[13:12];
+    32                                                       end else if (i_wr_enable) begin
+    33                                                           // Từ bước 3, lần lượt ghi theo thứ tự trạng thái 00, 10, 01, 11.
+    34                                                           case (i_phase)
+    35              1                          7                     2'd0: mem_00 <= {mem_00[4:0], i_dec};
+    36                                                               // Hai bước cuối không cần lưu quyết định của trạng thái 10 và 11.
+    37              1                          4                     2'd1: if (i_count < 3'd6) mem_10 <= {mem_10[2:0], i_dec};
+    38              1                          5                     2'd2: mem_01 <= {mem_01[4:0], i_dec};
+    39              1                          4                     2'd3: if (i_count < 3'd6) mem_11 <= {mem_11[2:0], i_dec};
+    40                                                           endcase
+    41                                                       end
+    42                                                   end
+    43                                               
+    44                                                   // Nhận cặp đầu khi i_accept lên 1. Nạp cặp tiếp theo ở pha 3.
+    45                                                   // Sau khi dịch ở pha 0 và 2, cặp kế tiếp nằm ở đầu mem_00 và mem_01.
+    46              1                         33         always @(posedge clk) begin
+    47                                                       if (i_accept) begin
+    48              1                          2                 o_pair <= i_frame_data[15:14];
+    49                                                       end else if (i_load_pair) begin
+    50                                                           // i_count vẫn chỉ bước hiện tại khi đọc cặp kế tiếp.
+    51                                                           if (i_count == 3'd0)
+    52              1                          1                     o_pair <= mem_11[3:2];
+    53                                                           else
+    54              1                          7                     o_pair <= {mem_00[5], mem_01[5]};
+    55                                                       end
+    56                                                   end
+    57                                               
+    58                                                   // Đọc đủ bốn quyết định ở bước 3–6, hai ở bước 7 và một ở bước 8.
+    59                                                   // mem_00 dịch 6 lần, mem_01 dịch 5 lần, mem_10/11 dịch 4 lần.
+    60                                                   // Vì vậy chỉ số đọc khác nhau giữa các dãy.
+    61              1                         39         always @(*) begin
+    62                                                       case (i_count)
+    63              1                          2                 3'd7: o_rd_data = {mem_00[0], 3'b000};
+    64              1                          5                 3'd6: o_rd_data = {mem_00[1], mem_01[0], 2'b00};
+    65              1                          6                 3'd5: o_rd_data = {mem_00[2], mem_01[1], mem_10[0], mem_11[0]};
+    66              1                          6                 3'd4: o_rd_data = {mem_00[3], mem_01[2], mem_10[1], mem_11[1]};
+    67              1                          6                 3'd3: o_rd_data = {mem_00[4], mem_01[3], mem_10[2], mem_11[2]};
+    68              1                          9                 3'd2: o_rd_data = {mem_00[5], mem_01[4], mem_10[3], mem_11[3]};
+    69              1                          5                 default: o_rd_data = 4'b0000; // Hai bước đầu luôn chọn nhánh A.
+    70                                                       endcase
+    71                                                   end
+    72                                               
+    73                                               endmodule
+
+
+
+Total Coverage By File (code coverage only, filtered view): 100.00%
+

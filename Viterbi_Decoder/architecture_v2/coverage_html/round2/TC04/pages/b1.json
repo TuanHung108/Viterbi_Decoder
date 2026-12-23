@@ -1,0 +1,50 @@
+var g_data = {
+b2:[{dummy:0},
+{anchor:'cvg4',items:[{z:'        if (!rstn) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v',l:'39',c:'G',p:'100.00'}
+,{cr:'c',t:'I',z:'        if (!rstn) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v',l:'39',h:'2',c:'g'}
+,{cr:'c',t:'E',z:'        end else begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v',l:'44',h:'39',c:'g'}
+]},
+{anchor:'cvg5',items:[{z:'            case (state)',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v',l:'46',c:'G',p:'100.00'}
+,{cr:'c',t:'T',z:'                IDLE: begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v',l:'47',h:'2',c:'g'}
+,{cr:'c',t:'T',z:'                CAL_PM: begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v',l:'54',h:'29',c:'g'}
+,{cr:'c',t:'T',z:'                TRACEBACK: begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v',l:'65',h:'8',c:'g'}
+]},
+{anchor:'cvg6',items:[{z:'                    if (i_start_enable) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v',l:'48',c:'G',p:'100.00'}
+,{cr:'c',t:'I',z:'                    if (i_start_enable) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v',l:'48',h:'1',c:'g'}
+,{cr:'c',t:'A',z:'                    if (i_start_enable) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v',l:'48',h:'1',c:'g'}
+]},
+{anchor:'cvg7',items:[{z:'                    if (last_pm) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v',l:'55',c:'G',p:'100.00'}
+,{cr:'c',t:'I',z:'                    if (last_pm) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v',l:'55',h:'1',c:'g'}
+,{cr:'c',t:'T',z:'                    end else if (o_phase == 2\'d3) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v',l:'58',h:'7',c:'g'}
+,{cr:'c',t:'E',z:'                    end else begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v',l:'61',h:'21',c:'g'}
+]},
+{anchor:'cvg8',items:[{z:'                    if (o_count == 3\'d0) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v',l:'66',c:'G',p:'100.00'}
+,{cr:'c',t:'I',z:'                    if (o_count == 3\'d0) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v',l:'66',h:'1',c:'g'}
+,{cr:'c',t:'E',z:'                    end else begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v',l:'69',h:'7',c:'g'}
+]}],
+b3:[{dummy:0},
+{anchor:'cvg4',items:[{z:'        if (!rstn) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v',l:'39',c:'G',p:'100.00'}
+,{cr:'c',t:'I',z:'        if (!rstn) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v',l:'39',h:'2',c:'g'}
+,{cr:'c',t:'E',z:'        end else begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v',l:'44',h:'39',c:'g'}
+]},
+{anchor:'cvg5',items:[{z:'            case (state)',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v',l:'46',c:'G',p:'100.00'}
+,{cr:'c',t:'T',z:'                IDLE: begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v',l:'47',h:'2',c:'g'}
+,{cr:'c',t:'T',z:'                CAL_PM: begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v',l:'54',h:'29',c:'g'}
+,{cr:'c',t:'T',z:'                TRACEBACK: begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v',l:'65',h:'8',c:'g'}
+]},
+{anchor:'cvg6',items:[{z:'                    if (i_start_enable) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v',l:'48',c:'G',p:'100.00'}
+,{cr:'c',t:'I',z:'                    if (i_start_enable) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v',l:'48',h:'1',c:'g'}
+,{cr:'c',t:'A',z:'                    if (i_start_enable) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v',l:'48',h:'1',c:'g'}
+]},
+{anchor:'cvg7',items:[{z:'                    if (last_pm) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v',l:'55',c:'G',p:'100.00'}
+,{cr:'c',t:'I',z:'                    if (last_pm) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v',l:'55',h:'1',c:'g'}
+,{cr:'c',t:'T',z:'                    end else if (o_phase == 2\'d3) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v',l:'58',h:'7',c:'g'}
+,{cr:'c',t:'E',z:'                    end else begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v',l:'61',h:'21',c:'g'}
+]},
+{anchor:'cvg8',items:[{z:'                    if (o_count == 3\'d0) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v',l:'66',c:'G',p:'100.00'}
+,{cr:'c',t:'I',z:'                    if (o_count == 3\'d0) begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v',l:'66',h:'1',c:'g'}
+,{cr:'c',t:'E',z:'                    end else begin',f:'C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v',l:'69',h:'7',c:'g'}
+]}],
+dummyEnd:0
+};
+processBranchesData(g_data);

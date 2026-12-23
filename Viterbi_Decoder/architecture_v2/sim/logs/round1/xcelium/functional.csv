@@ -1,0 +1,10 @@
+﻿Testcase,Kết quả,Số phép kiểm tra,Khung hoàn thành,Mốc khớp,Phạm vi,Log Xcelium,RUN gốc
+TC01,PASS,1025,1025,"",Giải mã dữ liệu từ file,TC01.log,vplan01
+TC02,PASS,38012,41,"",Giao tiếp và reset,TC02.log,vplan01
+TC03,PASS,740,1,"41/41",Định thời Top,TC03.log,vplan01
+TC04,PASS,494,,"41/41",Bộ điều khiển,TC04.log,vplan01
+TC05,PASS,294,,"41/41",Bộ nhớ khung và quyết định,TC05.log,vplan01
+TC06,PASS,256,,"41/41",Các thanh ghi path metric,TC06.log,vplan01
+TC07,PASS,10980,,"41/41",Khối ACS,TC07.log,vplan01
+TC08,PASS,300,,"41/41",Khối truy vết,TC08.log,vplan01
+TC09,PASS,736,1,"",Nhánh mặc định (có force),TC09.log,vplan01

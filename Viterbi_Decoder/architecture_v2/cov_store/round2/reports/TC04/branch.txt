@@ -1,0 +1,51 @@
+Coverage Report by file with details
+
+=================================================================================
+=== File: C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v
+=================================================================================
+Branch Coverage:
+    Enabled Coverage            Active      Hits    Misses % Covered
+    ----------------            ------      ----    ------ ---------
+    Branches                        12        12         0    100.00
+
+================================Branch Details================================
+
+Branch Coverage for file C:/Source_Code/VLSI/Viterbi_Decoder/spec_v2/rtl/viterbi_controller.v --
+
+------------------------------------IF Branch------------------------------------
+    39                                        41     Count coming in to IF
+    39              1                          2             if (!rstn) begin
+    44              1                         39             end else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    46                                        39     Count coming in to CASE
+    47              1                          2                     IDLE: begin
+    54              1                         29                     CAL_PM: begin
+    65              1                          8                     TRACEBACK: begin
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    48                                         2     Count coming in to IF
+    48              1                          1                         if (i_start_enable) begin
+                                               1     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    55                                        29     Count coming in to IF
+    55              1                          1                         if (last_pm) begin
+    58              1                          7                         end else if (o_phase == 2'd3) begin
+    61              1                         21                         end else begin
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    66                                         8     Count coming in to IF
+    66              1                          1                         if (o_count == 3'd0) begin
+    69              1                          7                         end else begin
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+
+
+Total Coverage By File (code coverage only, filtered view): 100.00%
+

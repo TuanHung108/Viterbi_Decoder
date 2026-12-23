@@ -1,0 +1,19 @@
+# do questa_sim/run_cov.do
+# ** Warning: (vlib-34) Library already exists at "work".
+# QuestaSim-64 vlog 10.7c Compiler 2018.08 Aug 18 2018
+# Start time: 19:12:43 on Dec 08,2026
+# vlog -sv -cover sbcef "+incdir+../tb" -f questa_sim/filelist.f 
+# -- Compiling module extractor_unit
+# -- Compiling module branch_metric_unit
+# -- Compiling module add_compare_select_unit
+# -- Compiling module survivor_memory_unit
+# -- Compiling module traceback_unit
+# -- Compiling module viterbi_top
+# -- Compiling interface viterbi_tb_if
+# -- Compiling module tb_top
+# 
+# Top level modules:
+# 	tb_top
+# End time: 19:12:44 on Dec 08,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# file6c19240
